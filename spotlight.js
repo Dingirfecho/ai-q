@@ -20,6 +20,53 @@
     var pos = 0, elapsed = 0, last = null, hovering = false, stopped = reduced;
     if (slides.length < 2) return;
 
+    // Per-market wording: swaps title, text, results, steps and tools for the local equivalents.
+    var LOC = {};
+    try { var jl = document.getElementById('aq-loc'); if (jl) LOC = JSON.parse(jl.textContent); } catch (_) {}
+    function cardParts(s) {
+      return {
+        t: s.querySelector('.spotlight-title'), d: s.querySelector('.spotlight-desc'),
+        f: s.querySelector('.spot-for:not(.spot-mkt)'),
+        kv: s.querySelectorAll('.spot-kpi-v'), kl: s.querySelectorAll('.spot-kpi-l'),
+        st: s.querySelectorAll('.spot-step-t'), pl: s.querySelectorAll('.spot-pill')
+      };
+    }
+    function tabTitle(k) {
+      var el = tabs[k] && tabs[k].querySelector('.t');
+      if (!el) return null;
+      for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return n;
+      return null;
+    }
+    function snapshot(s, k) {
+      var c = cardParts(s), o = { k: k, t: [], kv: [], kl: [], st: [], pl: [] };
+      o.t = c.t ? c.t.textContent : null; o.d = c.d ? c.d.textContent : null; o.f = c.f ? c.f.textContent : null;
+      c.kv.forEach(function (e) { o.kv.push(e.getAttribute('data-final') || e.textContent); });
+      c.kl.forEach(function (e) { o.kl.push(e.textContent); });
+      c.st.forEach(function (e) { o.st.push(e.textContent); });
+      c.pl.forEach(function (e) { o.pl.push(e.textContent); });
+      var tn = tabTitle(k); o.tab = tn ? tn.nodeValue : null;
+      return o;
+    }
+    var orig = slides.map(snapshot);
+    function setKpi(e, v) { e.textContent = v; if (e.hasAttribute('data-final')) e.setAttribute('data-final', v); }
+    function applyLoc() {
+      slides.forEach(function (s, k) {
+        var id = s.getAttribute('data-spot-id'), o = orig[k];
+        var ov = (LOC[id] && curLoc !== 'all') ? LOC[id][curLoc] : null;
+        ov = ov || {};
+        var c = cardParts(s);
+        var t = ov.t || o.t;
+        if (c.t) c.t.textContent = t;
+        var tn = tabTitle(k); if (tn) tn.nodeValue = (ov.t || o.tab || '');
+        if (c.d) c.d.textContent = ov.d || o.d;
+        if (c.f) c.f.textContent = ov.f || o.f;
+        c.kv.forEach(function (e, i) { var x = ov.k && ov.k[i]; setKpi(e, x ? x[0] : o.kv[i]); });
+        c.kl.forEach(function (e, i) { var x = ov.k && ov.k[i]; e.textContent = x ? x[1] : o.kl[i]; });
+        c.st.forEach(function (e, i) { e.textContent = (ov.s && ov.s[i]) || o.st[i]; });
+        c.pl.forEach(function (e, i) { e.textContent = (ov.p && ov.p[i]) || o.pl[i]; });
+      });
+    }
+
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function paint() { if (bar) bar.style.width = (stopped ? 0 : Math.min(elapsed / interval, 1) * 100) + '%'; }
     function show(p) {
@@ -74,6 +121,7 @@
     function filter(cat, loc) {
       if (cat !== undefined) curCat = cat;
       if (loc !== undefined) curLoc = loc;
+      applyLoc();
       visible = [];
       slides.forEach(function (s, k) {
         var okCat = curCat === 'all' || s.getAttribute('data-cat') === curCat;
