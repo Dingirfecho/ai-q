@@ -8,7 +8,7 @@
 <meta name="description" content="Full catalogue of AI-Q automation solutions: contracts, withholding tax, Order-to-Cash, banks, collections, taxes, fixed assets, HR, payroll, law firms, gyms, social media and real estate.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="blueprint.css?v=20261203b">
+<link rel="stylesheet" href="blueprint.css?v=20261203c">
 <style>
 .marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
 .marquee-cell:last-child { border-right: 0; }
@@ -98,7 +98,7 @@
     <div>
       <div class="kicker">§ Solutions catalogue</div>
       <h1 class="display-xl">All <span class="accent">solutions</span><span class="accent">/</span></h1>
-      <p class="body-lg mt-4" style="max-width:780px;">Twenty-one solutions. Filter by area and see, for each one, who it is for, what results it delivers and how it works. Solutions 12 to 21 are the most recent: each has a working demo and is connected to your systems and local regulations during implementation. All run on n8n or Make.com + Gemini or ChatGPT + Google Workspace or Microsoft 365, with no servers to manage.</p>
+      <p class="body-lg mt-4" style="max-width:780px;">Twenty-one solutions. Filter by area and see, for each one, who it is for, what results it delivers and how it works. Solutions 12 to 21 are the most recent: each has a working demo and is connected to your systems and local regulations during implementation. All run on an orchestrator, an LLM and your office suite, with no servers to manage.</p>
     </div>
   </section>
 
@@ -142,8 +142,8 @@
               <h3 class="spotlight-title">Contract Operations</h3>
             </div>
           </div>
-          <p class="spotlight-desc">Dashboard for consulting firms billing via SAP Fieldglass. Trial windows, instalment plans, automatic collections. Zero forgotten contracts.</p>
-          <p class="spot-for"><span class="spot-k">Who it's for</span> Consulting firms billing via SAP Fieldglass</p>
+          <p class="spotlight-desc">Dashboard for consulting firms billing via the vendor management system. Trial windows, instalment plans, automatic collections. Zero forgotten contracts.</p>
+          <p class="spot-for"><span class="spot-k">Who it's for</span> Consulting firms billing via the vendor management system</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
@@ -156,13 +156,13 @@
           <div class="spot-panel">
             <div class="spot-k">How it works</div>
             <ol class="spot-flow">
-              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Contracts and SAP Fieldglass status in Google Sheets</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Contracts and the vendor management system status in spreadsheet</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">Calculates trial windows, instalments and overdue payments</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Prioritised list, alerts and automatic claims</span></li>
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Google Sheets</span><span class="spot-pill">SAP Fieldglass</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Spreadsheet</span><span class="spot-pill">VMS</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="estado-contratos-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -177,7 +177,7 @@
               <h3 class="spotlight-title">Withholding Tax Reconciliation</h3>
             </div>
           </div>
-          <p class="spotlight-desc">Withholding tax reconciliation by payment order. AI reads each PDF, checks tax ID, account and rate, and verifies the payment order balances. In Google Sheets or Excel.</p>
+          <p class="spotlight-desc">Withholding tax reconciliation by payment order. AI reads each PDF, checks tax ID, account and rate, and verifies the payment order balances. In spreadsheet.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting teams receiving withholding certificates</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by rebuilding the local rules: Chile, Brazil</p>
           <div class="spot-panel">
@@ -191,13 +191,13 @@
           <div class="spot-panel">
             <div class="spot-k">How it works</div>
             <ol class="spot-flow">
-              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Certificate and payment-order PDFs in Drive or OneDrive</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Certificate and payment-order PDFs in cloud storage</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">Extracts each withholding and checks tax ID, account and rate</span></li>
-              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Reconciled payment order in Sheets or Excel</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Reconciled payment order in spreadsheet</span></li>
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n · Make.com</span><span class="spot-pill">Gemini · ChatGPT</span><span class="spot-pill">Sheets · Excel</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">Spreadsheet</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="retenciones-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -212,8 +212,8 @@
               <h3 class="spotlight-title">Export Order-to-Cash</h3>
             </div>
           </div>
-          <p class="spotlight-desc">From the purchase order email to the SAP close: AI extraction, automatic load, ARCA invoicing and COMEX close. In phases, without replacing your ERP.</p>
-          <p class="spot-for"><span class="spot-k">Who it's for</span> Exporters running SAP</p>
+          <p class="spotlight-desc">From the purchase order email to the ERP close: AI extraction, automatic load, ARCA invoicing and COMEX close. In phases, without replacing your ERP.</p>
+          <p class="spot-for"><span class="spot-k">Who it's for</span> Exporters running ERP</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
@@ -227,12 +227,12 @@
             <div class="spot-k">How it works</div>
             <ol class="spot-flow">
               <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Purchase order by email</span></li>
-              <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">AI extraction, SAP load and ARCA invoicing</span></li>
-              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Order closed in SAP, with foreign-trade close</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">AI extraction, ERP load and ARCA invoicing</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Order closed in ERP, with foreign-trade close</span></li>
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Gemini</span><span class="spot-pill">SAP</span><span class="spot-pill">ARCA</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">ERP</span><span class="spot-pill">ARCA</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="order2cash-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -247,7 +247,7 @@
               <h3 class="spotlight-title">Bank Statements</h3>
             </div>
           </div>
-          <p class="spotlight-desc">Bank PDF → spreadsheet ready to reconcile. Make + Gemini. 99%+ accuracy across 6+ Argentine banks.</p>
+          <p class="spotlight-desc">Bank PDF → spreadsheet ready to reconcile. Orchestrator + LLM. 99%+ accuracy across 6+ Argentine banks.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Treasury and accounting teams with several bank accounts</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
@@ -267,7 +267,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">PDF.co</span><span class="spot-pill">Gemini</span><span class="spot-pill">Google Sheets</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">OCR</span><span class="spot-pill">LLM</span><span class="spot-pill">Spreadsheet</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="bancos-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -282,8 +282,8 @@
               <h3 class="spotlight-title">Bank Debit Notes</h3>
             </div>
           </div>
-          <p class="spotlight-desc">From CSV bank statement to SAP load file in 30 seconds. Auditable accounting rules, full audit trail.</p>
-          <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting teams posting bank debits to SAP</p>
+          <p class="spotlight-desc">From CSV bank statement to ERP load file in 30 seconds. Auditable accounting rules, full audit trail.</p>
+          <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting teams posting bank debits to ERP</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
@@ -298,11 +298,11 @@
             <ol class="spot-flow">
               <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">CSV statement arriving by email</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">Classifies each debit with documented rules</span></li>
-              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">SAP load file and audit CSV</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">ERP load file and audit CSV</span></li>
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Gemini 2.5 Pro</span><span class="spot-pill">Google Sheets</span><span class="spot-pill">Google Drive</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">Spreadsheet</span><span class="spot-pill">Cloud storage</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="notas-debito-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -317,7 +317,7 @@
               <h3 class="spotlight-title">Fixed Assets · AxI</h3>
             </div>
           </div>
-          <p class="spotlight-desc">Depreciation calculated directly in Google Sheets, Argentine format. 4 outputs per asset, processed in seconds.</p>
+          <p class="spotlight-desc">Depreciation calculated directly in spreadsheet, Argentine format. 4 outputs per asset, processed in seconds.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting teams and firms managing fixed assets</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by rebuilding the local rules: Chile</p>
           <div class="spot-panel">
@@ -331,13 +331,13 @@
           <div class="spot-panel">
             <div class="spot-k">How it works</div>
             <ol class="spot-flow">
-              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Asset register uploaded to Google Drive</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Asset register uploaded to cloud storage</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">Normalises data and calculates depreciation and inflation adjustment</span></li>
-              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Google Sheets report in Argentine format</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Spreadsheet report in Argentine format</span></li>
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Gemini</span><span class="spot-pill">Google Sheets</span><span class="spot-pill">Google Drive</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">Spreadsheet</span><span class="spot-pill">Cloud storage</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="amortizaciones-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -352,7 +352,7 @@
               <h3 class="spotlight-title">Gyms &amp; Academies</h3>
             </div>
           </div>
-          <p class="spotlight-desc">Plan reports, payment status and lapsed-member reactivation over Google Sheets. For gyms with 30–500 students.</p>
+          <p class="spotlight-desc">Plan reports, payment status and lapsed-member reactivation over spreadsheet. For gyms with 30–500 students.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Gyms and academies with 30–500 members</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
@@ -366,13 +366,13 @@
           <div class="spot-panel">
             <div class="spot-k">How it works</div>
             <ol class="spot-flow">
-              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Members, plans and payments in Google Sheets</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Members, plans and payments in spreadsheet</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">Flags late payers and lapsed members, builds the plan report</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">Email report and reactivation messages</span></li>
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Google Sheets</span><span class="spot-pill">Gmail</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Spreadsheet</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="gimnasios-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -387,7 +387,7 @@
               <h3 class="spotlight-title">HR Automation</h3>
             </div>
           </div>
-          <p class="spotlight-desc">Onboarding, offboarding, leave requests, files, approvals and comms — all on Google Workspace and Make.</p>
+          <p class="spotlight-desc">Onboarding, offboarding, leave requests, files, approvals and comms — all on your office suite and an orchestrator.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> HR teams managing employee files and leave</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
@@ -403,11 +403,11 @@
             <ol class="spot-flow">
               <li class="spot-step"><span class="spot-step-k"><span class="n">01</span> In</span><span class="spot-step-t">Onboarding, leave and advance requests</span></li>
               <li class="spot-step"><span class="spot-step-k"><span class="n">02</span> AI does</span><span class="spot-step-t">Routes approvals, builds files and computes payroll changes</span></li>
-              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">File in Drive, team notified, monthly close</span></li>
+              <li class="spot-step"><span class="spot-step-k"><span class="n">03</span> Out</span><span class="spot-step-t">File in cloud storage, team notified, monthly close</span></li>
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Google Workspace</span><span class="spot-pill">Gemini</span><span class="spot-pill">Telegram</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Office suite</span><span class="spot-pill">LLM</span><span class="spot-pill">Telegram</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="rrhh-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -442,7 +442,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Gemini</span><span class="spot-pill">IG Business API</span><span class="spot-pill">Google Sheets</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">IG Business API</span><span class="spot-pill">Spreadsheet</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="posteo-redes-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -477,7 +477,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Make.com</span><span class="spot-pill">Gemini 2.5</span><span class="spot-pill">Twilio</span><span class="spot-pill">Google Sheets</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">Messaging API</span><span class="spot-pill">Spreadsheet</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="inmobiliaria-en.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -512,7 +512,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">ChatGPT</span><span class="spot-pill">HR system API</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">HR system API</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="embudo-reclutamiento.html">See solution <span class="arrow">→</span></a>
               <a class="btn" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo</a>
@@ -543,7 +543,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">ERP / Sheets</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">ERP / Spreadsheet</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -573,7 +573,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">Sheets / ERP</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Spreadsheet / ERP</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -603,7 +603,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">SII (CSV)</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">SII (CSV)</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -633,7 +633,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">SII (CSV)</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">SII (CSV)</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -663,7 +663,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">Gemini</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -677,13 +677,13 @@
               <h3 class="spotlight-title">Hiring Paperwork and Employee Files</h3>
             </div>
           </div>
-          <p class="spotlight-desc">Takes contracts that have already been read, registers the hire with Chile's labour authority (DT) through a robot, creates the employee file in Drive and notifies HR of what is still missing plus any legal alerts. Contracts the DT would reject are stopped and reported.</p>
+          <p class="spotlight-desc">Takes contracts that have already been read, registers the hire with Chile's labour authority (DT) through a robot, creates the employee file in cloud storage and notifies HR of what is still missing plus any legal alerts. Contracts the DT would reject are stopped and reported.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> HR teams in Chile with frequent hires and manual contract registration</p>
           <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Chile · Adaptable by rebuilding the local rules: Argentina, Brazil</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
-              <div class="spot-kpi"><div class="spot-kpi-v">Folio</div><div class="spot-kpi-l">DT registration with folio number, or the error reported</div></div><div class="spot-kpi"><div class="spot-kpi-v">File</div><div class="spot-kpi-l">Employee folder in Drive with the contract inside</div></div><div class="spot-kpi"><div class="spot-kpi-v">Alerts</div><div class="spot-kpi-l">Deadlines and legal working hours checked on every hire</div></div>
+              <div class="spot-kpi"><div class="spot-kpi-v">Folio</div><div class="spot-kpi-l">DT registration with folio number, or the error reported</div></div><div class="spot-kpi"><div class="spot-kpi-v">File</div><div class="spot-kpi-l">Employee folder in cloud storage with the contract inside</div></div><div class="spot-kpi"><div class="spot-kpi-v">Alerts</div><div class="spot-kpi-l">Deadlines and legal working hours checked on every hire</div></div>
             </div>
           </div>
           <div class="spot-panel">
@@ -693,7 +693,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">Google Drive</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Cloud storage</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -723,7 +723,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">Email</span><span class="spot-pill">Data table</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Email</span><span class="spot-pill">Data table</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -753,7 +753,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">Email</span><span class="spot-pill">Data table</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Email</span><span class="spot-pill">Data table</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -783,7 +783,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">Email</span><span class="spot-pill">Data table</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">Email</span><span class="spot-pill">Data table</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -813,7 +813,7 @@
             </ol>
           </div>
           <div class="spot-foot">
-            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">n8n</span><span class="spot-pill">Gemini</span><span class="spot-pill">Email</span></div>
+            <div class="spot-stack"><span class="spot-k">Stack</span><span class="spot-pill">Orchestrator</span><span class="spot-pill">LLM</span><span class="spot-pill">Email</span></div>
             <div class="spot-actions">
               <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a demo <span class="arrow">→</span></a>
             </div>
@@ -870,7 +870,7 @@
   </div>
 
 </div>
-<script type="application/json" id="aq-loc">{"cuadratura-sii":{"ar":{"t":"ARCA Reconciliation and VAT Pre-close","d":"Matches the vouchers from ARCA’s “Mis Comprobantes” and Libro IVA Digital against the books by CUIT, voucher type, point of sale and number. Separates what matches from what differs or is missing, and builds the VAT return pre-close with a suggested action for each difference.","f":"Accountants and tax teams in Argentina who close VAT every month","k":[["3","Match keys: CUIT, type and voucher number"],["4","Statuses: match, differs, ARCA only, books only"],["1","Pre-close with VAT per ARCA and per the books"]],"s":["ARCA vouchers (Mis Comprobantes or Libro IVA Digital) and the books’ purchase VAT ledger","Matches voucher by voucher and detects duplicates","VAT pre-close with each difference and its suggested action"],"p":["n8n","ARCA (CSV)","Email"]},"br":{"t":"Tax Reconciliation and Pre-close","d":"Matches electronic invoices (NF-e) and the SPED Fiscal files against the books by CNPJ, document type and number or access key. Separates what matches from what differs or is missing, and builds the monthly tax assessment pre-close (ICMS, PIS and COFINS) with a suggested action for each difference.","f":"Accountants and tax teams in Brazil who close the monthly assessment","k":[["3","Match keys: CNPJ, type and number or access key"],["4","Statuses: match, differs, tax authority only, books only"],["1","Pre-close with taxes per the authority and per the books"]],"s":["NF-e and SPED Fiscal, and the books’ purchase ledger","Matches document by document and detects duplicates","Assessment pre-close with each difference and its suggested action"],"p":["n8n","NF-e / SPED","Email"]}},"honorarios":{"ar":{"t":"Professional Invoices and Withholdings","d":"Recalculates the withholding on each professional and supplier invoice (income tax, VAT and social security, depending on the regime), detects duplicates and invalid CUITs, and leaves the totals per supplier as the basis for withholding certificates and returns. The rates are parameters your accountant confirms.","f":"Companies and accounting firms in Argentina that withhold taxes from suppliers","k":[["1×1","Every voucher recalculated against the reported withholding"],["3","Checks: duplicates, CUIT and withholding difference"],["1","Per-supplier summary for the withholding certificates"]],"s":["Invoices received, from Mis Comprobantes or your purchase ledger","Recalculates the withholding and flags duplicates and invalid CUITs","Period summary with what to review and the data per supplier"],"p":["n8n","ARCA (CSV)","Email"]},"br":{"t":"Service Invoices and Withholdings","d":"Recalculates the withholdings on each service invoice (ISS, IRRF, INSS, PIS/COFINS/CSLL as applicable), detects duplicates and invalid CNPJ or CPF numbers, and leaves the totals per provider as the basis for the EFD-Reinf. The rates are parameters your accountant confirms.","f":"Companies and accounting firms in Brazil that withhold taxes from service providers","k":[["1×1","Every invoice recalculated against the reported withholding"],["3","Checks: duplicates, CNPJ/CPF and withholding difference"],["1","Per-provider summary for the EFD-Reinf"]],"s":["Service invoices received, from the city portal or your ledger","Recalculates the withholdings and flags duplicates and invalid CNPJ/CPF","Period summary with what to review and the data per provider"],"p":["n8n","NFS-e (CSV)","Email"]}},"alta-personal":{"ar":{"t":"Employee Onboarding and Files","d":"Takes the contracts already read, registers the new hire with ARCA, creates the employee file in Drive and notifies HR with what is still missing and the legal alerts. Data that ARCA would reject is stopped and flagged.","f":"HR teams in Argentina with frequent hires and manual registration","k":[["Hire","Registration with ARCA with a receipt, or the error reported"],["File","Employee folder in Drive, contract inside"],["Alerts","Probation period and legal working hours checked on every hire"]],"s":["Contract PDFs already read and converted to ARCA data (CUIL, contract type, collective agreement)","Registers the hire, creates the file and checks probation and working hours","Notice to HR with the registration status, the file and missing documents"],"p":["n8n","ARCA","Google Drive"]},"br":{"t":"Hiring and Employee Dossier","d":"Takes the contracts already read, registers the hire in eSocial, creates the employee dossier in Drive and notifies HR with what is still missing and the legal alerts. Data that eSocial would reject is stopped and flagged.","f":"HR teams in Brazil with frequent hires and manual registration","k":[["eSocial","Hiring event with a receipt, or the error reported"],["Dossier","Employee folder in Drive, contract inside"],["Alerts","Trial contract and CLT working hours checked on every hire"]],"s":["Contract PDFs already read and converted to eSocial data","Registers the hire, creates the dossier and checks the trial period and working hours","Notice to HR with the registration status, the dossier and missing documents"],"p":["n8n","eSocial","Google Drive"]}},"finiquito":{"ar":{"t":"Exit and Final Settlement","d":"Calculates the draft final settlement (unused vacation, prorated mid-year bonus, notice and severance depending on the cause), warns if contributions are unpaid and notifies HR. A labour lawyer validates the calculation before signing.","f":"HR and labour law firms in Argentina that calculate final settlements by hand","k":[["4","Exit causes covered"],["3","Components: vacation, bonus and severance"],["Alert","If contributions are unpaid"]],"s":["Exit request from a form or your HR system","Calculates each component, applies caps and checks contributions and notice","Draft final settlement with alerts, for HR and the labour adviser to review"]},"br":{"t":"Termination and TRCT","d":"Calculates the draft TRCT (salary balance, prorated vacation with the 1/3 bonus, prorated 13th salary, notice and the 40% FGTS penalty depending on the type of termination), warns if FGTS deposits are pending and notifies HR. A labour lawyer validates the calculation before signing.","f":"HR and labour law firms in Brazil that calculate terminations by hand","k":[["4","Termination types covered"],["3","Components: vacation, 13th salary and notice"],["Alert","If FGTS deposits are pending"]],"s":["Termination request from a form or your HR system","Calculates each component, applies the deadlines and checks FGTS and notice","Draft TRCT with alerts, for HR and the labour adviser to review"]}},"prenomina":{"ar":{"t":"Inputs, Pre-payroll and F.931","d":"Gathers the month’s inputs and calculates the pre-payroll: prorated base salary, overtime and deductions for pension, health insurance and PAMI. Flags alerts and leaves the sheet ready to review before the F.931 filing. It does not file or pay.","f":"HR and accountants in Argentina who close payroll every month","k":[["3","Deductions calculated: pension, health insurance and PAMI"],["F.931","Sheet ready to review before filing"],["0","Filings or payments without your review"]],"s":["The month’s inputs: attendance, leave, overtime and bonuses","Calculates the pre-payroll, applies caps and flags missing or odd data","Summary with alerts and a sheet to review before the F.931"]},"br":{"t":"Inputs, Pre-payroll and eSocial","d":"Gathers the month’s inputs and calculates the pre-payroll: prorated salary, overtime and deductions for INSS, IRRF and transport voucher. Flags alerts and leaves the sheet ready to review before eSocial and FGTS Digital. It does not file or pay.","f":"HR and accountants in Brazil who close payroll every month","k":[["3","Deductions calculated: INSS, IRRF and transport voucher"],["eSocial","Sheet ready to review before filing"],["0","Filings or payments without your review"]],"s":["The month’s inputs: attendance, leave, overtime and bonuses","Calculates the pre-payroll, applies caps and flags missing or odd data","Summary with alerts and a sheet to review before eSocial and FGTS Digital"]}},"retenciones":{"cl":{"d":"Reconciliation of withholdings per payment order. The AI reads each certificate, checks RUT, account and rate, and verifies that the payment order balances. In Google Sheets or Excel.","s":["Withholding certificates and payment orders in Drive or OneDrive","Extracts each withholding and checks RUT, account and rate","Payment order reconciled in Sheets or Excel"]},"br":{"d":"Reconciliation of withholdings per payment order. The AI reads each withholding voucher (IRRF, ISS, INSS, PIS/COFINS/CSLL), checks CNPJ, account and rate, and verifies that the payment order balances. In Google Sheets or Excel.","s":["Withholding vouchers and payment orders in Drive or OneDrive","Extracts each withholding and checks CNPJ, account and rate","Payment order reconciled in Sheets or Excel"]}},"activos-fijos":{"cl":{"t":"Fixed Assets · Monetary Correction","d":"Depreciation and monetary correction calculated directly in Google Sheets, with Chilean formatting. 4 outputs per asset, processed in seconds.","s":["Asset spreadsheet uploaded to Google Drive","Normalises the data and calculates depreciation and monetary correction","Report in Google Sheets with Chilean formatting"]}},"gateway-proveedores":{"cl":{"k":[null,null,["RUT","Validated, with duplicate voucher detection"]],"s":[null,"Classifies the email, extracts the data and validates RUT, amount and duplicates",null]},"br":{"k":[null,null,["CNPJ","Validated, with duplicate voucher detection"]],"s":[null,"Classifies the email, extracts the data and validates CNPJ, amount and duplicates",null]},"us":{"k":[null,null,["Tax ID","Validated, with duplicate voucher detection"]],"s":[null,"Classifies the email, extracts the data and validates the tax ID (EIN), amount and duplicates",null]}},"inmobiliaria":{"cl":{"d":"WhatsApp, Telegram and email handled 24/7. Search across your own listings and Portal Inmobiliario and Yapo. Automatic visit scheduling and a daily report to the owner."},"br":{"d":"WhatsApp, Telegram and email handled 24/7. Search across your own listings and ZAP Imóveis, Viva Real and OLX. Automatic visit scheduling and a daily report to the owner."},"us":{"d":"WhatsApp, Telegram and email handled 24/7. Search across your own listings and Zillow, Realtor.com and Redfin. Automatic visit scheduling and a daily report to the owner."}},"juridico-art":{"cl":{"d":"For law firms that defend workplace-accident mutual insurers (Law 16,744) with many active cases: sorts the notifications that arrive by email and calculates each deadline according to the procedural calendar, registers the claim from a dictated audio note and prepares the periodic report for each insurer in its format. The lawyer reviews and decides.","f":"Law firms with many active cases, such as those defending mutual insurers"},"us":{"d":"For law firms that defend carriers and employers in workers’ compensation claims with many active cases: sorts the notifications that arrive by email and calculates each deadline according to the court’s procedural rules, registers the claim from a dictated audio note and prepares the periodic report for each carrier in its format. The lawyer reviews and decides.","f":"Law firms with many active cases, such as those defending workers’ compensation carriers"}}}</script>
-<script src="spotlight.js?v=20261203b"></script>
+<script type="application/json" id="aq-loc">{"cuadratura-sii":{"ar":{"t":"ARCA Reconciliation and VAT Pre-close","d":"Matches the vouchers from ARCA’s “Mis Comprobantes” and Libro IVA Digital against the books by CUIT, voucher type, point of sale and number. Separates what matches from what differs or is missing, and builds the VAT return pre-close with a suggested action for each difference.","f":"Accountants and tax teams in Argentina who close VAT every month","k":[["3","Match keys: CUIT, type and voucher number"],["4","Statuses: match, differs, ARCA only, books only"],["1","Pre-close with VAT per ARCA and per the books"]],"s":["ARCA vouchers (Mis Comprobantes or Libro IVA Digital) and the books’ purchase VAT ledger","Matches voucher by voucher and detects duplicates","VAT pre-close with each difference and its suggested action"],"p":["Orchestrator","ARCA (CSV)","Email"]},"br":{"t":"Tax Reconciliation and Pre-close","d":"Matches electronic invoices (NF-e) and the SPED Fiscal files against the books by CNPJ, document type and number or access key. Separates what matches from what differs or is missing, and builds the monthly tax assessment pre-close (ICMS, PIS and COFINS) with a suggested action for each difference.","f":"Accountants and tax teams in Brazil who close the monthly assessment","k":[["3","Match keys: CNPJ, type and number or access key"],["4","Statuses: match, differs, tax authority only, books only"],["1","Pre-close with taxes per the authority and per the books"]],"s":["NF-e and SPED Fiscal, and the books’ purchase ledger","Matches document by document and detects duplicates","Assessment pre-close with each difference and its suggested action"],"p":["Orchestrator","NF-e / SPED","Email"]}},"honorarios":{"ar":{"t":"Professional Invoices and Withholdings","d":"Recalculates the withholding on each professional and supplier invoice (income tax, VAT and social security, depending on the regime), detects duplicates and invalid CUITs, and leaves the totals per supplier as the basis for withholding certificates and returns. The rates are parameters your accountant confirms.","f":"Companies and accounting firms in Argentina that withhold taxes from suppliers","k":[["1×1","Every voucher recalculated against the reported withholding"],["3","Checks: duplicates, CUIT and withholding difference"],["1","Per-supplier summary for the withholding certificates"]],"s":["Invoices received, from Mis Comprobantes or your purchase ledger","Recalculates the withholding and flags duplicates and invalid CUITs","Period summary with what to review and the data per supplier"],"p":["Orchestrator","ARCA (CSV)","Email"]},"br":{"t":"Service Invoices and Withholdings","d":"Recalculates the withholdings on each service invoice (ISS, IRRF, INSS, PIS/COFINS/CSLL as applicable), detects duplicates and invalid CNPJ or CPF numbers, and leaves the totals per provider as the basis for the EFD-Reinf. The rates are parameters your accountant confirms.","f":"Companies and accounting firms in Brazil that withhold taxes from service providers","k":[["1×1","Every invoice recalculated against the reported withholding"],["3","Checks: duplicates, CNPJ/CPF and withholding difference"],["1","Per-provider summary for the EFD-Reinf"]],"s":["Service invoices received, from the city portal or your ledger","Recalculates the withholdings and flags duplicates and invalid CNPJ/CPF","Period summary with what to review and the data per provider"],"p":["Orchestrator","NFS-e (CSV)","Email"]}},"alta-personal":{"ar":{"t":"Employee Onboarding and Files","d":"Takes the contracts already read, registers the new hire with ARCA, creates the employee file in cloud storage and notifies HR with what is still missing and the legal alerts. Data that ARCA would reject is stopped and flagged.","f":"HR teams in Argentina with frequent hires and manual registration","k":[["Hire","Registration with ARCA with a receipt, or the error reported"],["File","Employee folder in cloud storage, contract inside"],["Alerts","Probation period and legal working hours checked on every hire"]],"s":["Contract PDFs already read and converted to ARCA data (CUIL, contract type, collective agreement)","Registers the hire, creates the file and checks probation and working hours","Notice to HR with the registration status, the file and missing documents"],"p":["Orchestrator","ARCA","Cloud storage"]},"br":{"t":"Hiring and Employee Dossier","d":"Takes the contracts already read, registers the hire in eSocial, creates the employee dossier in cloud storage and notifies HR with what is still missing and the legal alerts. Data that eSocial would reject is stopped and flagged.","f":"HR teams in Brazil with frequent hires and manual registration","k":[["eSocial","Hiring event with a receipt, or the error reported"],["Dossier","Employee folder in cloud storage, contract inside"],["Alerts","Trial contract and CLT working hours checked on every hire"]],"s":["Contract PDFs already read and converted to eSocial data","Registers the hire, creates the dossier and checks the trial period and working hours","Notice to HR with the registration status, the dossier and missing documents"],"p":["Orchestrator","eSocial","Cloud storage"]}},"finiquito":{"ar":{"t":"Exit and Final Settlement","d":"Calculates the draft final settlement (unused vacation, prorated mid-year bonus, notice and severance depending on the cause), warns if contributions are unpaid and notifies HR. A labour lawyer validates the calculation before signing.","f":"HR and labour law firms in Argentina that calculate final settlements by hand","k":[["4","Exit causes covered"],["3","Components: vacation, bonus and severance"],["Alert","If contributions are unpaid"]],"s":["Exit request from a form or your HR system","Calculates each component, applies caps and checks contributions and notice","Draft final settlement with alerts, for HR and the labour adviser to review"]},"br":{"t":"Termination and TRCT","d":"Calculates the draft TRCT (salary balance, prorated vacation with the 1/3 bonus, prorated 13th salary, notice and the 40% FGTS penalty depending on the type of termination), warns if FGTS deposits are pending and notifies HR. A labour lawyer validates the calculation before signing.","f":"HR and labour law firms in Brazil that calculate terminations by hand","k":[["4","Termination types covered"],["3","Components: vacation, 13th salary and notice"],["Alert","If FGTS deposits are pending"]],"s":["Termination request from a form or your HR system","Calculates each component, applies the deadlines and checks FGTS and notice","Draft TRCT with alerts, for HR and the labour adviser to review"]}},"prenomina":{"ar":{"t":"Inputs, Pre-payroll and F.931","d":"Gathers the month’s inputs and calculates the pre-payroll: prorated base salary, overtime and deductions for pension, health insurance and PAMI. Flags alerts and leaves the sheet ready to review before the F.931 filing. It does not file or pay.","f":"HR and accountants in Argentina who close payroll every month","k":[["3","Deductions calculated: pension, health insurance and PAMI"],["F.931","Sheet ready to review before filing"],["0","Filings or payments without your review"]],"s":["The month’s inputs: attendance, leave, overtime and bonuses","Calculates the pre-payroll, applies caps and flags missing or odd data","Summary with alerts and a sheet to review before the F.931"]},"br":{"t":"Inputs, Pre-payroll and eSocial","d":"Gathers the month’s inputs and calculates the pre-payroll: prorated salary, overtime and deductions for INSS, IRRF and transport voucher. Flags alerts and leaves the sheet ready to review before eSocial and FGTS Digital. It does not file or pay.","f":"HR and accountants in Brazil who close payroll every month","k":[["3","Deductions calculated: INSS, IRRF and transport voucher"],["eSocial","Sheet ready to review before filing"],["0","Filings or payments without your review"]],"s":["The month’s inputs: attendance, leave, overtime and bonuses","Calculates the pre-payroll, applies caps and flags missing or odd data","Summary with alerts and a sheet to review before eSocial and FGTS Digital"]}},"retenciones":{"cl":{"d":"Reconciliation of withholdings per payment order. The AI reads each certificate, checks RUT, account and rate, and verifies that the payment order balances. In spreadsheet.","s":["Withholding certificates and payment orders in cloud storage","Extracts each withholding and checks RUT, account and rate","Payment order reconciled in spreadsheet"]},"br":{"d":"Reconciliation of withholdings per payment order. The AI reads each withholding voucher (IRRF, ISS, INSS, PIS/COFINS/CSLL), checks CNPJ, account and rate, and verifies that the payment order balances. In spreadsheet.","s":["Withholding vouchers and payment orders in cloud storage","Extracts each withholding and checks CNPJ, account and rate","Payment order reconciled in spreadsheet"]}},"activos-fijos":{"cl":{"t":"Fixed Assets · Monetary Correction","d":"Depreciation and monetary correction calculated directly in spreadsheet, with Chilean formatting. 4 outputs per asset, processed in seconds.","s":["Asset spreadsheet uploaded to cloud storage","Normalises the data and calculates depreciation and monetary correction","Report in spreadsheet with Chilean formatting"]}},"gateway-proveedores":{"cl":{"k":[null,null,["RUT","Validated, with duplicate voucher detection"]],"s":[null,"Classifies the email, extracts the data and validates RUT, amount and duplicates",null]},"br":{"k":[null,null,["CNPJ","Validated, with duplicate voucher detection"]],"s":[null,"Classifies the email, extracts the data and validates CNPJ, amount and duplicates",null]},"us":{"k":[null,null,["Tax ID","Validated, with duplicate voucher detection"]],"s":[null,"Classifies the email, extracts the data and validates the tax ID (EIN), amount and duplicates",null]}},"inmobiliaria":{"cl":{"d":"WhatsApp, Telegram and email handled 24/7. Search across your own listings and Portal Inmobiliario and Yapo. Automatic visit scheduling and a daily report to the owner."},"br":{"d":"WhatsApp, Telegram and email handled 24/7. Search across your own listings and ZAP Imóveis, Viva Real and OLX. Automatic visit scheduling and a daily report to the owner."},"us":{"d":"WhatsApp, Telegram and email handled 24/7. Search across your own listings and Zillow, Realtor.com and Redfin. Automatic visit scheduling and a daily report to the owner."}},"juridico-art":{"cl":{"d":"For law firms that defend workplace-accident mutual insurers (Law 16,744) with many active cases: sorts the notifications that arrive by email and calculates each deadline according to the procedural calendar, registers the claim from a dictated audio note and prepares the periodic report for each insurer in its format. The lawyer reviews and decides.","f":"Law firms with many active cases, such as those defending mutual insurers"},"us":{"d":"For law firms that defend carriers and employers in workers’ compensation claims with many active cases: sorts the notifications that arrive by email and calculates each deadline according to the court’s procedural rules, registers the claim from a dictated audio note and prepares the periodic report for each carrier in its format. The lawyer reviews and decides.","f":"Law firms with many active cases, such as those defending workers’ compensation carriers"}}}</script>
+<script src="spotlight.js?v=20261203c"></script>
 </body>
 </html>
