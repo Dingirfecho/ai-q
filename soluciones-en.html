@@ -8,7 +8,7 @@
 <meta name="description" content="Full catalogue of AI-Q automation solutions: contracts, withholding tax, Order-to-Cash, banks, collections, taxes, fixed assets, HR, payroll, law firms, gyms, social media and real estate.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="blueprint.css?v=20261106b">
+<link rel="stylesheet" href="blueprint.css?v=20261203a">
 <style>
 .marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
 .marquee-cell:last-child { border-right: 0; }
@@ -123,9 +123,18 @@
           <button type="button" class="spot-chip" data-spot-filter="ppl" aria-pressed="false">HR &amp; Marketing <span class="spot-chip-n">7</span></button>
           <button type="button" class="spot-chip" data-spot-filter="ind" aria-pressed="false">By industry <span class="spot-chip-n">3</span></button>
       </div>
+      <div class="spot-filters spot-filters-mkt" role="group" aria-label="Market">
+        <span class="spot-k">Market</span>
+          <button type="button" class="spot-chip" data-spot-loc="all" aria-pressed="true">All <span class="spot-chip-n">21</span></button>
+          <button type="button" class="spot-chip" data-spot-loc="ar" aria-pressed="false">Argentina <span class="spot-chip-n">21</span></button>
+          <button type="button" class="spot-chip" data-spot-loc="cl" aria-pressed="false">Chile <span class="spot-chip-n">21</span></button>
+          <button type="button" class="spot-chip" data-spot-loc="br" aria-pressed="false">Brazil <span class="spot-chip-n">19</span></button>
+          <button type="button" class="spot-chip" data-spot-loc="us" aria-pressed="false">United States <span class="spot-chip-n">14</span></button>
+        <span class="spot-note">Adaptation potential, to be confirmed in the diagnosis</span>
+      </div>
       <div class="spotlight-body">
         <div class="spotlight-stage" aria-live="polite">
-        <article class="spotlight-slide is-active" data-spot-slide data-cat="ops" data-spot-id="contratos">
+        <article class="spotlight-slide is-active" data-spot-slide data-cat="ops" data-loc="ar cl br us" data-spot-id="contratos">
           <div class="spot-top">
             <span class="spotlight-num">01</span>
             <div>
@@ -135,6 +144,7 @@
           </div>
           <p class="spotlight-desc">Dashboard for consulting firms billing via SAP Fieldglass. Trial windows, instalment plans, automatic collections. Zero forgotten contracts.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Consulting firms billing via SAP Fieldglass</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -159,7 +169,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="retenciones">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br" data-spot-id="retenciones">
           <div class="spot-top">
             <span class="spotlight-num">02</span>
             <div>
@@ -169,6 +179,7 @@
           </div>
           <p class="spotlight-desc">Withholding tax reconciliation by payment order. AI reads each PDF, checks tax ID, account and rate, and verifies the payment order balances. In Google Sheets or Excel.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting teams receiving withholding certificates</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by rebuilding the local rules: Chile, Brazil</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -193,7 +204,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ops" data-spot-id="order2cash">
+        <article class="spotlight-slide" data-spot-slide data-cat="ops" data-loc="ar cl br us" data-spot-id="order2cash">
           <div class="spot-top">
             <span class="spotlight-num">03</span>
             <div>
@@ -203,6 +214,7 @@
           </div>
           <p class="spotlight-desc">From the purchase order email to the SAP close: AI extraction, automatic load, ARCA invoicing and COMEX close. In phases, without replacing your ERP.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Exporters running SAP</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -227,7 +239,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="bancos">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br us" data-spot-id="bancos">
           <div class="spot-top">
             <span class="spotlight-num">04</span>
             <div>
@@ -237,6 +249,7 @@
           </div>
           <p class="spotlight-desc">Bank PDF → spreadsheet ready to reconcile. Make + Gemini. 99%+ accuracy across 6+ Argentine banks.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Treasury and accounting teams with several bank accounts</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -261,7 +274,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="notas-debito">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br us" data-spot-id="notas-debito">
           <div class="spot-top">
             <span class="spotlight-num">05</span>
             <div>
@@ -271,6 +284,7 @@
           </div>
           <p class="spotlight-desc">From CSV bank statement to SAP load file in 30 seconds. Auditable accounting rules, full audit trail.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting teams posting bank debits to SAP</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -295,7 +309,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="activos-fijos">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl" data-spot-id="activos-fijos">
           <div class="spot-top">
             <span class="spotlight-num">06</span>
             <div>
@@ -305,6 +319,7 @@
           </div>
           <p class="spotlight-desc">Depreciation calculated directly in Google Sheets, Argentine format. 4 outputs per asset, processed in seconds.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting teams and firms managing fixed assets</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by rebuilding the local rules: Chile</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -329,7 +344,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ind" data-spot-id="gimnasios">
+        <article class="spotlight-slide" data-spot-slide data-cat="ind" data-loc="ar cl br us" data-spot-id="gimnasios">
           <div class="spot-top">
             <span class="spotlight-num">07</span>
             <div>
@@ -339,6 +354,7 @@
           </div>
           <p class="spotlight-desc">Plan reports, payment status and lapsed-member reactivation over Google Sheets. For gyms with 30–500 students.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Gyms and academies with 30–500 members</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -363,7 +379,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-spot-id="rrhh">
+        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-loc="ar cl br us" data-spot-id="rrhh">
           <div class="spot-top">
             <span class="spotlight-num">08</span>
             <div>
@@ -373,6 +389,7 @@
           </div>
           <p class="spotlight-desc">Onboarding, offboarding, leave requests, files, approvals and comms — all on Google Workspace and Make.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> HR teams managing employee files and leave</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -397,7 +414,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-spot-id="posteo-redes">
+        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-loc="ar cl br us" data-spot-id="posteo-redes">
           <div class="spot-top">
             <span class="spotlight-num">09</span>
             <div>
@@ -407,6 +424,7 @@
           </div>
           <p class="spotlight-desc">Instagram with generative AI: on-brand captions, original images, optimized hashtags. 365 posts a year, no community manager.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Brands and businesses on Instagram</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -431,7 +449,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ind" data-spot-id="inmobiliaria">
+        <article class="spotlight-slide" data-spot-slide data-cat="ind" data-loc="ar cl br us" data-spot-id="inmobiliaria">
           <div class="spot-top">
             <span class="spotlight-num">10</span>
             <div>
@@ -441,6 +459,7 @@
           </div>
           <p class="spotlight-desc">WhatsApp, Telegram and email answered 24/7. Search across your own listings and Zonaprop, Argenprop, MercadoLibre. Automatic visit assignment and daily reports.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Agencies getting enquiries via WhatsApp and property portals</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -465,7 +484,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-spot-id="embudo-reclutamiento">
+        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-loc="ar cl br us" data-spot-id="embudo-reclutamiento">
           <div class="spot-top">
             <span class="spotlight-num">11</span>
             <div>
@@ -475,6 +494,7 @@
           </div>
           <p class="spotlight-desc">From job opening to hire, no copy-paste: posting to job boards, candidate capture and validation, shortlisting and emails, with a person deciding at every stage.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Companies running many hiring searches at once</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Chile · Adaptable by swapping sources and formats: Argentina, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -499,7 +519,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="cobranza">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br us" data-spot-id="cobranza">
           <div class="spot-top">
             <span class="spotlight-num">12</span>
             <div>
@@ -509,6 +529,7 @@
           </div>
           <p class="spotlight-desc">Sorts every unpaid invoice by days overdue, drafts the right reminder for each customer and sends the team a summary. Flags invoices that no longer appear in accounts receivable. A person reviews before anything is sent.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Finance teams that chase collections by hand</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> No local rules: adapts to any market</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -528,7 +549,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="cartola-asientos">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br us" data-spot-id="cartola-asientos">
           <div class="spot-top">
             <span class="spotlight-num">13</span>
             <div>
@@ -538,6 +559,7 @@
           </div>
           <p class="spotlight-desc">Takes the already-parsed bank statement lines and proposes a double-entry journal entry for each one, using your rules and chart of accounts. Anything it doesn't recognise goes to “To classify” and is flagged. It never posts: entries are left ready for approval.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accounting firms and teams that key in bank entries by hand</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> No local rules: adapts to any market</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -557,16 +579,17 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="cuadratura-sii">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br" data-spot-id="cuadratura-sii">
           <div class="spot-top">
             <span class="spotlight-num">14</span>
             <div>
-              <div class="spotlight-tag">Finance · Chile</div>
+              <div class="spotlight-tag">Finance</div>
               <h3 class="spotlight-title">SII Reconciliation and F29 Pre-close</h3>
             </div>
           </div>
           <p class="spotlight-desc">Matches the SII Purchase and Sales Register (Chile) against the books by RUT, document type and folio number. Separates what matches from what differs or is missing, and builds the F29 VAT pre-close with a suggested action for every difference.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accountants and tax teams in Chile closing the F29 every month</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Chile · Adaptable by rebuilding the local rules: Argentina, Brazil</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -586,16 +609,17 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="honorarios">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br" data-spot-id="honorarios">
           <div class="spot-top">
             <span class="spotlight-num">15</span>
             <div>
-              <div class="spotlight-tag">Finance · Chile</div>
+              <div class="spotlight-tag">Finance</div>
               <h3 class="spotlight-title">Fee Receipts and Withholdings</h3>
             </div>
           </div>
           <p class="spotlight-desc">Recalculates the withholding on each fee receipt (boleta de honorarios, Chile), detects duplicates and invalid RUTs, and leaves totals per provider as the basis for the annual sworn statement. The rate is a parameter your accountant confirms.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Companies and accounting firms in Chile that receive fee receipts</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Chile · Adaptable by rebuilding the local rules: Argentina, Brazil</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -615,7 +639,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-spot-id="gateway-proveedores">
+        <article class="spotlight-slide" data-spot-slide data-cat="fin" data-loc="ar cl br us" data-spot-id="gateway-proveedores">
           <div class="spot-top">
             <span class="spotlight-num">16</span>
             <div>
@@ -625,6 +649,7 @@
           </div>
           <p class="spotlight-desc">One inbox for supplier emails: the LLM classifies them, extracts data from invoices and payment orders, answers payment queries using verified data only, and hands off to a person whenever it is unsure.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Accounts payable teams receiving invoices and queries by email</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by swapping sources and formats: Chile, Brazil, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -644,16 +669,17 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-spot-id="alta-personal">
+        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-loc="ar cl br" data-spot-id="alta-personal">
           <div class="spot-top">
             <span class="spotlight-num">17</span>
             <div>
-              <div class="spotlight-tag">HR · Chile</div>
+              <div class="spotlight-tag">HR</div>
               <h3 class="spotlight-title">Hiring Paperwork and Employee Files</h3>
             </div>
           </div>
           <p class="spotlight-desc">Takes contracts that have already been read, registers the hire with Chile's labour authority (DT) through a robot, creates the employee file in Drive and notifies HR of what is still missing plus any legal alerts. Contracts the DT would reject are stopped and reported.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> HR teams in Chile with frequent hires and manual contract registration</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Chile · Adaptable by rebuilding the local rules: Argentina, Brazil</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -673,16 +699,17 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-spot-id="finiquito">
+        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-loc="ar cl br" data-spot-id="finiquito">
           <div class="spot-top">
             <span class="spotlight-num">18</span>
             <div>
-              <div class="spotlight-tag">HR · Chile</div>
+              <div class="spotlight-tag">HR</div>
               <h3 class="spotlight-title">Contract Termination and Severance</h3>
             </div>
           </div>
           <p class="spotlight-desc">Calculates the draft settlement (pro-rata holiday pay, severance for years of service and notice pay), stops the process if social-security contributions are overdue and notifies HR. A labour lawyer validates the figures before anything is signed.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> HR teams and labour firms in Chile that calculate settlements by hand</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Chile · Adaptable by rebuilding the local rules: Argentina, Brazil</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -702,7 +729,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-spot-id="licencias-vacaciones">
+        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-loc="ar cl br us" data-spot-id="licencias-vacaciones">
           <div class="spot-top">
             <span class="spotlight-num">19</span>
             <div>
@@ -712,6 +739,7 @@
           </div>
           <p class="spotlight-desc">Employees request through a form; the flow checks the holiday balance, sends the manager an email with Approve and Reject buttons, logs sick leave and every morning flags what is expiring or unanswered.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> HR teams managing vacation and leave through email and spreadsheets</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> No local rules: adapts to any market</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -731,16 +759,17 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-spot-id="prenomina">
+        <article class="spotlight-slide" data-spot-slide data-cat="ppl" data-loc="ar cl br" data-spot-id="prenomina">
           <div class="spot-top">
             <span class="spotlight-num">20</span>
             <div>
-              <div class="spotlight-tag">HR · Chile</div>
+              <div class="spotlight-tag">HR</div>
               <h3 class="spotlight-title">Payroll Inputs, Pre-payroll and Previred</h3>
             </div>
           </div>
           <p class="spotlight-desc">Gathers the month's payroll inputs and calculates the pre-payroll: pro-rata salary, overtime and pension, health and unemployment-insurance deductions. Flags alerts and leaves a per-pension-fund sheet ready to review before Previred. It does not file or pay.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> HR teams and accountants in Chile closing payroll every month</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Chile · Adaptable by rebuilding the local rules: Argentina, Brazil</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -760,7 +789,7 @@
             </div>
           </div>
         </article>
-        <article class="spotlight-slide" data-spot-slide data-cat="ind" data-spot-id="juridico-art">
+        <article class="spotlight-slide" data-spot-slide data-cat="ind" data-loc="ar cl us" data-spot-id="juridico-art">
           <div class="spot-top">
             <span class="spotlight-num">21</span>
             <div>
@@ -770,6 +799,7 @@
           </div>
           <p class="spotlight-desc">For firms defending insurers with many active cases: sorts incoming notifications from email and calculates the deadline in business days, registers a new claim from a dictated audio note, and prepares the periodic report for each insurer in its own format. The lawyer reviews and decides.</p>
           <p class="spot-for"><span class="spot-k">Who it's for</span> Law firms with many active cases, such as those defending workers' compensation insurers (ART)</p>
+          <p class="spot-for spot-mkt"><span class="spot-k">Markets</span> Built for Argentina · Adaptable by rebuilding the local rules: Chile, United States</p>
           <div class="spot-panel">
             <div class="spot-k">Results</div>
             <div class="spot-kpis">
@@ -804,13 +834,13 @@
         <li data-cat="ppl"><button type="button" data-spot-go="10" aria-current="false"><span class="n">11</span><span class="t">Recruitment Funnel<span class="c">HR</span></span></button></li>
         <li data-cat="fin"><button type="button" data-spot-go="11" aria-current="false"><span class="n">12</span><span class="t">Overdue Invoice Collections<span class="c">Finance</span></span></button></li>
         <li data-cat="fin"><button type="button" data-spot-go="12" aria-current="false"><span class="n">13</span><span class="t">Bank Statement to Journal Entries<span class="c">Finance</span></span></button></li>
-        <li data-cat="fin"><button type="button" data-spot-go="13" aria-current="false"><span class="n">14</span><span class="t">SII Reconciliation and F29 Pre-close<span class="c">Finance · Chile</span></span></button></li>
-        <li data-cat="fin"><button type="button" data-spot-go="14" aria-current="false"><span class="n">15</span><span class="t">Fee Receipts and Withholdings<span class="c">Finance · Chile</span></span></button></li>
+        <li data-cat="fin"><button type="button" data-spot-go="13" aria-current="false"><span class="n">14</span><span class="t">SII Reconciliation and F29 Pre-close<span class="c">Finance</span></span></button></li>
+        <li data-cat="fin"><button type="button" data-spot-go="14" aria-current="false"><span class="n">15</span><span class="t">Fee Receipts and Withholdings<span class="c">Finance</span></span></button></li>
         <li data-cat="fin"><button type="button" data-spot-go="15" aria-current="false"><span class="n">16</span><span class="t">Supplier Gateway<span class="c">Finance</span></span></button></li>
-        <li data-cat="ppl"><button type="button" data-spot-go="16" aria-current="false"><span class="n">17</span><span class="t">Hiring Paperwork and Employee Files<span class="c">HR · Chile</span></span></button></li>
-        <li data-cat="ppl"><button type="button" data-spot-go="17" aria-current="false"><span class="n">18</span><span class="t">Contract Termination and Severance<span class="c">HR · Chile</span></span></button></li>
+        <li data-cat="ppl"><button type="button" data-spot-go="16" aria-current="false"><span class="n">17</span><span class="t">Hiring Paperwork and Employee Files<span class="c">HR</span></span></button></li>
+        <li data-cat="ppl"><button type="button" data-spot-go="17" aria-current="false"><span class="n">18</span><span class="t">Contract Termination and Severance<span class="c">HR</span></span></button></li>
         <li data-cat="ppl"><button type="button" data-spot-go="18" aria-current="false"><span class="n">19</span><span class="t">Leave and Vacation<span class="c">HR</span></span></button></li>
-        <li data-cat="ppl"><button type="button" data-spot-go="19" aria-current="false"><span class="n">20</span><span class="t">Payroll Inputs, Pre-payroll and Previred<span class="c">HR · Chile</span></span></button></li>
+        <li data-cat="ppl"><button type="button" data-spot-go="19" aria-current="false"><span class="n">20</span><span class="t">Payroll Inputs, Pre-payroll and Previred<span class="c">HR</span></span></button></li>
         <li data-cat="ind"><button type="button" data-spot-go="20" aria-current="false"><span class="n">21</span><span class="t">Law Firms · Deadlines and Claims<span class="c">Law firms</span></span></button></li>
         </ol>
       </div>
@@ -840,6 +870,6 @@
   </div>
 
 </div>
-<script src="spotlight.js?v=20261106b"></script>
+<script src="spotlight.js?v=20261203a"></script>
 </body>
 </html>

@@ -8,6 +8,8 @@
     var slides = Array.prototype.slice.call(root.querySelectorAll('[data-spot-slide]'));
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-spot-go]'));
     var chips = Array.prototype.slice.call(root.querySelectorAll('[data-spot-filter]'));
+    var locChips = Array.prototype.slice.call(root.querySelectorAll('[data-spot-loc]'));
+    var curCat = 'all', curLoc = 'all';
     var bar = root.querySelector('.spotlight-progress span');
     var counter = root.querySelector('[data-spot-current]');
     var total = root.querySelector('[data-spot-total]');
@@ -69,11 +71,19 @@
       elapsed = 0;
       paint();
     }
-    function filter(cat) {
+    function filter(cat, loc) {
+      if (cat !== undefined) curCat = cat;
+      if (loc !== undefined) curLoc = loc;
       visible = [];
-      slides.forEach(function (s, k) { if (cat === 'all' || s.getAttribute('data-cat') === cat) visible.push(k); });
+      slides.forEach(function (s, k) {
+        var okCat = curCat === 'all' || s.getAttribute('data-cat') === curCat;
+        var okLoc = curLoc === 'all' || (' ' + (s.getAttribute('data-loc') || '') + ' ').indexOf(' ' + curLoc + ' ') >= 0;
+        if (okCat && okLoc) visible.push(k);
+      });
       tabs.forEach(function (t, k) { t.parentNode.hidden = visible.indexOf(k) < 0; });
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-spot-filter') === cat ? 'true' : 'false'); });
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-spot-filter') === curCat ? 'true' : 'false'); });
+      locChips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-spot-loc') === curLoc ? 'true' : 'false'); });
+      if (!visible.length) { visible = slides.map(function (_, k) { return k; }); curCat = 'all'; curLoc = 'all'; filter(); return; }
       show(0);
     }
     function tick(t) {
@@ -87,7 +97,7 @@
     function openById(id) {
       for (var k = 0; k < slides.length; k++) {
         if (slides[k].getAttribute('data-spot-id') === id) {
-          filter('all');
+          filter('all', 'all');
           show(k);
           setStopped(true);
           return true;
@@ -104,6 +114,9 @@
     });
     chips.forEach(function (c) {
       c.addEventListener('click', function () { filter(c.getAttribute('data-spot-filter')); setStopped(true); });
+    });
+    locChips.forEach(function (c) {
+      c.addEventListener('click', function () { filter(undefined, c.getAttribute('data-spot-loc')); setStopped(true); });
     });
     // Pause while a real mouse is over it, or while keyboard focus is inside.
     // Taps and mouse clicks don't count, so the rotation never gets stuck.
