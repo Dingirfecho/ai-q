@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang-hrefs="{&quot;es&quot;:&quot;cartola-asientos.html&quot;,&quot;en&quot;:&quot;cartola-asientos-en.html&quot;,&quot;pt&quot;:&quot;cartola-asientos-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extrato a Lançamentos Contábeis · AI-Q</title>
+<meta name="description" content="Pega os movimentos do extrato já lidos e propõe o lançamento de partida dobrada de cada um, conforme suas regras e seu plano de contas. Não contabiliza nada: deixa os lançamentos para aprovação.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="soluciones-pt.html">Soluções</a>
+      <a class="nav-link" href="consultoria-pt.html">Consultoria</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnóstico ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Tipos</a>
+          <a href="framework.html#cases">Casos</a>
+          <a href="sama-pt.html">SAMA</a>
+          <a href="quiz.html">Fazer o Teste →</a>
+        </div>
+      </div>
+      <a class="nav-link" href="cartola-asientos.html" onclick="AIQ_setLangPref('es')">ES</a>
+      <a class="nav-link" href="cartola-asientos-en.html" onclick="AIQ_setLangPref('en')">EN</a>
+      <span class="nav-link lang-current" aria-current="true">PT</span><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agende uma ligação →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-CAS-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUÇÃO</span><span>FOLHA 13 / FINANÇAS · CONTABILIDADE</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solução · Finanças · Contabilidade</div>
+      <h1 class="display-xl">Extrato bancário a <span class="accent">lançamentos contábeis</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"Cada movimento do banco, com seu lançamento pronto para aprovar."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">Continua o trabalho de ler e conferir o extrato: pega esses movimentos e monta o lançamento de cada um com a conta certa. O que não reconhece vai para uma conta «A classificar» e é sinalizado, em vez de inventar uma imputação.</p>
+      <p class="mt-4"><a class="btn" href="soluciones-pt.html#cartola-asientos">← Todas as soluções</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · O problema</div><h2 class="display-lg mt-4">Lançar à mão o que o banco já disse</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">Cada linha do extrato é redigitada, escolhe-se a conta e lançam-se débito e crédito. É trabalho repetitivo em que o erro está na conta errada, no lançamento descasado ou no movimento lançado duas vezes.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Lançamentos <span class="accent">sem digitar</span></p>
+      <p class="muted">As regras são escritas uma vez. Depois cada movimento reconhecido sai com seu lançamento.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · A solução</div><h2 class="display-lg mt-4">Como funciona, em 6 passos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Movimentos já lidos</div><div class="step-desc">Entram da leitura do extrato ou de um export do banco, com data, histórico, débito e crédito.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Regras por histórico</div><div class="step-desc">Cada regra procura palavras no histórico e diz se vale para débitos, créditos ou ambos. A primeira que casa vence.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Partida dobrada</div><div class="step-desc">Cada movimento gera duas linhas: a conta de contrapartida e a conta do banco, pelo mesmo valor.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">O que não se reconhece</div><div class="step-desc">Vai para «A classificar» com o status «Revisar: sem conta atribuída». Nunca se imputa por intuição.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Controles</div><div class="step-desc">Um movimento sem valor não gera lançamento. Um com débito e crédito ao mesmo tempo gera os dois e pede revisão.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Resumo para aprovar</div><div class="step-desc">Um e-mail com os lançamentos propostos, os totais de débito e crédito, os que não fecham e os a revisar.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · Como opera</div><h2 class="display-lg mt-4">O que esperar</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">2</div><div class="kicker">Linhas por lançamento: débito e crédito</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Conta «A classificar» para o desconhecido</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Id estável por lançamento, sem repetidos</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Lançamentos contabilizados sem sua aprovação</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · O que inclui</div><h2 class="display-lg mt-4">Uma solução completa</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Seu plano de contas</div><div class="feature-desc">As contas do exemplo são trocadas pelo <strong>seu plano de contas</strong> e pelo formato de importação do seu software contábil.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">Id estável do lançamento</div><div class="feature-desc">O número sai da data, do histórico e dos valores, não da ordem do extrato: se reprocessar, <strong>nada se duplica</strong>.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Linhas fora do extrato</div><div class="feature-desc">Se uma linha guardada deixa de sair na corrida, fica marcada <strong>«Não contabilizar sem revisar»</strong>. Não se apaga.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">Regras editáveis</div><div class="feature-desc">Adicionar uma regra é adicionar uma linha com as palavras-chave, a conta e se vale para débitos ou créditos.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">Rastreabilidade</div><div class="feature-desc">Cada linha guarda período, lançamento, conta, débito, crédito e status numa tabela para consultar e exportar.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Aprovação humana</div><div class="feature-desc">O processo <strong>propõe</strong>; a contabilidade aprova e contabiliza. Não mexe no seu livro.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Por que funciona</div><h2 class="display-lg mt-4">Regras contábeis à vista</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">As regras são <strong>suas e legíveis</strong>: palavras-chave, conta e sentido. Roda sobre um <strong>orquestrador</strong> na nuvem ou no seu servidor, e os lançamentos ficam no <strong>seu</strong> sistema.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orquestrador</span>
+        <span class="tech-pill">ERP</span>
+        <span class="tech-pill">E-mail</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · Para quem</div><h2 class="display-lg mt-4">Para quem é esta solução</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASO 01</div><div class="next-desc"><strong>Escritórios e áreas contábeis</strong> que lançam à mão os lançamentos do banco.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 02</div><div class="next-desc">Empresas com <strong>muitos movimentos mensais</strong> de bancos, gateways de pagamento e tarifas.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 03</div><div class="next-desc">Equipes que querem <strong>critérios de imputação consistentes</strong> entre períodos e pessoas.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 04</div><div class="next-desc">Quem já <strong>lê e confere o extrato</strong> e precisa do passo seguinte.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adaptação a outros mercados</h4><p class="body-lg" style="margin:0;">As regras e o plano de contas são refeitos para cada país e para o formato de importação do seu software contábil.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Próximos passos</div><h2 class="display-lg mt-4">Como avançamos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">PASSO 01 · 30 minutos</div><div class="next-title">Demo ao vivo</div><div class="next-desc">Mostramos o processo com <strong>dados de exemplo do seu setor</strong>. Se depois da demo você não vir valor, não há próximo passo.</div></div>
+      <div class="next-card"><div class="next-eyebrow">PASSO 02 · 2 semanas</div><div class="next-title">Implementação piloto</div><div class="next-desc">Instalamos com <strong>seus dados, suas regras e seus sistemas</strong>, testamos com um período real e deixamos funcionando.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Próximo passo</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">Vamos ver funcionando no seu caso?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agende 30 minutos para ver o processo em ação. Sem compromisso, sem slides genéricos.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Solicitar uma demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Extrato%20a%20Lançamentos%20Contábeis">Falar com um consultor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>FIM DA FOLHA 13</span>
+    <span class="accent">ai-q.fit · cartola-asientos</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>

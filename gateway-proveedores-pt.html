@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang-hrefs="{&quot;es&quot;:&quot;gateway-proveedores.html&quot;,&quot;en&quot;:&quot;gateway-proveedores-en.html&quot;,&quot;pt&quot;:&quot;gateway-proveedores-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gateway de Fornecedores · AI-Q</title>
+<meta name="description" content="Classifica cada e-mail de fornecedor, registra faturas e ordens de pagamento com controles, responde consultas só com dados verificados e encaminha a uma pessoa o que não está claro.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="soluciones-pt.html">Soluções</a>
+      <a class="nav-link" href="consultoria-pt.html">Consultoria</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnóstico ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Tipos</a>
+          <a href="framework.html#cases">Casos</a>
+          <a href="sama-pt.html">SAMA</a>
+          <a href="quiz.html">Fazer o Teste →</a>
+        </div>
+      </div>
+      <a class="nav-link" href="gateway-proveedores.html" onclick="AIQ_setLangPref('es')">ES</a>
+      <a class="nav-link" href="gateway-proveedores-en.html" onclick="AIQ_setLangPref('en')">EN</a>
+      <span class="nav-link lang-current" aria-current="true">PT</span><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agende uma ligação →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-GWP-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUÇÃO</span><span>FOLHA 16 / CONTAS A PAGAR · FORNECEDORES</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solução · Contas a pagar · Fornecedores</div>
+      <h1 class="display-xl">Uma única porta para <span class="accent">os e-mails de fornecedores</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"Cada e-mail para seu circuito; o duvidoso, para uma pessoa."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">A caixa de fornecedores recebe de tudo: faturas, ordens de pagamento, perguntas sobre um pagamento, certificados. Este processo lê cada e-mail com seu anexo, decide a que circuito vai e o processa. Se não tiver certeza, marca para revisão.</p>
+      <p class="mt-4"><a class="btn" href="soluciones-pt.html#gateway-proveedores">← Todas as soluções</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · O problema</div><h2 class="display-lg mt-4">Uma caixa atendida por um analista de cada vez</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">Contas a pagar abre cada e-mail, decide se é fatura ou consulta, lança dados à mão e responde o mesmo uma e outra vez («quando vão me pagar?»). O urgente se mistura com o repetitivo e um documento duplicado passa sem que ninguém veja.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Cada e-mail, <span class="accent">no seu circuito</span></p>
+      <p class="muted">O que é claro se resolve sozinho. O duvidoso chega a um analista com o contexto já montado.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · A solução</div><h2 class="display-lg mt-4">Como funciona, em 6 passos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Chega o e-mail</div><div class="step-desc">Com assunto, corpo e anexo (PDF ou imagem). Hoje entra por um acesso web; em produção, da caixa de e-mail.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Classificação</div><div class="step-desc">Um LLM o classifica em fatura ou ordem de pagamento, consulta, certificado de retenção ou outro, com um nível de confiança. Na dúvida, vai para revisão.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Faturas e ordens de pagamento</div><div class="step-desc">Extrai um registro por documento e valida identificação fiscal, formato do comprovante, valor, data, duplicatas e confiança de leitura.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Consultas</div><div class="step-desc">Responde apenas com os dados verificados de pagamentos do fornecedor. Se não bastarem, não inventa: encaminha.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Encaminhamento com contexto</div><div class="step-desc">O que vai para uma pessoa chega com o fornecedor, o tema e os comprovantes relacionados já montados.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Bandeja com rastreabilidade</div><div class="step-desc">Cada documento ou consulta fica com status, circuito, motivo, confiança e tempo de processamento.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · Como opera</div><h2 class="display-lg mt-4">O que esperar</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">4</div><div class="kicker">Circuitos: faturas e OP, consultas, retenções e outros</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">2</div><div class="kicker">Limiares de confiança: leitura e resposta</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Linha por documento, com motivo se precisar revisar</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Respostas com dados não verificados</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · O que inclui</div><h2 class="display-lg mt-4">Uma solução completa</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Controles em cada documento</div><div class="feature-desc">Valida o <strong>dígito verificador</strong> da identificação fiscal, o formato do comprovante, o valor, a data e as duplicatas.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">Responde só com dados verificados</div><div class="feature-desc">Cada dado citado numa resposta deve existir na base de pagamentos. Se citar algo que não está, <strong>é encaminhado</strong>.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Limiar de confiança</div><div class="feature-desc">Uma leitura ou resposta com <strong>confiança baixa</strong> não é registrada nem enviada: vai para uma pessoa.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">Fora do circuito</div><div class="feature-desc">Os certificados de retenção <strong>não são processados</strong> aqui: são encaminhados a uma pessoa com o motivo.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">Planilha pronta para o ERP</div><div class="feature-desc">O que é registrado sem dúvidas fica numa planilha pronta para o lançamento contábil no seu ERP.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Portal de acompanhamento</div><div class="feature-desc">Uma tela mostra a bandeja ao vivo, com o registrado, o respondido e o que aguarda um analista.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Por que funciona</div><h2 class="display-lg mt-4">Um LLM com limites, não um chatbot solto</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">O <strong>LLM lê e redige</strong>; as <strong>regras validam e decidem</strong>. Nunca responde com dados que não estejam na sua base e encaminha na dúvida. Roda sobre um <strong>orquestrador</strong>, e os dados ficam nos <strong>seus</strong> sistemas.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orquestrador</span>
+        <span class="tech-pill">LLM</span>
+        <span class="tech-pill">ERP</span>
+        <span class="tech-pill">E-mail</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · Para quem</div><h2 class="display-lg mt-4">Para quem é esta solução</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASO 01</div><div class="next-desc">Áreas de <strong>contas a pagar</strong> que recebem centenas de e-mails de fornecedores.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 02</div><div class="next-desc">Empresas em que a mesma pergunta («quando vão me pagar?») <strong>é respondida todo dia</strong>.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 03</div><div class="next-desc">Organizações que precisam de <strong>rastreabilidade</strong> de cada fatura e ordem de pagamento recebidas.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 04</div><div class="next-desc">Equipes que querem <strong>automatizar sem perder o controle</strong> do duvidoso.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adaptação a outros mercados</h4><p class="body-lg" style="margin:0;">A versão da demo foi pensada para a Argentina (CUIT e comprovantes A, B, C, M, E). Para Chile, Brasil ou Estados Unidos mudam a identificação fiscal e o formato do comprovante.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Próximos passos</div><h2 class="display-lg mt-4">Como avançamos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">PASSO 01 · 30 minutos</div><div class="next-title">Demo ao vivo</div><div class="next-desc">Mostramos o processo com <strong>dados de exemplo do seu setor</strong>. Se depois da demo você não vir valor, não há próximo passo.</div></div>
+      <div class="next-card"><div class="next-eyebrow">PASSO 02 · 2 semanas</div><div class="next-title">Implementação piloto</div><div class="next-desc">Instalamos com <strong>seus dados, suas regras e seus sistemas</strong>, testamos com um período real e deixamos funcionando.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Próximo passo</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">Vamos ver funcionando no seu caso?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agende 30 minutos para ver o processo em ação. Sem compromisso, sem slides genéricos.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Solicitar uma demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Gateway%20de%20Fornecedores">Falar com um consultor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>FIM DA FOLHA 16</span>
+    <span class="accent">ai-q.fit · gateway-proveedores</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>

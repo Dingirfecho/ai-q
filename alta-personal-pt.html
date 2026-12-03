@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang-hrefs="{&quot;es&quot;:&quot;alta-personal.html&quot;,&quot;en&quot;:&quot;alta-personal-en.html&quot;,&quot;pt&quot;:&quot;alta-personal-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admissão e Pastas de Funcionário · AI-Q</title>
+<meta name="description" content="Pega os contratos já lidos, registra a admissão na autoridade trabalhista com um robô, cria a pasta do funcionário e avisa o RH o que falta e os alertas legais.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="soluciones-pt.html">Soluções</a>
+      <a class="nav-link" href="consultoria-pt.html">Consultoria</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnóstico ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Tipos</a>
+          <a href="framework.html#cases">Casos</a>
+          <a href="sama-pt.html">SAMA</a>
+          <a href="quiz.html">Fazer o Teste →</a>
+        </div>
+      </div>
+      <a class="nav-link" href="alta-personal.html" onclick="AIQ_setLangPref('es')">ES</a>
+      <a class="nav-link" href="alta-personal-en.html" onclick="AIQ_setLangPref('en')">EN</a>
+      <span class="nav-link lang-current" aria-current="true">PT</span><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agende uma ligação →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-ALT-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUÇÃO</span><span>FOLHA 17 / RH · ADMISSÕES</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solução · RH · Admissões</div>
+      <h1 class="display-xl">Admissão de pessoal e <span class="accent">pastas de funcionário</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"Um contrato assinado, uma admissão registrada e uma pasta montada."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">Depois que o contrato foi lido, este processo o traduz nos códigos exigidos pelo órgão trabalhista, registra a admissão, monta a pasta do funcionário e avisa o RH. Se o contrato não passaria na validação, barra e informa antes de enviar.</p>
+      <p class="mt-4"><a class="btn" href="soluciones-pt.html#alta-personal">← Todas as soluções</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · O problema</div><h2 class="display-lg mt-4">Um trâmite manual para cada admissão</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">Cada admissão exige copiar o contrato num portal, criar a pasta, reunir os documentos e lembrar dos prazos legais. Um dado errado faz o registro ser rejeitado, e ninguém percebe até o prazo vencer.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Registro com <span class="accent">protocolo ou erro informado</span></p>
+      <p class="muted">Cada admissão termina com um resultado claro: registrada, ou barrada com o motivo.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · A solução</div><h2 class="display-lg mt-4">Como funciona, em 6 passos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Contrato já lido</div><div class="step-desc">Entra o contrato em PDF com seus dados já extraídos pelo passo anterior de leitura.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Tradução para códigos</div><div class="step-desc">Converte cargo, jornada, tipo de contrato e demais dados nos códigos usados pelo órgão trabalhista.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Validações prévias</div><div class="step-desc">Se o contrato tiver algo que o órgão rejeitaria, barra e avisa antes de tentar o registro.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Registro por um robô</div><div class="step-desc">Um robô completa o registro no portal e devolve o número de protocolo, ou o erro, se houver.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Pasta do funcionário</div><div class="step-desc">Cria a pasta do funcionário na sua nuvem com o contrato dentro.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Aviso ao RH</div><div class="step-desc">Um e-mail com o status do registro, o link da pasta, os documentos que faltam pedir e os alertas legais.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · Como opera</div><h2 class="display-lg mt-4">O que esperar</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Registro por contrato, com protocolo ou erro</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Pasta de funcionário com o contrato dentro</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">E-mail ao RH com o que falta e os alertas</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Contratos rejeitados sem aviso</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · O que inclui</div><h2 class="display-lg mt-4">Uma solução completa</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Barra o que seria rejeitado</div><div class="feature-desc">Os contratos que o órgão <strong>rejeitaria</strong> são barrados e informados, em vez de sujar o registro.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">Protocolo ou erro, sempre</div><div class="feature-desc">Cada admissão devolve <strong>um resultado concreto</strong>: o protocolo do registro ou o motivo do erro.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Alertas legais</div><div class="feature-desc">Revisa os <strong>prazos e a jornada legal</strong> em cada admissão e avisa o RH.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">Documentos pendentes</div><div class="feature-desc">O RH recebe a lista do que <strong>ainda precisa ser pedido</strong> ao funcionário.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">Pasta na sua nuvem</div><div class="feature-desc">A pasta fica no <strong>seu</strong> armazenamento, não numa ferramenta à parte.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Parte de uma cadeia</div><div class="feature-desc">Conecta-se com a leitura do contrato e, adiante, com a pré-folha e a rescisão de contrato.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Por que funciona</div><h2 class="display-lg mt-4">Um robô com controle, não um clique às cegas</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">O registro é feito por um robô no portal oficial, mas <strong>só depois de validar</strong>. Roda sobre um <strong>orquestrador</strong> na nuvem ou no seu servidor, e as pastas ficam no <strong>seu</strong> armazenamento.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orquestrador</span>
+        <span class="tech-pill">Nuvem</span>
+        <span class="tech-pill">E-mail</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · Para quem</div><h2 class="display-lg mt-4">Para quem é esta solução</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASO 01</div><div class="next-desc">Equipes de <strong>RH</strong> com admissões frequentes e registro manual de contratos.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 02</div><div class="next-desc">Empresas que <strong>contratam em volume</strong>: varejo, serviços, saúde, logística.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 03</div><div class="next-desc"><strong>Escritórios trabalhistas</strong> que gerenciam admissões de vários clientes.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 04</div><div class="next-desc">Equipes que querem <strong>cumprir os prazos legais</strong> sem depender da memória.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adaptação a outros mercados</h4><p class="body-lg" style="margin:0;">A versão da demo usa os códigos e o portal da Dirección del Trabajo do Chile. Na Argentina o equivalente é o registro de admissão na ARCA; no Brasil, o eSocial.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Próximos passos</div><h2 class="display-lg mt-4">Como avançamos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">PASSO 01 · 30 minutos</div><div class="next-title">Demo ao vivo</div><div class="next-desc">Mostramos o processo com <strong>dados de exemplo do seu setor</strong>. Se depois da demo você não vir valor, não há próximo passo.</div></div>
+      <div class="next-card"><div class="next-eyebrow">PASSO 02 · 2 semanas</div><div class="next-title">Implementação piloto</div><div class="next-desc">Instalamos com <strong>seus dados, suas regras e seus sistemas</strong>, testamos com um período real e deixamos funcionando.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Próximo passo</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">Vamos ver funcionando no seu caso?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agende 30 minutos para ver o processo em ação. Sem compromisso, sem slides genéricos.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Solicitar uma demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Admissão%20e%20Pastas%20de%20Funcionário">Falar com um consultor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>FIM DA FOLHA 17</span>
+    <span class="accent">ai-q.fit · alta-personal</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>
