@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es" data-lang-hrefs="{&quot;es&quot;:&quot;alta-personal.html&quot;,&quot;en&quot;:&quot;alta-personal-en.html&quot;,&quot;pt&quot;:&quot;alta-personal-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alta de Personal y Legajos · AI-Q</title>
+<meta name="description" content="Toma los contratos ya leídos, registra el alta ante la autoridad laboral con un robot, crea el legajo del trabajador y avisa a RR.HH. lo que falta y las alertas legales.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="soluciones.html">Soluciones</a>
+      <a class="nav-link" href="consultoria.html">Consultoría</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnóstico ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Tipos</a>
+          <a href="framework.html#cases">Casos</a>
+          <a href="sama.html">SAMA</a>
+          <a href="quiz.html">Hacer el Test →</a>
+        </div>
+      </div>
+      <span class="nav-link lang-current" aria-current="true">ES</span>
+      <a class="nav-link" href="alta-personal-en.html" onclick="AIQ_setLangPref('en')">EN</a>
+      <a class="nav-link" href="alta-personal-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agendá una llamada →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-ALT-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUCIÓN</span><span>HOJA 17 / RR.HH. · ALTAS</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solución · RR.HH. · Altas</div>
+      <h1 class="display-xl">Alta de personal y <span class="accent">legajos</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"Un contrato firmado, un alta registrada y un legajo armado."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">Cuando el contrato ya fue leído, este proceso lo traduce a los códigos que pide el organismo laboral, registra el alta, arma la carpeta del trabajador y avisa a RR.HH. Si el contrato no pasaría la validación, lo frena y lo informa antes de enviarlo.</p>
+      <p class="mt-4"><a class="btn" href="soluciones.html#alta-personal">← Todas las soluciones</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · El problema</div><h2 class="display-lg mt-4">Un trámite manual por cada ingreso</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">Cada ingreso implica volcar el contrato a un portal, crear la carpeta, juntar los documentos y recordar los plazos legales. Un dato mal cargado hace que el registro sea rechazado, y nadie se entera hasta que vence el plazo.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Registro con <span class="accent">folio o error informado</span></p>
+      <p class="muted">Cada alta termina con un resultado claro: registrada, o frenada con el motivo.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · La solución</div><h2 class="display-lg mt-4">Cómo funciona, en 6 pasos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Contrato ya leído</div><div class="step-desc">Entra el contrato en PDF con sus datos extraídos, como resultado del paso anterior de lectura.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Traducción a códigos</div><div class="step-desc">Convierte cargo, jornada, tipo de contrato y demás datos a los códigos que usa el organismo laboral.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Validaciones previas</div><div class="step-desc">Si el contrato tiene algo que el organismo rechazaría, se frena y se avisa antes de intentar el registro.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Registro con un robot</div><div class="step-desc">Un robot completa el registro en el portal y devuelve el número de folio, o el error si lo hubo.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Legajo del trabajador</div><div class="step-desc">Crea la carpeta del trabajador en tu nube con el contrato adentro.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Aviso a RR.HH.</div><div class="step-desc">Un mail con el estado del registro, el link al legajo, los documentos que faltan pedir y las alertas legales.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · Cómo opera</div><h2 class="display-lg mt-4">Lo que puede esperar</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Registro por contrato, con folio o error</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Carpeta de legajo con el contrato adentro</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Mail a RR.HH. con lo que falta y las alertas</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Contratos rechazados sin aviso</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · Qué incluye</div><h2 class="display-lg mt-4">Una solución completa</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Frena lo que sería rechazado</div><div class="feature-desc">Los contratos que el organismo <strong>rechazaría</strong> se detienen y se informan, en vez de ensuciar el registro.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">Folio o error, siempre</div><div class="feature-desc">Cada alta devuelve <strong>un resultado concreto</strong>: el folio del registro o el motivo del error.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Alertas legales</div><div class="feature-desc">Revisa los <strong>plazos y la jornada legal</strong> en cada alta y los avisa a RR.HH.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">Documentos pendientes</div><div class="feature-desc">RR.HH. recibe la lista de lo que <strong>todavía hay que pedirle</strong> al trabajador.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">Legajo en tu nube</div><div class="feature-desc">La carpeta queda en <strong>tu</strong> almacenamiento, no en una herramienta aparte.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Parte de una cadena</div><div class="feature-desc">Se conecta con la lectura del contrato y, más adelante, con la pre-nómina y el término de contrato.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Por qué funciona</div><h2 class="display-lg mt-4">Un robot con control, no un clic a ciegas</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">El registro lo hace un robot sobre el portal oficial, pero <strong>solo después de validar</strong>. Corre sobre un <strong>orquestador</strong> en la nube o en tu servidor, y los legajos quedan en <strong>tu</strong> almacenamiento.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orquestador</span>
+        <span class="tech-pill">Nube</span>
+        <span class="tech-pill">Email</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · A quién aplica</div><h2 class="display-lg mt-4">Para quién es esta solución</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASO 01</div><div class="next-desc">Equipos de <strong>RR.HH.</strong> con altas frecuentes y registro manual de contratos.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 02</div><div class="next-desc">Empresas que <strong>contratan por volumen</strong>: retail, servicios, salud, logística.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 03</div><div class="next-desc"><strong>Estudios laborales</strong> que gestionan altas de varios clientes.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 04</div><div class="next-desc">Equipos que quieren <strong>cumplir los plazos legales</strong> sin depender de la memoria.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adaptación a otros mercados</h4><p class="body-lg" style="margin:0;">La versión de la demo usa los códigos y el portal de la Dirección del Trabajo de Chile. En Argentina el equivalente es el alta temprana en ARCA; en Brasil, el eSocial.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Próximos pasos</div><h2 class="display-lg mt-4">Cómo avanzamos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">PASO 01 · 30 minutos</div><div class="next-title">Demo en vivo</div><div class="next-desc">Te mostramos el proceso con <strong>datos de ejemplo de tu rubro</strong>. Si después de la demo no ves el valor, no hay siguiente paso.</div></div>
+      <div class="next-card"><div class="next-eyebrow">PASO 02 · 2 semanas</div><div class="next-title">Implementación piloto</div><div class="next-desc">Lo instalamos con <strong>tus datos, tus reglas y tus sistemas</strong>, lo probamos con un período real y lo dejamos funcionando.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Próximo paso</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">¿Lo vemos funcionando con tu caso?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agendá 30 minutos para ver el proceso en acción. Sin compromiso, sin slides genéricas.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Solicitá una demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Alta%20de%20Personal%20y%20Legajos">Hablar con un consultor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>FIN DE HOJA 17</span>
+    <span class="accent">ai-q.fit · alta-personal</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>

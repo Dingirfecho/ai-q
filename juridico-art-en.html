@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-lang-hrefs="{&quot;es&quot;:&quot;juridico-art.html&quot;,&quot;en&quot;:&quot;juridico-art-en.html&quot;,&quot;pt&quot;:&quot;juridico-art-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law Firms: Deadlines and Claims · AI-Q</title>
+<meta name="description" content="For firms with many active cases: sorts incoming notifications from email and calculates deadlines in business days, registers a claim from a dictated audio note and prepares each insurer’s report in its own format.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="soluciones-en.html">Solutions</a>
+      <a class="nav-link" href="consultoria-en.html">Consulting</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnostic ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Types</a>
+          <a href="framework.html#cases">Cases</a>
+          <a href="sama-en.html">SAMA</a>
+          <a href="quiz.html">Take the Test →</a>
+        </div>
+      </div>
+      <a class="nav-link" href="juridico-art.html" onclick="AIQ_setLangPref('es')">ES</a>
+      <span class="nav-link lang-current" aria-current="true">EN</span>
+      <a class="nav-link" href="juridico-art-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Book a call →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-JUR-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUTION</span><span>SHEET 21 / LAW FIRMS · CASES</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solution · Law firms · Cases</div>
+      <h1 class="display-xl">Law firms: <span class="accent">deadlines and claims</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"Every update on its case, every deadline on the calendar."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">For firms defending insurers with many parallel cases. The process sorts what arrives by email and links it to each case, calculates deadlines, registers new claims from an audio note and prepares reports. The lawyer always reviews and decides.</p>
+      <p class="mt-4"><a class="btn" href="soluciones-en.html#juridico-art">← All solutions</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · The problem</div><h2 class="display-lg mt-4">A missed deadline is a serious problem</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">Updates arrive mixed in the inbox, each case has its deadlines, new claims are keyed in by hand and each insurer wants its periodic report in a different format. Everything depends on no one getting distracted.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Deadlines <span class="accent">calculated, not remembered</span></p>
+      <p class="muted">Each notification is linked to its case with the deadline in business days.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · The solution</div><h2 class="display-lg mt-4">How it works, in 6 steps</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Inputs</div><div class="step-desc">Email notifications, an audio note dictated by the lawyer or the report-sending schedule.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Classification and linking</div><div class="step-desc">Classifies each update and links it to the right case.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Deadlines in business days</div><div class="step-desc">Calculates the deadline in business days and builds a priority list per lawyer.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Claim intake by audio</div><div class="step-desc">The lawyer dictates a new claim’s details; the process turns them into a registered matter.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Reports per insurer</div><div class="step-desc">Prepares each insurer’s periodic report in its own format.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Lawyer review</div><div class="step-desc">Everything comes out as a draft for the lawyer to review before sending or acting.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · How it runs</div><h2 class="display-lg mt-4">What to expect</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">3</div><div class="kicker">Processes: updates and deadlines, claim intake, reports</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">Audio</div><div class="kicker">Claim intake dictated, no typing</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Prioritised deadline list per lawyer</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Reports sent without lawyer review</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · What’s included</div><h2 class="display-lg mt-4">A complete solution</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Business days</div><div class="feature-desc">The deadline is calculated against a configurable <strong>business-day calendar</strong>, not counted by hand.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">Each update with its case</div><div class="feature-desc">What arrives by email <strong>is linked</strong> to its case and doesn’t stay buried in the inbox.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Dictation instead of typing</div><div class="feature-desc">A claim is registered from an <strong>audio note</strong>, with the final data left for review.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">One format per insurer</div><div class="feature-desc">Each report follows <strong>the format each insurer requires</strong>.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">The lawyer decides</div><div class="feature-desc">The process <strong>proposes and organises</strong>; legal judgment stays with the lawyer.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Confidentiality</div><div class="feature-desc">Case data is processed in <strong>your systems</strong>, under your firm’s confidentiality rules.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Why it works</div><h2 class="display-lg mt-4">Assistant, not replacement</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">The <strong>LLM classifies and drafts</strong>; <strong>rules calculate deadlines</strong>. Everything is a draft until the lawyer approves. It runs on an <strong>orchestrator</strong>, and data stays in <strong>your</strong> systems.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orchestrator</span>
+        <span class="tech-pill">LLM</span>
+        <span class="tech-pill">Email</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · Who it’s for</div><h2 class="display-lg mt-4">Who this solution is for</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASE 01</div><div class="next-desc"><strong>Law firms</strong> with many active cases, such as those defending workers’ compensation insurers.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASE 02</div><div class="next-desc">Teams that <strong>receive notifications by email</strong> every day.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASE 03</div><div class="next-desc">Firms that <strong>report periodically</strong> to several institutional clients.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASE 04</div><div class="next-desc">In-house legal teams with <strong>procedural deadlines</strong> that can’t slip.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adapting to other markets</h4><p class="body-lg" style="margin:0;">Deadlines and the business-day calendar depend on the jurisdiction and court. They are parameterised per country, province or state.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Next steps</div><h2 class="display-lg mt-4">How we proceed</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">STEP 01 · 30 minutes</div><div class="next-title">Live demo</div><div class="next-desc">We show you the process with <strong>sample data from your industry</strong>. If you don’t see the value after the demo, there is no next step.</div></div>
+      <div class="next-card"><div class="next-eyebrow">STEP 02 · 2 weeks</div><div class="next-title">Pilot implementation</div><div class="next-desc">We install it with <strong>your data, your rules and your systems</strong>, test it on a real period and leave it running.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Next step</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">Shall we see it working on your case?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Book 30 minutes to see the process in action. No commitment, no generic slides.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Request a demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Law%20Firms%20Deadlines%20and%20Claims">Talk to a consultant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>END OF SHEET 21</span>
+    <span class="accent">ai-q.fit · juridico-art</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>

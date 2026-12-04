@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es" data-lang-hrefs="{&quot;es&quot;:&quot;cartola-asientos.html&quot;,&quot;en&quot;:&quot;cartola-asientos-en.html&quot;,&quot;pt&quot;:&quot;cartola-asientos-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartola a Asientos Contables · AI-Q</title>
+<meta name="description" content="Toma los movimientos del extracto ya leídos y propone el asiento de partida doble de cada uno, según tus reglas y tu plan de cuentas. No contabiliza nada: deja los asientos para aprobar.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="soluciones.html">Soluciones</a>
+      <a class="nav-link" href="consultoria.html">Consultoría</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnóstico ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Tipos</a>
+          <a href="framework.html#cases">Casos</a>
+          <a href="sama.html">SAMA</a>
+          <a href="quiz.html">Hacer el Test →</a>
+        </div>
+      </div>
+      <span class="nav-link lang-current" aria-current="true">ES</span>
+      <a class="nav-link" href="cartola-asientos-en.html" onclick="AIQ_setLangPref('en')">EN</a>
+      <a class="nav-link" href="cartola-asientos-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agendá una llamada →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-CAS-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUCIÓN</span><span>HOJA 13 / FINANZAS · CONTABILIDAD</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solución · Finanzas · Contabilidad</div>
+      <h1 class="display-xl">Cartola bancaria a <span class="accent">asientos contables</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"Cada movimiento del banco, con su asiento listo para aprobar."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">Continúa el trabajo de leer y cuadrar el extracto: toma esos movimientos y arma el asiento de cada uno con la cuenta que corresponde. Lo que no reconoce queda en una cuenta de «Por clasificar» y se avisa, en vez de inventar una imputación.</p>
+      <p class="mt-4"><a class="btn" href="soluciones.html#cartola-asientos">← Todas las soluciones</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · El problema</div><h2 class="display-lg mt-4">Cargar a mano lo que el banco ya dijo</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">Cada línea del extracto se transcribe, se elige la cuenta y se carga el debe y el haber. Es trabajo repetitivo donde el error está en la cuenta equivocada, en el asiento descuadrado o en el movimiento que se carga dos veces.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Asientos <span class="accent">sin tipear</span></p>
+      <p class="muted">Las reglas se escriben una vez. Después cada movimiento reconocido sale con su asiento.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · La solución</div><h2 class="display-lg mt-4">Cómo funciona, en 6 pasos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Movimientos ya leídos</div><div class="step-desc">Entran desde la lectura del extracto o desde un export del banco, con fecha, glosa, cargo y abono.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Reglas por glosa</div><div class="step-desc">Cada regla busca palabras en la glosa y dice si vale para cargos, abonos o ambos. La primera que calza gana.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Asiento de partida doble</div><div class="step-desc">Cada movimiento genera dos líneas: la cuenta de contrapartida y la cuenta del banco, por el mismo monto.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Lo que no se reconoce</div><div class="step-desc">Va a «Por clasificar» con el estado «Revisar: sin cuenta asignada». Nunca se imputa por intuición.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Controles</div><div class="step-desc">Un movimiento sin monto no genera asiento. Uno con cargo y abono a la vez genera los dos y pide revisión.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Resumen para aprobar</div><div class="step-desc">Un mail con los asientos propuestos, los totales de debe y haber, los que no cuadran y los que hay que revisar.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · Cómo opera</div><h2 class="display-lg mt-4">Lo que puede esperar</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">2</div><div class="kicker">Líneas por asiento: debe y haber</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Cuenta «Por clasificar» para lo desconocido</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Id estable por asiento, sin repetidos</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Asientos contabilizados sin tu aprobación</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · Qué incluye</div><h2 class="display-lg mt-4">Una solución completa</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Tu plan de cuentas</div><div class="feature-desc">Las cuentas del ejemplo se reemplazan por <strong>tu plan de cuentas</strong> y por el formato de importación de tu software contable.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">Id estable del asiento</div><div class="feature-desc">El número sale de la fecha, la glosa y los montos, no del orden del extracto: si lo reprocesás, <strong>no se duplica</strong>.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Líneas fuera del extracto</div><div class="feature-desc">Si una línea guardada ya no sale en la corrida, queda marcada <strong>«No contabilizar sin revisar»</strong>. No se borra.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">Reglas editables</div><div class="feature-desc">Agregar una regla es agregar una fila con las palabras clave, la cuenta y si vale para cargos o abonos.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">Trazabilidad</div><div class="feature-desc">Cada línea guarda período, asiento, cuenta, debe, haber y estado en una tabla para consultar y exportar.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Aprobación humana</div><div class="feature-desc">El proceso <strong>propone</strong>; contabilidad aprueba y contabiliza. No toca tu libro.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Por qué funciona</div><h2 class="display-lg mt-4">Reglas contables a la vista</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">Las reglas son <strong>tuyas y legibles</strong>: palabras clave, cuenta y sentido. Corre sobre un <strong>orquestador</strong> en la nube o en tu servidor, y los asientos quedan en <strong>tu</strong> sistema.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orquestador</span>
+        <span class="tech-pill">ERP</span>
+        <span class="tech-pill">Email</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · A quién aplica</div><h2 class="display-lg mt-4">Para quién es esta solución</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASO 01</div><div class="next-desc"><strong>Estudios y áreas contables</strong> que cargan a mano los asientos del banco.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 02</div><div class="next-desc">Empresas con <strong>muchos movimientos mensuales</strong> de bancos, pasarelas de pago y comisiones.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 03</div><div class="next-desc">Equipos que quieren <strong>criterios de imputación consistentes</strong> entre períodos y personas.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 04</div><div class="next-desc">Quienes ya <strong>leen y cuadran el extracto</strong> y necesitan el siguiente paso.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adaptación a otros mercados</h4><p class="body-lg" style="margin:0;">Las reglas y el plan de cuentas se rehacen para cada país y para el formato de importación de su software contable.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Próximos pasos</div><h2 class="display-lg mt-4">Cómo avanzamos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">PASO 01 · 30 minutos</div><div class="next-title">Demo en vivo</div><div class="next-desc">Te mostramos el proceso con <strong>datos de ejemplo de tu rubro</strong>. Si después de la demo no ves el valor, no hay siguiente paso.</div></div>
+      <div class="next-card"><div class="next-eyebrow">PASO 02 · 2 semanas</div><div class="next-title">Implementación piloto</div><div class="next-desc">Lo instalamos con <strong>tus datos, tus reglas y tus sistemas</strong>, lo probamos con un período real y lo dejamos funcionando.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Próximo paso</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">¿Lo vemos funcionando con tu caso?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agendá 30 minutos para ver el proceso en acción. Sin compromiso, sin slides genéricas.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Solicitá una demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Cartola%20a%20Asientos%20Contables">Hablar con un consultor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>FIN DE HOJA 13</span>
+    <span class="accent">ai-q.fit · cartola-asientos</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-lang-hrefs="{&quot;es&quot;:&quot;cobranza.html&quot;,&quot;en&quot;:&quot;cobranza-en.html&quot;,&quot;pt&quot;:&quot;cobranza-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overdue Invoice Collections · AI-Q</title>
+<meta name="description" content="Sorts each unpaid invoice by days overdue, drafts each customer’s reminder and sends the team a summary. Nothing reaches a customer without review.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="soluciones-en.html">Solutions</a>
+      <a class="nav-link" href="consultoria-en.html">Consulting</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnostic ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Types</a>
+          <a href="framework.html#cases">Cases</a>
+          <a href="sama-en.html">SAMA</a>
+          <a href="quiz.html">Take the Test →</a>
+        </div>
+      </div>
+      <a class="nav-link" href="cobranza.html" onclick="AIQ_setLangPref('es')">ES</a>
+      <span class="nav-link lang-current" aria-current="true">EN</span>
+      <a class="nav-link" href="cobranza-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Book a call →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-COB-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUTION</span><span>SHEET 12 / FINANCE · COLLECTIONS</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solution · Finance · Collections</div>
+      <h1 class="display-xl">Overdue <span class="accent">invoice collections</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"Every overdue invoice with its band, its action and its draft."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">We take the open invoices with their due dates, calculate days overdue and prepare the right message for each customer, from a friendly heads-up to escalation to management. The team gets a summary and decides what goes out.</p>
+      <p class="mt-4"><a class="btn" href="soluciones-en.html#cobranza">← All solutions</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · The problem</div><h2 class="display-lg mt-4">Follow-up that happens “when there’s time”</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">When collections depend on a spreadsheet and someone’s memory, overdue invoices are found late, the tone changes depending on who writes, and some invoices drop out of the list without anyone confirming whether they were paid.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Overdue amounts <span class="accent">seen in time</span></p>
+      <p class="muted">Every unmanaged day of delay is money you finance for free. Here every invoice comes out with its action assigned.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · The solution</div><h2 class="display-lg mt-4">How it works, in 6 steps</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Open invoices</div><div class="step-desc">They come from your ERP, your spreadsheet or the sales ledger, with customer, amount and due date.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Days overdue</div><div class="step-desc">Calculates days overdue against today’s date. If the due date isn’t valid, it flags it instead of guessing.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Band and action</div><div class="step-desc">Due soon, 1 to 7 days overdue, 8 to 30, 31 to 60 and over 60. Each band has its own action.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Draft per customer</div><div class="step-desc">Drafts each invoice’s message in the band’s tone. Beyond 60 days it doesn’t draft: it escalates to management.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Dropped from receivables</div><div class="step-desc">If a stored invoice no longer appears in receivables, it flags it and asks you to confirm whether it was paid, cancelled or a source error.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Team summary</div><div class="step-desc">One email with totals per band, the invoices to chase and their drafts. Everything is kept in a tracking table.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · How it runs</div><h2 class="display-lg mt-4">What to expect</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">5</div><div class="kicker">Overdue bands, each with its action</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Draft message per invoice</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Summary email for the team</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Customer emails without your review</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · What’s included</div><h2 class="display-lg mt-4">A complete solution</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Configurable bands</div><div class="feature-desc">The days of advance notice and the tone of each message come from your collections policy, not a fixed template.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">No automatic sending</div><div class="feature-desc">Messages stay as <strong>drafts to review</strong>. When you decide, sending and reply tracking can be added.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Dropped invoices</div><div class="feature-desc">It neither deletes them nor assumes they were paid: it flags them and <strong>asks for confirmation</strong>.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">No duplicates</div><div class="feature-desc">Each invoice is a single record in the table: if the process runs again, it updates, it doesn’t repeat.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">Invalid dates</div><div class="feature-desc">A badly entered date isn’t interpreted: it is marked <strong>“Review data”</strong> with the fix pending at the source.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Escalation</div><div class="feature-desc">Anything past 60 days is escalated to management to decide on <strong>external collection or legal action</strong>.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Why it works</div><h2 class="display-lg mt-4">Visible rules, not a black box</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">Bands, texts and notice days are <strong>rules you can see and edit</strong>. It runs on an <strong>orchestrator</strong> in the cloud or on your server, and the data stays in <strong>your</strong> systems.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orchestrator</span>
+        <span class="tech-pill">ERP</span>
+        <span class="tech-pill">Email</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · Who it’s for</div><h2 class="display-lg mt-4">Who this solution is for</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASE 01</div><div class="next-desc"><strong>Finance or collections</strong> teams that chase invoices by hand in spreadsheets.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASE 02</div><div class="next-desc">Companies with <strong>many credit invoices</strong> and customers who pay on different terms.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASE 03</div><div class="next-desc">Teams that want a <strong>consistent collections tone</strong> regardless of who writes.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASE 04</div><div class="next-desc">Organizations that want to <strong>see overdue receivables</strong> every day without building a report.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adapting to other markets</h4><p class="body-lg" style="margin:0;">Bands and drafts don’t depend on the country. What changes is the invoice source: your ERP or the local tax authority’s sales ledger.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Next steps</div><h2 class="display-lg mt-4">How we proceed</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">STEP 01 · 30 minutes</div><div class="next-title">Live demo</div><div class="next-desc">We show you the process with <strong>sample data from your industry</strong>. If you don’t see the value after the demo, there is no next step.</div></div>
+      <div class="next-card"><div class="next-eyebrow">STEP 02 · 2 weeks</div><div class="next-title">Pilot implementation</div><div class="next-desc">We install it with <strong>your data, your rules and your systems</strong>, test it on a real period and leave it running.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Next step</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">Shall we see it working on your case?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Book 30 minutes to see the process in action. No commitment, no generic slides.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Request a demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Overdue%20Invoice%20Collections">Talk to a consultant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>END OF SHEET 12</span>
+    <span class="accent">ai-q.fit · cobranza</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>

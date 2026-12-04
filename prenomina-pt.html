@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang-hrefs="{&quot;es&quot;:&quot;prenomina.html&quot;,&quot;en&quot;:&quot;prenomina-en.html&quot;,&quot;pt&quot;:&quot;prenomina-pt.html&quot;}">
+<head>
+<script src="lang-detect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novidades e Pré-folha · AI-Q</title>
+<meta name="description" content="Reúne as novidades do mês e calcula a pré-folha: salário proporcional, horas extras e descontos previdenciários, de saúde e de seguro-desemprego. Deixa a planilha pronta para revisar antes de declarar. Não declara nem paga.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blueprint.css">
+<style>
+.marquee-cell { padding: 18px 16px; border-right: var(--aq-border-thin); }
+.marquee-cell:last-child { border-right: 0; }
+.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
+.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
+.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 768px) { .marquee-cell { border-right: 0; border-bottom: var(--aq-border-thin); } .marquee-cell:last-child { border-bottom: 0; } }
+
+.step-card { border: var(--aq-border); padding: 22px; display: flex; flex-direction: column; }
+.step-num { font-family: var(--aq-font-display); font-size: 48px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); margin-bottom: 10px; }
+.step-title { font-family: var(--aq-font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.step-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.feature-card { border: var(--aq-border); padding: 22px; }
+.feature-icon { font-family: var(--aq-font-mono); font-size: 24px; color: var(--aq-accent); margin-bottom: 10px; }
+.feature-title { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.feature-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+.feature-desc code { background: var(--aq-paper2); padding: 1px 5px; border: 1px solid var(--aq-mute1); font-size: 12px; }
+
+.signals-block { border: var(--aq-border-accent); padding: 22px; margin-top: 24px; }
+.signals-block h4 { font-family: var(--aq-font-display); font-size: 18px; font-weight: 500; margin-bottom: 14px; color: var(--aq-accent); }
+.signals-list { list-style: none; padding: 0; margin: 0; }
+.signals-list li { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); padding: 6px 0 6px 22px; position: relative; }
+.signals-list li::before { content: '→'; position: absolute; left: 0; color: var(--aq-accent); }
+
+.next-card { border: var(--aq-border); padding: 24px; }
+.next-eyebrow { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); color: var(--aq-accent); margin-bottom: 6px; }
+.next-title { font-family: var(--aq-font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+.next-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
+
+.tech-pill { display: inline-block; padding: 5px 11px; border: var(--aq-border-thin); font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); margin: 4px 6px 4px 0; text-transform: uppercase; letter-spacing: var(--aq-track-meta); }
+
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--aq-border-thin); }
+.compare-row:first-child { border-top: 0; }
+.compare-cell { padding: 14px 16px; font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); }
+.compare-cell.before { background: var(--aq-paper2); color: var(--aq-ink2); border-right: var(--aq-border-thin); }
+.compare-cell.after { color: var(--aq-ink); font-weight: 500; }
+.compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
+        <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="soluciones-pt.html">Soluções</a>
+      <a class="nav-link" href="consultoria-pt.html">Consultoria</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link">Diagnóstico ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework">Framework</a>
+          <a href="framework.html#types">16 Tipos</a>
+          <a href="framework.html#cases">Casos</a>
+          <a href="sama-pt.html">SAMA</a>
+          <a href="quiz.html">Fazer o Teste →</a>
+        </div>
+      </div>
+      <a class="nav-link" href="prenomina.html" onclick="AIQ_setLangPref('es')">ES</a>
+      <a class="nav-link" href="prenomina-en.html" onclick="AIQ_setLangPref('en')">EN</a>
+      <span class="nav-link lang-current" aria-current="true">PT</span><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agende uma ligação →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="spec-strip spec-strip-top">
+    <div class="spec-strip-group"><span>DOC // AIQ-PRE-001</span><span class="mute2">REV / A</span></div>
+    <div class="spec-strip-group"><span><span class="dot">●</span>SOLUÇÃO</span><span>FOLHA 20 / RH · REMUNERAÇÕES</span></div>
+  </div>
+  <section class="title-block">
+    <div>
+      <div class="kicker">§ Solução · RH · Remunerações</div>
+      <h1 class="display-xl">Novidades e <span class="accent">pré-folha</span><span class="accent">/</span></h1>
+      <p class="display-md muted mt-4" style="max-width:780px;">"A folha revisada antes de virar problema."</p>
+      <p class="body-lg mt-4" style="max-width:780px;">Junta presença, licenças, horas extras e bônus do mês, calcula a pré-folha com seus tetos e sinaliza o que falta ou parece estranho. Entrega um resumo com alertas e a planilha de contribuições para o RH ou a contabilidade revisarem antes de declarar.</p>
+      <p class="mt-4"><a class="btn" href="soluciones-pt.html#prenomina">← Todas as soluções</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§01 · O problema</div><h2 class="display-lg mt-4">O fechamento mensal contra o relógio</h2></div></div>
+    <hr class="sep mb-5">
+    <p class="body-lg mb-5" style="max-width:880px;">As novidades chegam de várias áreas e em vários formatos. São juntadas na última hora, calculadas numa planilha e os erros aparecem depois de declarado: um desconto mal aplicado ou um dado que faltava.</p>
+    <div class="panel"><div class="panel-body" style="text-align:center;padding:36px;">
+      <p class="display-md" style="margin-bottom:14px;">Alertas <span class="accent">antes de declarar</span></p>
+      <p class="muted">O que falta ou parece estranho é sinalizado enquanto ainda há tempo de corrigir.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§02 · A solução</div><h2 class="display-lg mt-4">Como funciona, em 6 passos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-3">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Novidades do mês</div><div class="step-desc">Presença, licenças, horas extras e bônus de cada funcionário.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Salário proporcional</div><div class="step-desc">Calcula os dias efetivamente trabalhados e o salário devido.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Horas extras e bônus</div><div class="step-desc">Soma os proventos variáveis com a regra de cada componente.</div></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Três descontos</div><div class="step-desc">Calcula os descontos previdenciários, de saúde e de seguro-desemprego, aplicando os tetos configurados.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-title">Alertas</div><div class="step-desc">Sinaliza dados faltantes ou estranhos antes que cheguem à declaração.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-title">Resumo e planilha</div><div class="step-desc">Um resumo com alertas e a planilha de contribuições por fundo, pronta para revisar.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§03 · Como opera</div><h2 class="display-lg mt-4">O que esperar</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-bordered grid-4">
+      <div><div class="kicker-tiny">01</div><div class="display-md" style="margin:8px 0 4px;">3</div><div class="kicker">Descontos: previdência, saúde e seguro-desemprego</div></div>
+      <div><div class="kicker-tiny">02</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Planilha de contribuições por fundo previdenciário</div></div>
+      <div><div class="kicker-tiny">03</div><div class="display-md" style="margin:8px 0 4px;">1</div><div class="kicker">Resumo com alertas para o RH</div></div>
+      <div><div class="kicker-tiny">04</div><div class="display-md" style="margin:8px 0 4px;">0</div><div class="kicker">Declarações ou pagamentos sem sua revisão</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§04 · O que inclui</div><h2 class="display-lg mt-4">Uma solução completa</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="feature-card"><div class="feature-icon">◆</div><div class="feature-title">Não declara nem paga</div><div class="feature-desc">Deixa tudo <strong>pronto para revisar</strong>; declarar e pagar é uma decisão humana.</div></div>
+      <div class="feature-card"><div class="feature-icon">◇</div><div class="feature-title">Tetos como parâmetros</div><div class="feature-desc">Os tetos e alíquotas <strong>mudam em Configuração</strong>, não dentro do processo.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚠</div><div class="feature-title">Planilha por fundo</div><div class="feature-desc">As contribuições ficam <strong>agrupadas por fundo previdenciário</strong>, como a declaração exige.</div></div>
+      <div class="feature-card"><div class="feature-icon">▲</div><div class="feature-title">Dados que faltam</div><div class="feature-desc">Se falta uma novidade, <strong>avisa-se</strong>; não se assume zero.</div></div>
+      <div class="feature-card"><div class="feature-icon">■</div><div class="feature-title">Casos estranhos à vista</div><div class="feature-desc">Um valor fora do habitual <strong>sai sinalizado</strong> para que alguém o veja.</div></div>
+      <div class="feature-card"><div class="feature-icon">●</div><div class="feature-title">Conectado a outras soluções</div><div class="feature-desc">Aproveita as licenças e férias registradas pelo processo de ausências.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§05 · Por que funciona</div><h2 class="display-lg mt-4">Aritmética que você pode auditar</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="panel"><div class="panel-body">
+      <p class="body-lg">Cada desconto sai de uma <strong>regra explícita</strong> e parâmetros que seu contador confirma. Roda sobre um <strong>orquestrador</strong> na nuvem ou no seu servidor, e os dados ficam nos <strong>seus</strong> sistemas.</p>
+      <div class="mt-4">
+        <span class="tech-pill">Orquestrador</span>
+        <span class="tech-pill">E-mail</span>
+        <span class="tech-pill">Tabela de dados</span>
+      </div>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§06 · Para quem</div><h2 class="display-lg mt-4">Para quem é esta solução</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">CASO 01</div><div class="next-desc"><strong>RH e contadores</strong> que fecham a folha todo mês.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 02</div><div class="next-desc"><strong>Escritórios</strong> que processam folha de várias empresas.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 03</div><div class="next-desc">Empresas com <strong>horas extras e bônus variáveis</strong> todo mês.</div></div>
+      <div class="next-card"><div class="next-eyebrow">CASO 04</div><div class="next-desc">Equipes que querem <strong>chegar ao fechamento com os alertas já resolvidos</strong>.</div></div>
+    </div>
+    <div class="signals-block"><h4>Adaptação a outros mercados</h4><p class="body-lg" style="margin:0;">A demo usa AFP, saúde e seguro-desemprego do Chile com planilha para o Previred. Na Argentina: contribuições ao SIPA, obra social e F.931 da ARCA. No Brasil: INSS, FGTS e eSocial. Os parâmetros são refeitos por país.</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">§07 · Próximos passos</div><h2 class="display-lg mt-4">Como avançamos</h2></div></div>
+    <hr class="sep mb-5">
+    <div class="grid grid-2">
+      <div class="next-card"><div class="next-eyebrow">PASSO 01 · 30 minutos</div><div class="next-title">Demo ao vivo</div><div class="next-desc">Mostramos o processo com <strong>dados de exemplo do seu setor</strong>. Se depois da demo você não vir valor, não há próximo passo.</div></div>
+      <div class="next-card"><div class="next-eyebrow">PASSO 02 · 2 semanas</div><div class="next-title">Implementação piloto</div><div class="next-desc">Instalamos com <strong>seus dados, suas regras e seus sistemas</strong>, testamos com um período real e deixamos funcionando.</div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="panel">
+      <div class="crosshair tl"></div><div class="crosshair tr"></div><div class="crosshair bl"></div><div class="crosshair br"></div>
+      <div class="panel-header"><span>§08 · Próximo passo</span><span class="accent">● ACTION</span></div>
+      <div class="panel-body" style="padding:48px 28px;text-align:center;">
+        <h2 class="display-lg mb-4">Vamos ver funcionando no seu caso?</h2>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agende 30 minutos para ver o processo em ação. Sem compromisso, sem slides genéricos.</p>
+        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Solicitar uma demo →</a>
+          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Novidades%20e%20Pré-folha">Falar com um consultor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="spec-strip spec-strip-bottom">
+    <span>FIM DA FOLHA 20</span>
+    <span class="accent">ai-q.fit · prenomina</span>
+    <span class="mute2">© 2026 · Dr. Federico Andino</span>
+  </div>
+
+</div>
+</body>
+</html>
