@@ -87,6 +87,53 @@ body.demo-open { overflow: hidden; }
 .calc-out .fine { font-size: 11px; color: var(--aq-mute2); line-height: 1.5; }
 .calc-out .btn { background: var(--aq-accent); border-color: var(--aq-accent); color: var(--aq-paper); justify-self: start; }
 
+/* Header: keep the full menu on one line */
+.site-nav .nav-link, .site-nav .btn { white-space: nowrap; }
+
+/* ───────── Solutions catalog ───────── */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.chip { font: 12px var(--aq-font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 8px 12px; border: var(--aq-border-thin); background: var(--aq-paper); cursor: pointer; min-height: 36px; }
+.chip[aria-pressed=true] { background: var(--aq-ink); color: var(--aq-paper); }
+.sols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: var(--aq-border); border-left: var(--aq-border); margin-top: 20px; }
+.sol { border-right: var(--aq-border); border-bottom: var(--aq-border); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; color: var(--aq-ink); background: var(--aq-paper); transition: background var(--aq-t-fast); }
+.sol:hover { background: var(--aq-paper2); color: var(--aq-ink); }
+.sol .top { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--aq-ink2); }
+.sol .top b { color: var(--aq-accent); }
+.sol h3 { font-family: var(--aq-font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
+.sol p { font-size: 12.5px; color: var(--aq-ink2); margin: 0; flex: 1; line-height: 1.5; }
+.sol .kpi { display: flex; gap: 10px; align-items: baseline; border-top: 1px solid var(--aq-mute1); padding-top: 10px; font-size: 11.5px; color: var(--aq-ink2); }
+.sol .kpi b { font-family: var(--aq-font-display); font-size: 20px; color: var(--aq-ink); white-space: nowrap; }
+.sol .go { font-size: 12px; font-weight: 700; }
+.sol.consult { background: var(--aq-ink); color: var(--aq-paper); }
+.sol.consult p, .sol.consult .top { color: var(--aq-mute1); }
+.sol.consult:hover { background: #222; color: var(--aq-paper); }
+.sols-foot { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.stats3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: var(--aq-border); margin-top: 24px; }
+.stats3 > div { padding: 16px 20px; }
+.stats3 > div + div { border-left: var(--aq-border-thin); }
+.stats3 b { display: block; font-family: var(--aq-font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.stats3 span { font-size: 12px; color: var(--aq-ink2); }
+
+/* ───────── AutomaScore block ───────── */
+.ascore { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 32px; padding: 32px; border: var(--aq-border); margin-top: 28px; background: var(--aq-paper); }
+.ascore h3 { font-family: var(--aq-font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 10px 0 12px; }
+.ascore-steps { list-style: none; padding: 0; margin: 0 0 14px; font-size: 13px; line-height: 1.8; }
+.ascore-steps li { margin: 0; }
+.ascore-steps li::before { content: "→ "; color: var(--aq-accent); }
+
+/* ───────── Diagnostic ───────── */
+.diag { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border: var(--aq-border); margin-top: 28px; }
+.diag a { padding: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--aq-ink); }
+.diag a + a { border-left: var(--aq-border-thin); }
+.diag a:hover { background: var(--aq-paper2); color: var(--aq-ink); }
+.diag .tag { font-size: 11px; color: var(--aq-accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.diag h3 { font-family: var(--aq-font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
+.diag p { font-size: 13px; color: var(--aq-ink2); margin: 0; flex: 1; }
+.diag .go { font-size: 12px; font-weight: 700; }
+.diag a.lead-card { background: var(--aq-ink); color: var(--aq-paper); }
+.diag a.lead-card p { color: var(--aq-mute1); }
+.diag a.lead-card:hover { background: #222; color: var(--aq-paper); }
+
 /* ───────── Proof strip ───────── */
 .proof { padding: 28px 0; border-bottom: var(--aq-border); background: var(--aq-ink); color: var(--aq-paper); }
 .proof-grid { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 0; }
@@ -168,7 +215,7 @@ body.demo-open { overflow: hidden; }
 .final { padding: 72px 0; text-align: center; border-bottom: var(--aq-border); }
 .final h2 { font-family: var(--aq-font-display); font-size: 52px; letter-spacing: -0.04em; font-weight: 600; line-height: 1.02; margin: 0 auto 16px; max-width: 820px; }
 .foot { padding: 36px 0 48px; }
-.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 24px; }
 .foot h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 10px; color: var(--aq-ink2); font-weight: 500; }
 .foot a { display: block; font-size: 13px; padding: 3px 0; }
 .foot .free a::after { content: " · gratis"; color: var(--aq-accent); font-size: 11px; }
@@ -177,11 +224,16 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 
 /* ───────── Responsive ───────── */
 @media (max-width: 1024px) {
-  .hero-grid { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: 46px; }
   .proof-grid { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .proof-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
   .people { grid-template-columns: 1fr; }
+  .sols { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .diag { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .diag a:nth-child(3) { border-left: 0; }
+  .diag a:nth-child(n+3) { border-top: var(--aq-border-thin); }
+  .ascore { grid-template-columns: 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 768px) {
@@ -194,12 +246,21 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
   .ba .before { border-right: 0; border-bottom: var(--aq-border); }
   .tool + .tool { border-left: 0; border-top: var(--aq-border-thin); }
   .calc { grid-template-columns: 1fr; }
+  .sols, .diag { grid-template-columns: 1fr; }
+  .diag a + a { border-left: 0; border-top: var(--aq-border-thin); }
+  .stats3 { grid-template-columns: 1fr; }
+  .stats3 > div + div { border-left: 0; border-top: var(--aq-border-thin); }
+  .ascore { padding: 22px; }
   .calc-in { border-right: 0; border-bottom: var(--aq-border); }
   .demo.big { inset: 0; }
   .tiers { grid-template-columns: 1fr; gap: 20px; }
   .tier + .tier { border-left: var(--aq-border); }
   .tier.pop { transform: none; order: -1; }
   .demo-steps { grid-template-columns: 1fr; }
+  .demo-top .url { min-width: 0; }
+  .demo-stage { aspect-ratio: auto; min-height: 460px; }
+  .demo-top .dots, #demoFull { display: none; }
+  .ctas .btn { max-width: 100%; white-space: normal; }
   .offer { display: flex; flex-direction: column; }
   .offer > span + span { border-left: 0; border-top: var(--aq-border-thin); }
   .demo-cover .play { width: 60px; height: 60px; font-size: 22px; }
@@ -209,9 +270,16 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 </head>
 <body>
 
-<!-- ───────── Header ───────── -->
-<header class="yc-header">
-  <div class="yc-header-inner">
+<!-- ───────── Site header ───────── -->
+<a class="demo-bar" href="https://retenciones.ai-q.fit/" data-href-es="https://retenciones.ai-q.fit/" data-href-en="https://retenciones.ai-q.fit/?lang=en" data-href-pt="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">
+  <span class="demo-bar-inner">
+    <span class="demo-bar-tag">● <span data-en="New" data-es="Nuevo" data-pt="Novo">Nuevo</span></span>
+    <span data-en="See withholding tax reconciliation automated, live, with no sign-up." data-es="Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte." data-pt="Veja ao vivo a automação de retenções e conciliação, sem cadastro.">Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte.</span>
+    <span class="demo-bar-cta" data-en="Open demo →" data-es="Abrir demo →" data-pt="Abrir demo →">Abrir demo →</span>
+  </span>
+</a>
+<header class="site-header">
+  <div class="site-header-inner">
     <a class="brand" href="index.html">
       <svg class="brand-mark" viewBox="0 0 80 80" aria-hidden="true">
         <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
@@ -222,17 +290,30 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
       </svg>
       <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
     </a>
-    <nav>
-      <a class="l" href="#demo" data-es="Demo" data-en="Demo" data-pt="Demo">Demo</a>
-      <a class="l" href="#caso" data-es="Casos" data-en="Cases" data-pt="Casos">Casos</a>
-      <a class="l" href="#precios" data-es="Precios" data-en="Pricing" data-pt="Preços">Precios</a>
-      <a class="l" href="#gratis" data-es="Gratis" data-en="Free tools" data-pt="Grátis">Gratis</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">≡</button>
+
+    <nav class="site-nav" id="siteNav">
+      <a class="nav-link" href="soluciones.html" data-href-es="soluciones.html" data-href-en="soluciones-en.html" data-href-pt="soluciones-pt.html" data-en="Solutions" data-es="Soluciones" data-pt="Soluções">Soluciones</a>
+      <a class="nav-link" href="consultoria.html" data-href-es="consultoria.html" data-href-en="consultoria-en.html" data-href-pt="consultoria-pt.html" data-en="Consulting" data-es="Consultoría" data-pt="Consultoria">Consultoría</a>
+      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <div class="nav-dropdown">
+        <button class="nav-link" data-en="Diagnostic ◆" data-es="Diagnóstico ◆" data-pt="Diagnóstico ◆">Diagnóstico ◆</button>
+        <div class="nav-dropdown-menu">
+          <a href="framework.html#framework" data-en="Framework" data-es="Framework" data-pt="Framework">Framework</a>
+          <a href="framework.html#types" data-en="16 Types" data-es="16 Tipos" data-pt="16 Tipos">16 Tipos</a>
+          <a href="framework.html#cases" data-en="Cases" data-es="Casos" data-pt="Casos">Casos</a>
+          <a href="sama.html" data-en="SAMA" data-es="SAMA" data-pt="SAMA">SAMA</a>
+          <a href="quiz.html" data-en="Take the test →" data-es="Hacer el test →" data-pt="Fazer o teste →">Hacer el test →</a>
+        </div>
+      </div>
+      <a class="nav-link" href="#precios" data-en="Pricing" data-es="Precios" data-pt="Preços">Precios</a>
       <span class="lang-switch-group">
-        <a class="lang-switch-opt" data-lang-opt="es" onclick="setLang('es')">ES</a>
-        <a class="lang-switch-opt" data-lang-opt="en" onclick="setLang('en')">EN</a>
-        <a class="lang-switch-opt" data-lang-opt="pt" onclick="setLang('pt')">PT</a>
+        <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('es')" data-lang-opt="es">ES</a>
+        <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('en')" data-lang-opt="en">EN</a>
+        <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('pt')" data-lang-opt="pt">PT</a>
       </span>
-      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendá 20 min →" data-en="Book 20 min →" data-pt="Agende 20 min →">Agendá 20 min →</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" data-en="Book 20 min →" data-es="Agendá 20 min →" data-pt="Agende 20 min →">Agendá 20 min →</a>
     </nav>
   </div>
 </header>
@@ -359,6 +440,26 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
   </div>
 </section>
 
+<!-- ───────── Soluciones: catálogo completo ───────── -->
+<section class="sec" id="soluciones">
+  <div class="wrap">
+    <div class="kicker" data-es="Soluciones" data-en="Solutions" data-pt="Soluções">Soluciones</div>
+    <h2 data-es="21 soluciones listas para instalar." data-en="21 solutions ready to install." data-pt="21 soluções prontas para instalar.">21 soluciones listas para instalar.</h2>
+    <p class="lead" data-es="Finanzas, impuestos, comercio exterior, RRHH, estudios jurídicos, inmobiliarias, gimnasios y redes. Cada una corre sobre un orquestador + un LLM, conectada a tu ERP, tus planillas y tus canales." data-en="Finance, tax, foreign trade, HR, law firms, real estate, gyms and social media. Each one runs on an orchestrator + an LLM, connected to your ERP, spreadsheets and channels." data-pt="Finanças, impostos, comércio exterior, RH, escritórios jurídicos, imobiliárias, academias e redes. Cada uma roda sobre um orquestrador + um LLM, conectada ao seu ERP, planilhas e canais.">Finanzas, impuestos, comercio exterior, RRHH, estudios jurídicos, inmobiliarias, gimnasios y redes. Cada una corre sobre un orquestador + un LLM, conectada a tu ERP, tus planillas y tus canales.</p>
+    <div class="stats3">
+      <div><b>21</b><span data-es="soluciones en el catálogo" data-en="solutions in the catalog" data-pt="soluções no catálogo">soluciones en el catálogo</span></div>
+      <div><b data-es="2–15 días" data-en="2–15 days" data-pt="2–15 dias">2–15 días</b><span data-es="de implementación típica, sobre escenarios ya probados" data-en="typical implementation, on proven scenarios" data-pt="de implementação típica, sobre cenários já testados">de implementación típica, sobre escenarios ya probados</span></div>
+      <div><b>0</b><span data-es="servidores propios para mantener" data-en="servers of your own to maintain" data-pt="servidores próprios para manter">servidores propios para mantener</span></div>
+    </div>
+    <div class="chips" id="solChips" role="group" aria-label="Filtro"></div>
+    <div class="sols" id="sols"></div>
+    <div class="sols-foot">
+      <a class="btn primary btn-lg" href="soluciones.html" data-href-es="soluciones.html" data-href-en="soluciones-en.html" data-href-pt="soluciones-pt.html" data-es="Ver el catálogo completo, con detalle →" data-en="See the full catalog, in detail →" data-pt="Ver o catálogo completo, com detalhe →">Ver el catálogo completo, con detalle →</a>
+      <a class="btn btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="¿No está la tuya? Contanos" data-en="Not listed? Tell us" data-pt="Não está a sua? Conte para nós">¿No está la tuya? Contanos</a>
+    </div>
+  </div>
+</section>
+
 <!-- ───────── §5 Real people ───────── -->
 <section class="sec">
   <div class="wrap">
@@ -447,6 +548,22 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
   <div class="wrap">
     <div class="kicker" data-es="Gratis, sin registro" data-en="Free, no sign-up" data-pt="Grátis, sem cadastro">Gratis, sin registro</div>
     <h2 data-es="Probá antes de hablar con nadie." data-en="Try it before talking to anyone." data-pt="Teste antes de falar com alguém.">Probá antes de hablar con nadie.</h2>
+    <div class="ascore" id="automascore">
+      <div>
+        <div class="kicker">AutomaScore · <span data-es="gratis" data-en="free" data-pt="grátis">gratis</span></div>
+        <h3 data-es="¿Qué tan automatizable es tu proceso?" data-en="How automatable is your process?" data-pt="Quão automatizável é o seu processo?">¿Qué tan automatizable es tu proceso?</h3>
+        <p class="lead" data-es="Contá con tus palabras la tarea que te hace perder tiempo. AutomaScore estima cuánto se puede automatizar y te muestra soluciones de IA parecidas que ya están funcionando." data-en="Describe in your own words the task that eats up your time. AutomaScore estimates how much of it can be automated and shows you similar AI solutions already running." data-pt="Descreva com suas palavras a tarefa que faz você perder tempo. O AutomaScore estima quanto dela pode ser automatizado e mostra soluções de IA parecidas que já estão funcionando.">Contá con tus palabras la tarea que te hace perder tiempo. AutomaScore estima cuánto se puede automatizar y te muestra soluciones de IA parecidas que ya están funcionando.</p>
+      </div>
+      <div>
+        <ul class="ascore-steps">
+          <li data-es="Describí la tarea" data-en="Describe the task" data-pt="Descreva a tarefa">Describí la tarea</li>
+          <li data-es="Recibí tu puntaje de automatización" data-en="Get your automation score" data-pt="Receba sua pontuação de automação">Recibí tu puntaje de automatización</li>
+          <li data-es="Mirá soluciones similares" data-en="See similar solutions" data-pt="Veja soluções parecidas">Mirá soluciones similares</li>
+        </ul>
+        <a class="btn primary btn-lg" href="https://automascore.com/" target="_blank" rel="noopener" data-es="Evaluar mi proceso →" data-en="Evaluate my process →" data-pt="Avaliar meu processo →">Evaluar mi proceso →</a>
+      </div>
+    </div>
+
     <div class="calc" id="calc">
       <div class="calc-in">
         <div class="kicker" data-es="Calculadora de horas recuperadas" data-en="Hours-saved calculator" data-pt="Calculadora de horas recuperadas">Calculadora de horas recuperadas</div>
@@ -493,6 +610,41 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
   </div>
 </section>
 
+<!-- ───────── Diagnóstico AI-Q: framework ───────── -->
+<section class="sec" id="diagnostico">
+  <div class="wrap">
+    <div class="kicker" data-es="Diagnóstico AI-Q" data-en="AI-Q Diagnostic" data-pt="Diagnóstico AI-Q">Diagnóstico AI-Q</div>
+    <h2 data-es="¿No sabés por dónde empezar?" data-en="Not sure where to start?" data-pt="Não sabe por onde começar?">¿No sabés por dónde empezar?</h2>
+    <p class="lead" data-es="El framework AI-Q mapea tu estrategia de IA en cuatro dimensiones y 16 tipos posibles. SAMA acompaña el cambio en el equipo." data-en="The AI-Q framework maps your AI strategy across four dimensions and 16 possible types. SAMA guides the change in your team." data-pt="O framework AI-Q mapeia sua estratégia de IA em quatro dimensões e 16 tipos possíveis. O SAMA acompanha a mudança na equipe.">El framework AI-Q mapea tu estrategia de IA en cuatro dimensiones y 16 tipos posibles. SAMA acompaña el cambio en el equipo.</p>
+    <div class="diag">
+      <a class="lead-card" href="quiz.html">
+        <span class="tag" data-es="Test · 5 min" data-en="Test · 5 min" data-pt="Teste · 5 min">Test · 5 min</span>
+        <h3 data-es="Hacé el test AI-Q" data-en="Take the AI-Q test" data-pt="Faça o teste AI-Q">Hacé el test AI-Q</h3>
+        <p data-es="20 preguntas, 4 dimensiones, 16 tipos posibles. Descubrí en qué punto está tu organización con la IA hoy." data-en="20 questions, 4 dimensions, 16 possible types. Find out where your organization stands with AI today." data-pt="20 perguntas, 4 dimensões, 16 tipos possíveis. Descubra em que ponto está sua organização com a IA hoje.">20 preguntas, 4 dimensiones, 16 tipos posibles. Descubrí en qué punto está tu organización con la IA hoy.</p>
+        <span class="go" data-es="Hacer el test →" data-en="Take the test →" data-pt="Fazer o teste →">Hacer el test →</span>
+      </a>
+      <a href="framework.html#framework">
+        <span class="tag">Framework</span>
+        <h3 data-es="Las 4 dimensiones y los 16 tipos" data-en="The 4 dimensions and 16 types" data-pt="As 4 dimensões e os 16 tipos">Las 4 dimensiones y los 16 tipos</h3>
+        <p data-es="Cómo se lee cada dimensión y qué significa cada tipo para tu estrategia de IA." data-en="How each dimension reads and what each type means for your AI strategy." data-pt="Como se lê cada dimensão e o que cada tipo significa para sua estratégia de IA.">Cómo se lee cada dimensión y qué significa cada tipo para tu estrategia de IA.</p>
+        <span class="go" data-es="Ver el framework →" data-en="See the framework →" data-pt="Ver o framework →">Ver el framework →</span>
+      </a>
+      <a href="framework.html#cases">
+        <span class="tag" data-es="Casos reales" data-en="Real-world cases" data-pt="Casos reais">Casos reales</span>
+        <h3>McKinsey · MIT · Deloitte</h3>
+        <p data-es="Cómo las grandes empresas se mapean a los tipos AI-Q: qué separa al 5% que tiene éxito del 95% que no." data-en="How global enterprises map to AI-Q types: what separates the 5% who succeed from the 95% who don't." data-pt="Como as grandes empresas se encaixam nos tipos AI-Q: o que separa os 5% que têm sucesso dos 95% que não têm.">Cómo las grandes empresas se mapean a los tipos AI-Q: qué separa al 5% que tiene éxito del 95% que no.</p>
+        <span class="go" data-es="Ver los casos →" data-en="See the cases →" data-pt="Ver os casos →">Ver los casos →</span>
+      </a>
+      <a href="sama.html">
+        <span class="tag">SAMA</span>
+        <h3 data-es="Gestión del cambio" data-en="Change management" data-pt="Gestão da mudança">Gestión del cambio</h3>
+        <p data-es="Storytelling + AI-Q + Mindfulness + Agile. Ciclo Sense · Align · Move · Anchor de 6 semanas." data-en="Storytelling + AI-Q + Mindfulness + Agile. A 6-week Sense · Align · Move · Anchor cycle." data-pt="Storytelling + AI-Q + Mindfulness + Agile. Ciclo Sense · Align · Move · Anchor de 6 semanas.">Storytelling + AI-Q + Mindfulness + Agile. Ciclo Sense · Align · Move · Anchor de 6 semanas.</p>
+        <span class="go" data-es="Conocer SAMA →" data-en="Explore SAMA →" data-pt="Conhecer o SAMA →">Conocer SAMA →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ───────── §8 Final CTA ───────── -->
 <section class="final">
   <div class="wrap">
@@ -527,6 +679,13 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
       <a href="consultoria.html" data-href-es="consultoria.html" data-href-en="consultoria-en.html" data-href-pt="consultoria-pt.html" data-es="Consultoría" data-en="Consulting" data-pt="Consultoria">Consultoría</a>
     </div>
     <div>
+      <h4 data-es="Diagnóstico" data-en="Diagnostic" data-pt="Diagnóstico">Diagnóstico</h4>
+      <a href="framework.html#framework">Framework</a>
+      <a href="framework.html#types" data-es="16 tipos" data-en="16 types" data-pt="16 tipos">16 tipos</a>
+      <a href="framework.html#cases" data-es="Casos" data-en="Cases" data-pt="Casos">Casos</a>
+      <a href="sama.html">SAMA</a>
+    </div>
+    <div>
       <h4 data-es="Contacto" data-en="Contact" data-pt="Contato">Contacto</h4>
       <a href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendar llamada" data-en="Book a call" data-pt="Agendar ligação">Agendar llamada</a>
       <a href="mailto:fedeandino@ai-q.fit">fedeandino@ai-q.fit</a>
@@ -558,6 +717,7 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
     document.querySelectorAll('#demoFull, .demo-link').forEach(el => el.setAttribute('href', DEMO[l]));
     try { localStorage.setItem('aiq_lang_pref', l); } catch (e) {}
     calc();
+    renderSols();
   };
 
   // Live demo in the hero: interactive iframe (file upload works inside it), scaled to fit
@@ -595,6 +755,39 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && demoBox.classList.contains('big')) setBig(false); });
   const ro = new ResizeObserver(fit);
   ro.observe(stage);
+
+
+  // ── Solutions catalog (same content as soluciones*.html) ──
+  const SOLS = [{"cat": "ops", "tag_es": "Operaciones", "t_es": "Control de Contratos", "d_es": "Tablero para consultoras que facturan por el sistema de gestión de proveedores. Ventana de prueba, planes de cuotas y cobranzas automáticas. Cero contratos olvidados.", "href_es": "estado-contratos.html", "kv_es": "0", "kl_es": "Contratos olvidados", "tag_en": "Operations", "t_en": "Contract Operations", "d_en": "Dashboard for consulting firms billing via the vendor management system. Trial windows, instalment plans, automatic collections. Zero forgotten contracts.", "href_en": "estado-contratos-en.html", "kv_en": "0", "kl_en": "Forgotten contracts", "tag_pt": "Operações", "t_pt": "Controle de Contratos", "d_pt": "Painel para consultorias que faturam via o sistema de gestão de fornecedores. Janela de teste, planos de parcelas e cobranças automáticas. Zero contratos esquecidos.", "href_pt": "estado-contratos-pt.html", "kv_pt": "0", "kl_pt": "Contratos esquecidos"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Retenciones con Conciliación", "d_es": "Conciliación de retenciones por orden de pago. La IA lee cada PDF, controla CUIT, cuenta y alícuota, y verifica que la OP balancee. En planilla.", "href_es": "retenciones.html", "kv_es": "10 min", "kl_es": "Revisión de la carpeta", "tag_en": "Finance", "t_en": "Withholding Tax Reconciliation", "d_en": "Withholding tax reconciliation by payment order. AI reads each PDF, checks tax ID, account and rate, and verifies the payment order balances. In spreadsheet.", "href_en": "retenciones-en.html", "kv_en": "10 min", "kl_en": "Folder check cycle", "tag_pt": "Finanças", "t_pt": "Retenções com Conciliação", "d_pt": "Conciliação de retenções por ordem de pagamento. A IA lê cada PDF, confere CUIT, conta e alíquota, e verifica se a ordem fecha. No planilha.", "href_pt": "retenciones-pt.html", "kv_pt": "10 min", "kl_pt": "Verificação da pasta"}, {"cat": "ops", "tag_es": "Comercio exterior", "t_es": "Order-to-Cash de Exportaciones", "d_es": "De la orden de compra por mail al cierre en ERP: extracción con IA, carga automática, facturación ARCA y cierre COMEX. Por fases, sin reemplazar tu ERP.", "href_es": "order2cash.html", "kv_es": "20%+", "kl_es": "Pedidos con fricción, sin automatizar", "tag_en": "Foreign trade", "t_en": "Export Order-to-Cash", "d_en": "From the purchase order email to the ERP close: AI extraction, automatic load, ARCA invoicing and COMEX close. In phases, without replacing your ERP.", "href_en": "order2cash-en.html", "kv_en": "20%+", "kl_en": "Orders with friction, before automating", "tag_pt": "Comércio exterior", "t_pt": "Order-to-Cash de Exportações", "d_pt": "Do pedido de compra por e-mail ao fechamento no ERP: extração com IA, carga automática, faturamento ARCA e fechamento COMEX. Em fases, sem substituir seu ERP.", "href_pt": "order2cash-pt.html", "kv_pt": "20%+", "kl_pt": "Pedidos com atrito, antes de automatizar"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Resúmenes Bancarios", "d_es": "El PDF del banco se convierte en planilla lista para conciliar. Orquestador + LLM. Más de 99% de precisión en 6+ bancos argentinos.", "href_es": "bancos.html", "kv_es": ">99%", "kl_es": "Precisión en pruebas", "tag_en": "Finance", "t_en": "Bank Statements", "d_en": "Bank PDF → spreadsheet ready to reconcile. Orchestrator + LLM. 99%+ accuracy across 6+ Argentine banks.", "href_en": "bancos-en.html", "kv_en": ">99%", "kl_en": "Accuracy in tests", "tag_pt": "Finanças", "t_pt": "Extratos Bancários", "d_pt": "O PDF do banco vira uma planilha pronta para conciliar. Orquestrador + LLM. Mais de 99% de precisão em mais de 6 bancos argentinos.", "href_pt": "bancos-pt.html", "kv_pt": ">99%", "kl_pt": "Precisão em testes"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Notas de Débito Bancarias", "d_es": "Del extracto en CSV al archivo de carga en ERP, en 30 segundos. Reglas contables auditables y archivo de auditoría completo.", "href_es": "notas-debito.html", "kv_es": "~30 s", "kl_es": "Por extracto (antes 30–45 min)", "tag_en": "Finance", "t_en": "Bank Debit Notes", "d_en": "From CSV bank statement to ERP load file in 30 seconds. Auditable accounting rules, full audit trail.", "href_en": "notas-debito-en.html", "kv_en": "~30 s", "kl_en": "Per statement (was 30–45 min)", "tag_pt": "Finanças", "t_pt": "Notas de Débito Bancárias", "d_pt": "Do extrato bancário em CSV ao arquivo de carga no ERP, em 30 segundos. Regras contábeis auditáveis e trilha de auditoria completa.", "href_pt": "notas-debito-pt.html", "kv_pt": "~30 s", "kl_pt": "Por extrato (antes 30–45 min)"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Activos Fijos · AxI", "d_es": "Cálculo de amortizaciones directo en planilla, con formato argentino. 4 outputs por activo, procesados en segundos.", "href_es": "amortizaciones.html", "kv_es": "50+", "kl_es": "Activos procesados en segundos", "tag_en": "Finance", "t_en": "Fixed Assets · AxI", "d_en": "Depreciation calculated directly in spreadsheet, Argentine format. 4 outputs per asset, processed in seconds.", "href_en": "amortizaciones-en.html", "kv_en": "50+", "kl_en": "Assets processed in seconds", "tag_pt": "Finanças", "t_pt": "Ativo Imobilizado · AxI", "d_pt": "Cálculo de depreciação direto no planilha, no formato argentino. 4 saídas por ativo, processadas em segundos.", "href_pt": "amortizaciones-pt.html", "kv_pt": "50+", "kl_pt": "Ativos processados em segundos"}, {"cat": "ind", "tag_es": "Gimnasios", "t_es": "Gimnasios y Academias", "d_es": "Reporte de planes, estado de pagos y reactivación de bajas sobre planilla. Para gimnasios de 30 a 500 alumnos.", "href_es": "gimnasios.html", "kv_es": "50%", "kl_es": "Facturación recuperada", "tag_en": "Gyms", "t_en": "Gyms & Academies", "d_en": "Plan reports, payment status and lapsed-member reactivation over spreadsheet. For gyms with 30–500 students.", "href_en": "gimnasios-en.html", "kv_en": "50%", "kl_en": "Revenue recovered", "tag_pt": "Academias", "t_pt": "Academias e Escolas Esportivas", "d_pt": "Relatório de planos, status de pagamentos e reativação de alunos inativos sobre o planilha. Para academias de 30 a 500 alunos.", "href_pt": "gimnasios-pt.html", "kv_pt": "50%", "kl_pt": "Faturamento recuperado"}, {"cat": "ppl", "tag_es": "RRHH", "t_es": "Automatización de RRHH", "d_es": "Altas, bajas, licencias, legajos, aprobaciones y comunicaciones — todo sobre tu suite de oficina y un orquestador.", "href_es": "rrhh.html", "kv_es": "< 2 min", "kl_es": "Alta de empleado (antes 45–90 min)", "tag_en": "HR", "t_en": "HR Automation", "d_en": "Onboarding, offboarding, leave requests, files, approvals and comms — all on your office suite and an orchestrator.", "href_en": "rrhh-en.html", "kv_en": "< 2 min", "kl_en": "Employee onboarding (was 45–90 min)", "tag_pt": "RH", "t_pt": "Automação de RH", "d_pt": "Admissões, desligamentos, licenças, prontuários, aprovações e comunicações — tudo sobre o seu pacote de escritório e um orquestrador.", "href_pt": "rrhh-pt.html", "kv_pt": "< 2 min", "kl_pt": "Admissão (antes 45–90 min)"}, {"cat": "ppl", "tag_es": "Marketing", "t_es": "Posteo Diario en Redes", "d_es": "Instagram con IA generativa: caption en tu tono de marca, imagen original y hashtags optimizados. 365 posteos al año, sin community manager.", "href_es": "posteo-redes.html", "kv_es": "365", "kl_es": "Posteos al año", "tag_en": "Marketing", "t_en": "AI Social Posting", "d_en": "Instagram with generative AI: on-brand captions, original images, optimized hashtags. 365 posts a year, no community manager.", "href_en": "posteo-redes-en.html", "kv_en": "365", "kl_en": "Posts a year", "tag_pt": "Marketing", "t_pt": "Postagem Diária nas Redes", "d_pt": "Instagram com IA generativa: legendas no tom da sua marca, imagens originais e hashtags otimizadas. 365 postagens por ano, sem community manager.", "href_pt": "posteo-redes-pt.html", "kv_pt": "365", "kl_pt": "Postagens por ano"}, {"cat": "ind", "tag_es": "Inmobiliaria", "t_es": "Inmobiliarias · Asistente IA", "d_es": "WhatsApp, Telegram y email atendidos 24/7. Búsqueda en cartera propia y en Zonaprop, Argenprop y MercadoLibre. Asignación automática de visitas y reporte diario al dueño.", "href_es": "inmobiliaria.html", "kv_es": "< 30 s", "kl_es": "Tiempo de respuesta", "tag_en": "Real Estate", "t_en": "Real Estate AI Assistant", "d_en": "WhatsApp, Telegram and email answered 24/7. Search across your own listings and Zonaprop, Argenprop, MercadoLibre. Automatic visit assignment and daily reports.", "href_en": "inmobiliaria-en.html", "kv_en": "< 30 s", "kl_en": "Response time", "tag_pt": "Imobiliária", "t_pt": "Imobiliárias · Assistente IA", "d_pt": "WhatsApp, Telegram e email atendidos 24/7. Busca na sua própria carteira e em Zonaprop, Argenprop e MercadoLibre. Atribuição automática de visitas e relatório diário ao proprietário.", "href_pt": "inmobiliaria-pt.html", "kv_pt": "< 30 s", "kl_pt": "Tempo de resposta"}, {"cat": "ppl", "tag_es": "RRHH", "t_es": "Embudo de Reclutamiento", "d_es": "De la vacante al alta, sin copiar y pegar: publicación en portales, captura y validación de candidatos, preselección y correos, con una persona que decide en cada etapa.", "href_es": "embudo-reclutamiento.html", "kv_es": "7", "kl_es": "Etapas, cada una con próxima acción y fecha", "tag_en": "HR", "t_en": "Recruitment Funnel", "d_en": "From job opening to hire, no copy-paste: posting to job boards, candidate capture and validation, shortlisting and emails, with a person deciding at every stage.", "href_en": "embudo-reclutamiento.html", "kv_en": "7", "kl_en": "Stages, each with a next action and date", "tag_pt": "RH", "t_pt": "Funil de Recrutamento", "d_pt": "Da vaga à admissão, sem copiar e colar: publicação nos portais, captação e validação de candidatos, pré-seleção e e-mails, com uma pessoa decidindo em cada etapa.", "href_pt": "embudo-reclutamiento.html", "kv_pt": "7", "kl_pt": "Etapas, cada uma com próxima ação e data"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Cobranza de Facturas Vencidas", "d_es": "Clasifica cada factura impaga por tramo de mora, prepara el recordatorio adecuado para cada cliente y avisa al equipo con el resumen. Detecta las facturas que dejaron de figurar en cuentas por cobrar. Una persona revisa antes de enviar.", "href_es": "cobranza.html", "kv_es": "5", "kl_es": "Tramos de mora, cada uno con su acción", "tag_en": "Finance", "t_en": "Overdue Invoice Collections", "d_en": "Sorts every unpaid invoice by days overdue, drafts the right reminder for each customer and sends the team a summary. Flags invoices that no longer appear in accounts receivable. A person reviews before anything is sent.", "href_en": "cobranza-en.html", "kv_en": "5", "kl_en": "Overdue bands, each with its own action", "tag_pt": "Finanças", "t_pt": "Cobrança de Faturas Vencidas", "d_pt": "Classifica cada fatura em aberto por faixa de atraso, prepara o lembrete adequado para cada cliente e avisa a equipe com o resumo. Detecta as faturas que deixaram de constar em contas a receber. Uma pessoa revisa antes de enviar.", "href_pt": "cobranza-pt.html", "kv_pt": "5", "kl_pt": "Faixas de atraso, cada uma com sua ação"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Cartola a Asientos Contables", "d_es": "Toma los movimientos del extracto bancario ya leídos y propone el asiento de partida doble de cada uno, según tus reglas y tu plan de cuentas. Lo que no reconoce queda «Por clasificar» y se avisa. No contabiliza: deja los asientos listos para aprobar.", "href_es": "cartola-asientos.html", "kv_es": "1 → 2", "kl_es": "Un movimiento, un asiento con debe y haber", "tag_en": "Finance", "t_en": "Bank Statement to Journal Entries", "d_en": "Takes the already-parsed bank statement lines and proposes a double-entry journal entry for each one, using your rules and chart of accounts. Anything it doesn't recognise goes to “To classify” and is flagged. It never posts: entries are left ready for approval.", "href_en": "cartola-asientos-en.html", "kv_en": "1 → 2", "kl_en": "One line, one entry with debit and credit", "tag_pt": "Finanças", "t_pt": "Extrato a Lançamentos Contábeis", "d_pt": "Pega os movimentos do extrato bancário já lidos e propõe o lançamento de partida dobrada de cada um, conforme suas regras e seu plano de contas. O que não reconhece fica em «A classificar» e é sinalizado. Não contabiliza: deixa os lançamentos prontos para aprovar.", "href_pt": "cartola-asientos-pt.html", "kv_pt": "1 → 2", "kl_pt": "Um movimento, um lançamento com débito e crédito"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Cuadratura SII y Pre-cierre F29", "d_es": "Cruza el Registro de Compras y Ventas del SII contra la contabilidad por RUT, tipo de documento y folio. Separa lo que coincide de lo que difiere o falta, y arma el pre-cierre del F29 con la acción sugerida para cada diferencia.", "href_es": "cuadratura-sii.html", "kv_es": "3", "kl_es": "Claves de cruce: RUT, tipo y folio", "tag_en": "Finance", "t_en": "SII Reconciliation and F29 Pre-close", "d_en": "Matches the SII Purchase and Sales Register (Chile) against the books by RUT, document type and folio number. Separates what matches from what differs or is missing, and builds the F29 VAT pre-close with a suggested action for every difference.", "href_en": "cuadratura-sii-en.html", "kv_en": "3", "kl_en": "Matching keys: RUT, type and folio", "tag_pt": "Finanças", "t_pt": "Conciliação SII e Pré-fechamento F29", "d_pt": "Cruza o Registro de Compras e Vendas do SII (Chile) com a contabilidade por RUT, tipo de documento e folio. Separa o que coincide do que difere ou falta e monta o pré-fechamento do F29 com a ação sugerida para cada diferença.", "href_pt": "cuadratura-sii-pt.html", "kv_pt": "3", "kl_pt": "Chaves de cruzamento: RUT, tipo e folio"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Honorarios y Retenciones", "d_es": "Recalcula la retención de cada boleta de honorarios, detecta duplicados y RUT inválidos, y deja los totales por prestador como base para la declaración jurada anual. La tasa es un parámetro que confirma tu contador.", "href_es": "honorarios.html", "kv_es": "1×1", "kl_es": "Cada boleta recalculada contra la retención informada", "tag_en": "Finance", "t_en": "Fee Receipts and Withholdings", "d_en": "Recalculates the withholding on each fee receipt (boleta de honorarios, Chile), detects duplicates and invalid RUTs, and leaves totals per provider as the basis for the annual sworn statement. The rate is a parameter your accountant confirms.", "href_en": "honorarios-en.html", "kv_en": "1×1", "kl_en": "Every receipt recalculated against the reported withholding", "tag_pt": "Finanças", "t_pt": "Honorários e Retenções", "d_pt": "Recalcula a retenção de cada boleta de honorários (Chile), detecta duplicatas e RUT inválidos e deixa os totais por prestador como base para a declaração juramentada anual. A taxa é um parâmetro que seu contador confirma.", "href_pt": "honorarios-pt.html", "kv_pt": "1×1", "kl_pt": "Cada boleta recalculada contra a retenção informada"}, {"cat": "fin", "tag_es": "Finanzas", "t_es": "Gateway de Proveedores", "d_es": "Una sola casilla para los mails de proveedores: el LLM los clasifica, extrae los datos de facturas y órdenes de pago, responde consultas de pago solo con datos verificados y deriva a una persona cuando duda.", "href_es": "gateway-proveedores.html", "kv_es": "1", "kl_es": "Casilla única de entrada", "tag_en": "Finance", "t_en": "Supplier Gateway", "d_en": "One inbox for supplier emails: the LLM classifies them, extracts data from invoices and payment orders, answers payment queries using verified data only, and hands off to a person whenever it is unsure.", "href_en": "gateway-proveedores-en.html", "kv_en": "1", "kl_en": "Single point of entry", "tag_pt": "Finanças", "t_pt": "Gateway de Fornecedores", "d_pt": "Uma única caixa para os e-mails de fornecedores: o LLM os classifica, extrai os dados de faturas e ordens de pagamento, responde consultas de pagamento só com dados verificados e passa para uma pessoa quando tem dúvida.", "href_pt": "gateway-proveedores-pt.html", "kv_pt": "1", "kl_pt": "Caixa única de entrada"}, {"cat": "ppl", "tag_es": "RRHH", "t_es": "Alta de Personal y Legajos", "d_es": "Toma los contratos ya leídos, registra el alta en la Dirección del Trabajo con un robot, crea el legajo del trabajador en la nube y avisa a RR.HH. con lo que falta pedir y las alertas legales. Los contratos que la DT rechazaría se frenan y se avisan.", "href_es": "alta-personal.html", "kv_es": "Folio", "kl_es": "Registro en la DT con folio, o error informado", "tag_en": "HR", "t_en": "Hiring Paperwork and Employee Files", "d_en": "Takes contracts that have already been read, registers the hire with Chile's labour authority (DT) through a robot, creates the employee file in cloud storage and notifies HR of what is still missing plus any legal alerts. Contracts the DT would reject are stopped and reported.", "href_en": "alta-personal-en.html", "kv_en": "Folio", "kl_en": "DT registration with folio number, or the error reported", "tag_pt": "RH", "t_pt": "Admissão e Pastas de Funcionário", "d_pt": "Pega os contratos já lidos, registra a admissão na Dirección del Trabajo (Chile) com um robô, cria a pasta do funcionário na nuvem e avisa o RH sobre o que falta pedir e os alertas legais. Os contratos que a DT rejeitaria são barrados e avisados.", "href_pt": "alta-personal-pt.html", "kv_pt": "Folio", "kl_pt": "Registro na DT com folio, ou erro informado"}, {"cat": "ppl", "tag_es": "RRHH", "t_es": "Término de Contrato y Finiquito", "d_es": "Calcula el borrador del finiquito (feriado proporcional, indemnización por años de servicio y aviso previo), frena el trámite si las cotizaciones no están al día y avisa a RR.HH. Un laboralista valida el cálculo antes de firmar.", "href_es": "finiquito.html", "kv_es": "4", "kl_es": "Causales de término contempladas", "tag_en": "HR", "t_en": "Contract Termination and Severance", "d_en": "Calculates the draft settlement (pro-rata holiday pay, severance for years of service and notice pay), stops the process if social-security contributions are overdue and notifies HR. A labour lawyer validates the figures before anything is signed.", "href_en": "finiquito-en.html", "kv_en": "4", "kl_en": "Termination grounds covered", "tag_pt": "RH", "t_pt": "Rescisão de Contrato e Quitação", "d_pt": "Calcula o rascunho da quitação (férias proporcionais, indenização por tempo de serviço e aviso prévio), barra o trâmite se as contribuições previdenciárias não estão em dia e avisa o RH. Um advogado trabalhista valida o cálculo antes de assinar.", "href_pt": "finiquito-pt.html", "kv_pt": "4", "kl_pt": "Causas de rescisão contempladas"}, {"cat": "ppl", "tag_es": "RRHH", "t_es": "Licencias y Vacaciones", "d_es": "El trabajador pide por formulario; el flujo valida el saldo de feriado, manda a la jefatura un mail con botones Aprobar y Rechazar, registra las licencias médicas y avisa cada mañana lo que vence o está sin respuesta.", "href_es": "licencias-vacaciones.html", "kv_es": "1 clic", "kl_es": "Aprobación de la jefatura desde el mail", "tag_en": "HR", "t_en": "Leave and Vacation", "d_en": "Employees request through a form; the flow checks the holiday balance, sends the manager an email with Approve and Reject buttons, logs sick leave and every morning flags what is expiring or unanswered.", "href_en": "licencias-vacaciones-en.html", "kv_en": "1 clic", "kl_en": "Manager approval from the email", "tag_pt": "RH", "t_pt": "Licenças e Férias", "d_pt": "O funcionário pede por formulário; o fluxo valida o saldo de férias, envia ao gestor um e-mail com botões Aprovar e Rejeitar, registra as licenças médicas e avisa toda manhã o que vence ou está sem resposta.", "href_pt": "licencias-vacaciones-pt.html", "kv_pt": "1 clic", "kl_pt": "Aprovação do gestor pelo e-mail"}, {"cat": "ppl", "tag_es": "RRHH", "t_es": "Novedades, Pre-nómina y Previred", "d_es": "Reúne las novedades del mes y calcula la pre-nómina: sueldo proporcional, horas extra y descuentos de AFP, salud y cesantía. Marca las alertas y deja la planilla por AFP lista para revisar antes de Previred. No declara ni paga.", "href_es": "prenomina.html", "kv_es": "3", "kl_es": "Descuentos calculados: AFP, salud y cesantía", "tag_en": "HR", "t_en": "Payroll Inputs, Pre-payroll and Previred", "d_en": "Gathers the month's payroll inputs and calculates the pre-payroll: pro-rata salary, overtime and pension, health and unemployment-insurance deductions. Flags alerts and leaves a per-pension-fund sheet ready to review before Previred. It does not file or pay.", "href_en": "prenomina-en.html", "kv_en": "3", "kl_en": "Deductions calculated: pension, health and unemployment", "tag_pt": "RH", "t_pt": "Novidades, Pré-folha e Previred", "d_pt": "Reúne as novidades do mês e calcula a pré-folha: salário proporcional, horas extras e descontos de AFP, saúde e seguro-desemprego. Sinaliza alertas e deixa a planilha por AFP pronta para revisar antes do Previred. Não declara nem paga.", "href_pt": "prenomina-pt.html", "kv_pt": "3", "kl_pt": "Descontos calculados: AFP, saúde e seguro-desemprego"}, {"cat": "ind", "tag_es": "Estudios jurídicos", "t_es": "Estudios Jurídicos · Plazos y Demandas", "d_es": "Para estudios que defienden a aseguradoras con muchas causas activas: ordena las notificaciones que llegan por mail y calcula el vencimiento en días hábiles, da de alta la demanda desde un audio dictado y prepara el informe periódico a cada aseguradora en su formato. El abogado revisa y decide.", "href_es": "juridico-art.html", "kv_es": "3", "kl_es": "Procesos: novedades y plazos, alta de demandas, informes", "tag_en": "Law firms", "t_en": "Law Firms · Deadlines and Claims", "d_en": "For firms defending insurers with many active cases: sorts incoming notifications from email and calculates the deadline in business days, registers a new claim from a dictated audio note, and prepares the periodic report for each insurer in its own format. The lawyer reviews and decides.", "href_en": "juridico-art-en.html", "kv_en": "3", "kl_en": "Processes: updates and deadlines, claim intake, reports", "tag_pt": "Escritórios jurídicos", "t_pt": "Escritórios Jurídicos · Prazos e Ações", "d_pt": "Para escritórios que defendem seguradoras com muitas causas ativas: organiza as notificações recebidas por e-mail e calcula o prazo em dias úteis, cadastra a ação a partir de um áudio ditado e prepara o relatório periódico de cada seguradora no seu formato. O advogado revisa e decide.", "href_pt": "juridico-art-pt.html", "kv_pt": "3", "kl_pt": "Processos: novidades e prazos, cadastro de ações, relatórios"}];
+  const CATS = [
+    ['all', { es: 'Todas', en: 'All', pt: 'Todas' }],
+    ['fin', { es: 'Finanzas e impuestos', en: 'Finance & tax', pt: 'Finanças e impostos' }],
+    ['ops', { es: 'Operaciones', en: 'Operations', pt: 'Operações' }],
+    ['ppl', { es: 'RRHH y personas', en: 'HR & people', pt: 'RH e pessoas' }],
+    ['ind', { es: 'Por rubro', en: 'By industry', pt: 'Por setor' }]
+  ];
+  let solCat = 'all';
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  function renderSols() {
+    const L = lang;
+    document.getElementById('solChips').innerHTML = CATS.map(([k, n]) =>
+      '<button type="button" class="chip" data-cat="' + k + '" aria-pressed="' + (k === solCat) + '">' + esc(n[L]) + '</button>').join('');
+    const list = SOLS.map((x, i) => [x, i]).filter(([x]) => solCat === 'all' || x.cat === solCat);
+    const consult = { es: ['Consultoría', 'AI Strategy Sprint y AI Transformation Quarter', 'Para cuando el desafío es la estrategia: un sprint de 2 semanas o un trimestre de transformación de 90 días.', 'Ver consultoría →', 'consultoria.html'],
+      en: ['Consulting', 'AI Strategy Sprint and AI Transformation Quarter', 'When the challenge is strategy: a 2-week sprint or a 90-day transformation quarter.', 'See consulting →', 'consultoria-en.html'],
+      pt: ['Consultoria', 'AI Strategy Sprint e AI Transformation Quarter', 'Quando o desafio é a estratégia: um sprint de 2 semanas ou um trimestre de transformação de 90 dias.', 'Ver consultoria →', 'consultoria-pt.html'] }[L];
+    document.getElementById('sols').innerHTML = list.map(([x, i]) =>
+      '<a class="sol" href="' + esc(x['href_' + L]) + '">' +
+        '<span class="top"><span><b>' + String(i + 1).padStart(2, '0') + '</b> · ' + esc(x['tag_' + L]) + '</span></span>' +
+        '<h3>' + esc(x['t_' + L]) + '</h3>' +
+        '<p>' + esc(x['d_' + L]) + '</p>' +
+        (x['kv_' + L] ? '<span class="kpi"><b>' + esc(x['kv_' + L]) + '</b>' + esc(x['kl_' + L]) + '</span>' : '') +
+      '</a>').join('') +
+      '<a class="sol consult" href="' + consult[4] + '"><span class="top"><span>' + esc(consult[0]) + '</span></span><h3>' + esc(consult[1]) + '</h3><p>' + esc(consult[2]) + '</p><span class="go">' + esc(consult[3]) + '</span></a>';
+    document.querySelectorAll('#solChips .chip').forEach(b => b.addEventListener('click', () => { solCat = b.dataset.cat; renderSols(); }));
+  }
+  const hb = document.getElementById('hamburger');
+  if (hb) hb.addEventListener('click', () => document.getElementById('siteNav').classList.toggle('open'));
 
   // Hours-saved calculator. Assumptions shown on the page: 30 s check per document
   // plus 5 min of human review for each document with an issue.
