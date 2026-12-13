@@ -70,6 +70,30 @@ body.hide-notes .note { display: none; }
 .demo-steps div + div { border-left: var(--aq-border-thin); }
 .demo-steps b { color: var(--aq-accent); }
 
+.demo-cover { cursor: default; }
+.demo-cover .ctas { justify-content: center; margin: 6px 0 0; }
+.demo-cover .btn { font-size: 12px; }
+.demo-top button { font: inherit; font-weight: 700; background: none; border: 0; cursor: pointer; padding: 0; color: var(--aq-ink); white-space: nowrap; }
+.demo.big { position: fixed; inset: 16px; z-index: 100; display: flex; flex-direction: column; box-shadow: 0 0 0 100vmax rgba(10,10,10,.55); }
+.demo.big .demo-stage { aspect-ratio: auto; flex: 1; }
+.demo.big .demo-steps { display: none; }
+body.demo-open { overflow: hidden; }
+
+/* ───────── Calculator (free tool) ───────── */
+.calc { border: var(--aq-border); margin-top: 28px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.calc-in { padding: 24px; border-right: var(--aq-border); display: grid; gap: 16px; align-content: start; }
+.calc-in label { display: grid; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.calc-in .row { display: flex; gap: 12px; align-items: center; }
+.calc-in input[type=range] { flex: 1; accent-color: var(--aq-accent); }
+.calc-in input[type=number] { width: 96px; font: 16px var(--aq-font-mono); padding: 6px 8px; border: var(--aq-border-thin); background: #fff; }
+.calc-out { padding: 24px; background: var(--aq-ink); color: var(--aq-paper); display: grid; gap: 18px; align-content: start; }
+.calc-out .big { font-family: var(--aq-font-display); font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); }
+.calc-out .lbl { font-size: 12px; color: var(--aq-mute1); }
+.calc-out .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1.5px solid #333; padding-top: 16px; }
+.calc-out .mid { font-family: var(--aq-font-display); font-size: 28px; font-weight: 600; }
+.calc-out .fine { font-size: 11px; color: var(--aq-mute2); line-height: 1.5; }
+.calc-out .btn { background: var(--aq-accent); border-color: var(--aq-accent); color: var(--aq-paper); justify-self: start; }
+
 /* ───────── Proof strip ───────── */
 .proof { padding: 28px 0; border-bottom: var(--aq-border); background: var(--aq-ink); color: var(--aq-paper); }
 .proof-grid { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 0; }
@@ -176,6 +200,9 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
   .pain:nth-last-child(2) { border-bottom: var(--aq-border-thin); }
   .ba .before { border-right: 0; border-bottom: var(--aq-border); }
   .tool + .tool { border-left: 0; border-top: var(--aq-border-thin); }
+  .calc { grid-template-columns: 1fr; }
+  .calc-in { border-right: 0; border-bottom: var(--aq-border); }
+  .demo.big { inset: 0; }
   .tiers { grid-template-columns: 1fr; gap: 20px; }
   .tier + .tier { border-left: var(--aq-border); }
   .tier.pop { transform: none; order: -1; }
@@ -228,7 +255,7 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 <!-- ───────── §1 HERO — screen one ───────── -->
 <section class="hero" id="demo">
   <div class="wrap">
-    <div class="note"><b>Reglas 1, 2 y 3 · Pantalla uno.</b> Todo arriba del pliegue: para quién es, el titular, la oferta con precio, el botón principal y la demo en vivo para probar sin agendar nada. Copy corto, con el resultado y no con la tecnología.</div>
+    <div class="note"><b>Reglas 1, 2 y 3 · Pantalla uno.</b> Todo arriba del pliegue: para quién es, el titular, la oferta con precio, el botón principal y la demo en vivo: el visitante sube su propia constancia (PDF o foto) y la procesa ahí mismo, o mira el recorrido guiado. Copy corto, con el resultado y no con la tecnología.</div>
     <div class="hero-grid">
       <div>
         <div class="for" data-es="Para equipos de finanzas, impuestos y operaciones" data-en="For finance, tax and operations teams" data-pt="Para equipes de finanças, impostos e operações">Para equipos de finanzas, impuestos y operaciones</div>
@@ -245,21 +272,26 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
           <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendá 20 minutos →" data-en="Book 20 minutes →" data-pt="Agende 20 minutos →">Agendá 20 minutos →</a>
           <a class="btn btn-lg" href="#precios" data-es="Ver precios" data-en="See pricing" data-pt="Ver preços">Ver precios</a>
         </div>
-        <div class="trust"><span data-es="Sin servidores propios. En producción en" data-en="No servers to run. Live at" data-pt="Sem servidores próprios. Em produção na">Sin servidores propios. En producción en</span> <b>Laboratorio Biosidus</b> <span data-es="y" data-en="and" data-pt="e">y</span> <b>BCI Consulting</b>.</div>
+        <div class="trust"><span data-es="Sin servidores propios. En producción en laboratorios farmacéuticos, consultoras SAP e inmobiliarias." data-en="No servers to run. Live at pharma labs, SAP consultancies and real estate firms." data-pt="Sem servidores próprios. Em produção em laboratórios farmacêuticos, consultorias SAP e imobiliárias.">Sin servidores propios. En producción en laboratorios farmacéuticos, consultoras SAP e inmobiliarias.</span></div>
       </div>
 
       <div class="demo">
         <div class="demo-top">
           <span class="dots"><i></i><i></i><i></i></span>
           <span class="url">retenciones.ai-q.fit</span>
-          <a id="demoFull" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-es="Pantalla completa ↗" data-en="Full screen ↗" data-pt="Tela cheia ↗">Pantalla completa ↗</a>
+          <button type="button" id="demoBig" data-es="⤢ Agrandar" data-en="⤢ Expand" data-pt="⤢ Ampliar">⤢ Agrandar</button>
+          <a id="demoFull" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-es="Abrir aparte ↗" data-en="Open in new tab ↗" data-pt="Abrir à parte ↗">Abrir aparte ↗</a>
         </div>
         <div class="demo-stage" id="demoStage">
-          <button type="button" class="demo-cover" id="demoCover">
-            <span class="play">▶</span>
-            <span class="t" data-es="Probala acá, ahora" data-en="Try it right here" data-pt="Teste aqui, agora">Probala acá, ahora</span>
-            <span class="s" data-es="Retenciones + conciliación con datos de ejemplo. Recorrido guiado de 2 minutos, sin registro." data-en="Withholdings + reconciliation with sample data. 2-minute guided tour, no sign-up." data-pt="Retenções + conciliação com dados de exemplo. Tour guiado de 2 minutos, sem cadastro.">Retenciones + conciliación con datos de ejemplo. Recorrido guiado de 2 minutos, sin registro.</span>
-          </button>
+          <div class="demo-cover" id="demoCover">
+            <span class="play">⬆</span>
+            <span class="t" data-es="Probala acá con tu constancia" data-en="Try it here with your own certificate" data-pt="Teste aqui com seu comprovante">Probala acá con tu constancia</span>
+            <span class="s" data-es="Subí un PDF o una foto de una constancia de retención y mirá cómo se lee, se controla y queda lista para el asiento. ¿No tenés una a mano? Usá las de ejemplo." data-en="Upload a PDF or photo of a withholding certificate and watch it get read, checked and ready for the journal entry. None at hand? Use the samples." data-pt="Envie um PDF ou foto de um comprovante de retenção e veja como é lido, conferido e fica pronto para o lançamento. Não tem um? Use os de exemplo.">Subí un PDF o una foto de una constancia de retención y mirá cómo se lee, se controla y queda lista para el asiento. ¿No tenés una a mano? Usá las de ejemplo.</span>
+            <span class="ctas">
+              <button type="button" class="btn accent btn-lg" data-paso="try" data-es="Subir mi constancia →" data-en="Upload my certificate →" data-pt="Enviar meu comprovante →">Subir mi constancia →</button>
+              <button type="button" class="btn btn-lg" data-paso="auto" data-es="▶ Ver recorrido de 2 min" data-en="▶ Watch 2-min tour" data-pt="▶ Ver tour de 2 min">▶ Ver recorrido de 2 min</button>
+            </span>
+          </div>
         </div>
         <div class="demo-steps">
           <div><b>1</b> <span data-es="Lee las constancias" data-en="Reads the certificates" data-pt="Lê os comprovantes">Lee las constancias</span></div>
@@ -274,12 +306,13 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 <!-- ───────── §2 Proof: logos + real numbers ───────── -->
 <section class="proof">
   <div class="wrap">
-    <div class="note" style="background:transparent;color:var(--aq-paper)"><b>Regla 7 · Logos y números reales.</b> Solo Biosidus y BCI (los únicos que se pueden nombrar). Los nombres van como texto hasta tener los logos oficiales con permiso. Los tres números son del caso Biosidus, medidos.</div>
+    <div class="note" style="background:transparent;color:var(--aq-paper)"><b>Regla 7 · Logos y números reales.</b> Sin nombres ni logos de clientes en el sitio público: van los rubros donde ya está en producción. Los nombres quedan para los decks privados. Los tres números son medidos, del caso del laboratorio.</div>
     <div class="proof-grid">
       <div class="logos">
-        <span class="k" data-es="Confían en AI-Q" data-en="Trusted by" data-pt="Confiam na AI-Q">Confían en AI-Q</span>
-        <span class="logo-word">Laboratorio Biosidus</span>
-        <span class="logo-word">BCI Consulting</span>
+        <span class="k" data-es="En producción en" data-en="Running at" data-pt="Em produção em">En producción en</span>
+        <span class="logo-word" data-es="Laboratorios farmacéuticos" data-en="Pharma labs" data-pt="Laboratórios farmacêuticos">Laboratorios farmacéuticos</span>
+        <span class="logo-word" data-es="Consultoras SAP" data-en="SAP consultancies" data-pt="Consultorias SAP">Consultoras SAP</span>
+        <span class="logo-word" data-es="Inmobiliarias" data-en="Real estate firms" data-pt="Imobiliárias">Inmobiliarias</span>
       </div>
       <div><div class="num">300→5</div><div class="num-l" data-es="horas por mes revisando órdenes de compra" data-en="hours a month reviewing purchase orders" data-pt="horas por mês revisando pedidos de compra">horas por mes revisando órdenes de compra</div></div>
       <div><div class="num">45′→30″</div><div class="num-l" data-es="por orden, de 45 minutos a 30 segundos" data-en="per order, from 45 minutes to 30 seconds" data-pt="por pedido, de 45 minutos para 30 segundos">por orden, de 45 minutos a 30 segundos</div></div>
@@ -318,8 +351,8 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 <!-- ───────── §4 Before / after ───────── -->
 <section class="sec" id="caso">
   <div class="wrap">
-    <div class="note"><b>Regla 4 · Antes y después.</b> El caso Biosidus contado como un día de trabajo: cómo era y cómo es. Solo números medidos.</div>
-    <div class="kicker" data-es="Caso · Laboratorio Biosidus" data-en="Case · Laboratorio Biosidus" data-pt="Caso · Laboratorio Biosidus">Caso · Laboratorio Biosidus</div>
+    <div class="note"><b>Regla 4 · Antes y después.</b> El caso del laboratorio (sin nombre) contado como un día de trabajo: cómo era y cómo es. Solo números medidos.</div>
+    <div class="kicker" data-es="Caso · Laboratorio farmacéutico" data-en="Case · Pharmaceutical lab" data-pt="Caso · Laboratório farmacêutico">Caso · Laboratorio farmacéutico</div>
     <h2 data-es="Órdenes de compra: de 300 horas a 5." data-en="Purchase orders: from 300 hours to 5." data-pt="Pedidos de compra: de 300 horas para 5.">Órdenes de compra: de 300 horas a 5.</h2>
     <div class="ba">
       <div class="before">
@@ -348,15 +381,15 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 <!-- ───────── §5 Real people ───────── -->
 <section class="sec">
   <div class="wrap">
-    <div class="note"><b>Regla 6 · Gente real.</b> Nombre, cargo y cara. Falta: foto de Carla Matlak y su OK para publicarla, y el texto original en español de su cita (esta versión está traducida de vuelta desde el deck en inglés).</div>
+    <div class="note"><b>Regla 6 · Gente real.</b> Nombre, cargo y cara del equipo. La cita del cliente va anónima, con cargo y rubro. Falta el texto original en español de la cita (esta versión está traducida de vuelta desde el deck en inglés).</div>
     <div class="kicker" data-es="Quién está detrás" data-en="Who's behind it" data-pt="Quem está por trás">Quién está detrás</div>
     <h2 data-es="Personas, no un chatbot." data-en="People, not a chatbot." data-pt="Pessoas, não um chatbot.">Personas, no un chatbot.</h2>
     <div class="people">
       <div class="quote">
         <blockquote data-es="“El equipo llegó preparado a cada reunión. Habían estudiado nuestra información y entendían nuestros problemas, nuestros clientes y cada territorio. Cámaras prendidas, foco en soluciones y siempre cumpliendo los hitos.”" data-en="“The team came to every meeting prepared. They had studied our information and understood our problems, our customers and each territory. Cameras on, focused on solutions, always meeting the milestones.”" data-pt="“A equipe chegou preparada a cada reunião. Tinham estudado nossas informações e entendiam nossos problemas, nossos clientes e cada território. Câmeras ligadas, foco em soluções e sempre cumprindo os marcos.”">“El equipo llegó preparado a cada reunión. Habían estudiado nuestra información y entendían nuestros problemas, nuestros clientes y cada territorio. Cámaras prendidas, foco en soluciones y siempre cumpliendo los hitos.”</blockquote>
         <div class="who">
-          <span class="avatar ph" aria-hidden="true">CM</span>
-          <div><b>Carla Matlak</b><span>Business Transformation &amp; Strategy Executive · Laboratorio Biosidus</span></div>
+          <span class="avatar ph" aria-hidden="true">“</span>
+          <div><b data-es="Ejecutiva de Transformación y Estrategia" data-en="Business Transformation &amp; Strategy Executive" data-pt="Executiva de Transformação e Estratégia">Ejecutiva de Transformación y Estrategia</b><span data-es="Laboratorio farmacéutico, Argentina" data-en="Pharmaceutical lab, Argentina" data-pt="Laboratório farmacêutico, Argentina">Laboratorio farmacéutico, Argentina</span></div>
         </div>
       </div>
       <div class="team">
@@ -433,9 +466,32 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 <!-- ───────── §7 Free tools ───────── -->
 <section class="sec" id="gratis">
   <div class="wrap">
-    <div class="note"><b>Regla 10 · Herramientas gratis.</b> Algo útil antes de pagar. Las tres ya existen; se repiten en el footer para que la gente se quede en el sitio.</div>
+    <div class="note"><b>Regla 10 · Herramientas gratis.</b> Algo útil antes de pagar, que se usa acá mismo: la calculadora de horas recuperadas funciona en la página, sin registro. Abajo, AutomaScore, la demo y el test. Se repiten en el footer.</div>
     <div class="kicker" data-es="Gratis, sin registro" data-en="Free, no sign-up" data-pt="Grátis, sem cadastro">Gratis, sin registro</div>
     <h2 data-es="Probá antes de hablar con nadie." data-en="Try it before talking to anyone." data-pt="Teste antes de falar com alguém.">Probá antes de hablar con nadie.</h2>
+    <div class="calc" id="calc">
+      <div class="calc-in">
+        <div class="kicker" data-es="Calculadora de horas recuperadas" data-en="Hours-saved calculator" data-pt="Calculadora de horas recuperadas">Calculadora de horas recuperadas</div>
+        <label><span data-es="Documentos por mes (constancias, órdenes, facturas…)" data-en="Documents a month (certificates, orders, invoices…)" data-pt="Documentos por mês (comprovantes, pedidos, notas…)">Documentos por mes (constancias, órdenes, facturas…)</span>
+          <span class="row"><input type="range" id="cDocs" min="20" max="5000" step="10" value="400"><input type="number" id="nDocs" min="1" value="400"></span></label>
+        <label><span data-es="Minutos por documento, a mano" data-en="Minutes per document, by hand" data-pt="Minutos por documento, à mão">Minutos por documento, a mano</span>
+          <span class="row"><input type="range" id="cMin" min="1" max="60" step="1" value="10"><input type="number" id="nMin" min="1" value="10"></span></label>
+        <label><span data-es="% que hoy tiene algún problema" data-en="% that have some issue today" data-pt="% que hoje tem algum problema">% que hoy tiene algún problema</span>
+          <span class="row"><input type="range" id="cPct" min="0" max="50" step="1" value="15"><input type="number" id="nPct" min="0" max="100" value="15"></span></label>
+        <label><span data-es="Costo por hora de tu equipo (US$)" data-en="Your team's hourly cost (US$)" data-pt="Custo por hora da sua equipe (US$)">Costo por hora de tu equipo (US$)</span>
+          <span class="row"><input type="range" id="cCost" min="3" max="80" step="1" value="12"><input type="number" id="nCost" min="1" value="12"></span></label>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div><div class="big" id="oHours">0 h</div><div class="lbl" data-es="por mes que tu equipo deja de cargar a mano" data-en="a month your team stops keying in by hand" data-pt="por mês que sua equipe deixa de digitar à mão">por mes que tu equipo deja de cargar a mano</div></div>
+        <div class="pair">
+          <div><div class="mid" id="oValue">US$0</div><div class="lbl" data-es="valor de esas horas por mes" data-en="value of those hours a month" data-pt="valor dessas horas por mês">valor de esas horas por mes</div></div>
+          <div><div class="mid" id="oPay">—</div><div class="lbl" data-es="para recuperar la instalación" data-en="to pay back the setup" data-pt="para recuperar a instalação">para recuperar la instalación</div></div>
+        </div>
+        <p class="fine" id="oFine"></p>
+        <a class="btn btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Validar estos números en 20 min →" data-en="Check these numbers in 20 min →" data-pt="Validar esses números em 20 min →">Validar estos números en 20 min →</a>
+      </div>
+    </div>
+
     <div class="tools">
       <div class="tool">
         <span class="tag">AutomaScore</span>
@@ -504,6 +560,8 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
 <script>
 {
   const DEMO = { es: 'https://retenciones.ai-q.fit/', en: 'https://retenciones.ai-q.fit/?lang=en', pt: 'https://retenciones.ai-q.fit/' };
+  const VW = 1100; // virtual width the demo is laid out at inside the frame
+  const withQ = (u, q) => u + (u.includes('?') ? '&' : '?') + q;
   let lang = 'es';
   try {
     const saved = localStorage.getItem('aiq_lang_pref');
@@ -522,25 +580,79 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
     document.querySelectorAll('.lang-switch-opt').forEach(el => el.classList.toggle('active', el.dataset.langOpt === l));
     document.querySelectorAll('#demoFull, .demo-link').forEach(el => el.setAttribute('href', DEMO[l]));
     try { localStorage.setItem('aiq_lang_pref', l); } catch (e) {}
+    calc();
   };
 
-  // Live demo in the hero: loads on click, scaled to fit the frame
+  // Live demo in the hero: interactive iframe (file upload works inside it), scaled to fit
   const stage = document.getElementById('demoStage');
+  const demoBox = stage.closest('.demo');
+  const bigBtn = document.getElementById('demoBig');
   function fit() {
     const f = stage.querySelector('iframe');
-    if (f) f.style.transform = 'scale(' + (stage.clientWidth / 1280) + ')';
+    if (!f) return;
+    const k = Math.min(1, stage.clientWidth / VW);
+    f.style.width = (stage.clientWidth / k) + 'px';
+    f.style.height = (stage.clientHeight / k) + 'px';
+    f.style.transform = 'scale(' + k + ')';
   }
-  document.getElementById('demoCover').addEventListener('click', () => {
+  function setBig(on) {
+    demoBox.classList.toggle('big', on);
+    document.body.classList.toggle('demo-open', on);
+    bigBtn.textContent = on ? ({ es: '✕ Cerrar', en: '✕ Close', pt: '✕ Fechar' })[lang] : bigBtn.getAttribute('data-' + lang);
+    fit();
+  }
+  function loadDemo(paso) {
     const f = document.createElement('iframe');
-    f.src = DEMO[lang] + (DEMO[lang].includes('?') ? '&' : '?') + 'auto=1';
-    f.title = 'Demo AI-Q';
+    f.src = withQ(DEMO[lang], paso === 'auto' ? 'auto=1&cap=0' : 'paso=try&cap=0');
+    f.title = 'Demo AI-Q · Retenciones';
     f.setAttribute('allow', 'fullscreen');
     stage.innerHTML = '';
     stage.appendChild(f);
-    fit();
+    if (paso === 'try') setBig(true); else fit();
+  }
+  document.querySelectorAll('#demoCover [data-paso]').forEach(b => b.addEventListener('click', () => loadDemo(b.dataset.paso)));
+  bigBtn.addEventListener('click', () => {
+    if (!stage.querySelector('iframe')) loadDemo('try');
+    else setBig(!demoBox.classList.contains('big'));
   });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && demoBox.classList.contains('big')) setBig(false); });
   const ro = new ResizeObserver(fit);
   ro.observe(stage);
+
+  // Hours-saved calculator. Assumptions shown on the page: 30 s check per document
+  // plus 5 min of human review for each document with an issue.
+  const SETUP = 2000, FEE = 110;
+  const pairs = [['cDocs', 'nDocs'], ['cMin', 'nMin'], ['cPct', 'nPct'], ['cCost', 'nCost']];
+  const nf = n => Math.round(n).toLocaleString(lang === 'en' ? 'en-US' : 'es-AR');
+  function val(id) { const v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function calc() {
+    const docs = val('nDocs'), min = val('nMin'), pct = Math.min(100, val('nPct')) / 100, cost = val('nCost');
+    const manual = docs * min / 60;
+    const withAiq = (docs * 0.5 + docs * pct * 5) / 60;
+    const saved = Math.max(0, manual - withAiq);
+    const value = saved * cost;
+    const net = value - FEE;
+    document.getElementById('oHours').textContent = nf(saved) + ' h';
+    document.getElementById('oValue').textContent = 'US$' + nf(value);
+    const months = net > 0 ? Math.max(1, Math.ceil(SETUP / net)) : null;
+    const L = {
+      es: m => m ? (m === 1 ? '1 mes' : m + ' meses') : 'No conviene',
+      en: m => m ? (m === 1 ? '1 month' : m + ' months') : 'Not worth it',
+      pt: m => m ? (m === 1 ? '1 mês' : m + ' meses') : 'Não compensa'
+    };
+    document.getElementById('oPay').textContent = L[lang](months);
+    const F = {
+      es: 'Estimación. A mano: ' + nf(manual) + ' h/mes. Con AI-Q: 30 s de control por documento y 5 min de revisión humana por cada uno con problemas (' + nf(withAiq) + ' h/mes). Instalación US$2.000 + US$110/mes. En el caso del laboratorio, 300 h bajaron a 5.',
+      en: 'Estimate. By hand: ' + nf(manual) + ' h/month. With AI-Q: 30 s check per document and 5 min of human review for each one with an issue (' + nf(withAiq) + ' h/month). Setup US$2,000 + US$110/month. In the pharma lab case, 300 h went down to 5.',
+      pt: 'Estimativa. À mão: ' + nf(manual) + ' h/mês. Com a AI-Q: 30 s de controle por documento e 5 min de revisão humana para cada um com problema (' + nf(withAiq) + ' h/mês). Instalação US$2.000 + US$110/mês. No caso do laboratório, 300 h caíram para 5.'
+    };
+    document.getElementById('oFine').textContent = F[lang];
+  }
+  pairs.forEach(([r, n]) => {
+    const rEl = document.getElementById(r), nEl = document.getElementById(n);
+    rEl.addEventListener('input', () => { nEl.value = rEl.value; calc(); });
+    nEl.addEventListener('input', () => { rEl.value = nEl.value; calc(); });
+  });
 
   // Proposal notes toggle (draft only)
   const tb = document.getElementById('toggleNotes');
