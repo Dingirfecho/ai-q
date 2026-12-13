@@ -117,6 +117,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:var(--aq-border-thin)}
       <p class="pnote" id="nodays">Sin actividad registrada todavía.</p></div>
     </div>
   </section>
+  <div id="campaigns"></div>
   <p class="pnote" style="margin-top:32px">Solo se muestran totales; nunca datos personales de los contactos.</p>
 </main>
 <script>
@@ -141,6 +142,44 @@ function bars(id, rows) {
   });
 }
 
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function statRow(items) {
+  const g = el('div', 'stats'); g.style.marginTop = '24px';
+  items.forEach(([v, lab, hi]) => { const s = el('div', 'stat' + (hi ? ' hi' : '')); s.append(el('span', 'num', v), el('span', 'lab', lab)); g.appendChild(s); });
+  return g;
+}
+function panelBox(title, body) {
+  const p = el('div', 'panel'); const h = el('div', 'panel-header'); h.appendChild(el('span', '', title));
+  const b = el('div', 'panel-body'); b.append(...body); p.append(h, b); return p;
+}
+function renderCampaign(c, i) {
+  const sec = el('section', 'sec');
+  const sh = el('div', 'section-head'); const w = el('div');
+  w.append(el('span', 'kicker', String(i + 3).padStart(2, '0') + ' / Campaña'), el('h2', 'display', c.name));
+  sh.appendChild(w); sec.appendChild(sh);
+  const st1 = statRow([[fmt(c.pending), 'Pendientes de enviar'], [fmt(c.sent), 'Enviados', true], [fmt(c.errors), 'Con error'], [fmt(c.unsubs), 'Bajas']]);
+  st1.style.marginTop = '0'; sec.appendChild(st1);
+  sec.appendChild(statRow([[fmt(c.replies), 'Respuestas', true], [c.sent ? pct(c.replies / c.sent) : '—', 'Tasa de respuesta'], [fmt(c.review), 'Para revisar a mano'], [fmt(c.bounces), 'Rebotes']]));
+  const total = c.sent + c.pending, p = total ? c.sent / total : 0;
+  const prog = el('div', 'prog'); prog.setAttribute('role', 'img'); prog.setAttribute('aria-label', 'Avance de la campaña');
+  const bar = el('div'); bar.style.width = Math.min(100, p * 100) + '%'; prog.appendChild(bar);
+  const av = panelBox('Avance', [prog, el('p', 'pnote', fmt(c.sent) + ' de ' + fmt(total) + ' elegibles enviados (' + pct(p) + ')')]);
+  av.style.marginTop = '24px'; sec.appendChild(av);
+  const cols = el('div', 'cols');
+  const bp = el('div'); bp.id = 'b_' + c.key + '_pending_lang';
+  const bs = el('div'); bs.id = 'b_' + c.key + '_sent_lang';
+  cols.append(panelBox('Pendientes por idioma', [bp]), panelBox('Enviados por idioma', [bs]));
+  sec.appendChild(cols);
+  const tb = el('tbody');
+  c.daily.forEach((r) => { const tr = el('tr'); [r.day, fmt(r.sent), fmt(r.errors)].forEach((v) => tr.appendChild(el('td', '', v))); tb.appendChild(tr); });
+  const tbl = el('table'); const th = el('thead'); const hr = el('tr'); ['Día', 'Enviados', 'Errores'].forEach((t) => hr.appendChild(el('th', '', t))); th.appendChild(hr); tbl.append(th, tb);
+  const sc = el('div', 'scroll'); sc.appendChild(tbl);
+  const dp = panelBox('Envíos por día', c.daily.length ? [sc] : [el('p', 'pnote', 'Sin envíos todavía.')]);
+  dp.style.marginTop = '24px'; sec.appendChild(dp);
+  sec.appendChild(el('p', 'pnote', 'Respuestas, bajas y rebotes: los que llegaron después del envío de esta campaña.'));
+  return sec;
+}
+
 function render(d) {
   const k = d.kpis;
   ['contacts', 'companies', 'with_email', 'safe_email', 'pending', 'sent', 'errors', 'dnc', 'replies', 'review', 'bounces'].forEach((f) => { $('k_' + f).textContent = fmt(k[f] || 0); });
@@ -158,6 +197,12 @@ function render(d) {
     tb.appendChild(tr);
   });
   $('nodays').hidden = d.daily.length > 0;
+  const cw = $('campaigns'); cw.replaceChildren();
+  (d.campaigns || []).forEach((c, i) => {
+    cw.appendChild(renderCampaign(c, i));
+    bars('b_' + c.key + '_pending_lang', c.pending_lang);
+    bars('b_' + c.key + '_sent_lang', c.sent_lang);
+  });
   $('stamp').textContent = 'Act. ' + new Date(d.generated_at).toLocaleString('es-AR');
 }
 
