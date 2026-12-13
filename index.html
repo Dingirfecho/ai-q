@@ -4,93 +4,214 @@
 <script src="lang-detect.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-Q · Soluciones de automatización con IA</title>
-<meta name="description" content="21 soluciones de automatización con IA: finanzas, impuestos, comercio exterior, RRHH, estudios jurídicos, gimnasios, redes sociales e inmobiliarias. Orquestador + LLM sobre tus sistemas. Instalación en días, sin servidores.">
+<title>AI-Q · Automatizaciones con IA para finanzas, impuestos y operaciones</title>
+<meta name="description" content="Tu equipo deja de copiar y pegar en 2 semanas. Automatizaciones con orquestador + LLM que leen PDFs, mails y planillas, controlan contra tu ERP y dejan el asiento listo. US$2.000 de instalación + US$110/mes por solución. Probá la demo en vivo.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="blueprint.css">
 <style>
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: var(--aq-border); }
-.marquee-cell { padding: 22px 20px; border-right: var(--aq-border-thin); }
-.marquee-cell:last-child { border-right: 0; }
-.marquee-cell.lead { background: var(--aq-ink); color: var(--aq-paper); }
-.marquee-cell.accent-cell .marquee-number { color: var(--aq-accent); }
-.marquee-number { font-family: var(--aq-font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
-.marquee-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 8px; }
-.marquee-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.5; opacity: 0.85; }
-
-/* Phone: one row per stat, number on the left, text on the right */
-@media (max-width: 768px) {
-  .stats-grid { grid-template-columns: 1fr; }
-  .marquee-cell {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    column-gap: 16px;
-    align-items: start;
-    padding: 18px 16px;
-    border-right: 0;
-    border-bottom: var(--aq-border-thin);
-  }
-  .marquee-cell:last-child { border-bottom: 0; }
-  .marquee-number { grid-row: 1 / span 2; font-size: 30px; margin: 0; }
-  .marquee-label { margin-bottom: 6px; line-height: 1.4; }
-  .marquee-desc { font-size: 13px; line-height: 1.55; }
-}
-
-/* AutomaScore block */
-.ascore { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 32px; padding: 40px 32px; }
-.ascore-title { margin: 12px 0 14px; }
-.ascore-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.ascore-steps { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); line-height: 1.7; color: var(--aq-ink2); list-style: none; padding: 0; margin: 0 0 8px; }
-.ascore-steps li::before { content: "→ "; color: var(--aq-accent); }
-@media (max-width: 768px) {
-  .ascore { grid-template-columns: 1fr; gap: 20px; padding: 24px 20px; }
-  .ascore-cta .btn { width: 100%; justify-content: center; }
-}
-
-.lang-switch-group {
-  display: inline-flex;
-  align-items: center;
-  border: var(--aq-border-thin);
-}
-.lang-switch-opt {
-  font-family: var(--aq-font-mono);
-  font-size: var(--aq-fs-meta);
-  text-transform: uppercase;
-  letter-spacing: var(--aq-track-kicker);
-  padding: 6px 8px;
-  background: var(--aq-paper);
-  color: var(--aq-ink);
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--aq-t-fast);
-  border-right: var(--aq-border-thin);
-}
+/* ───────── Header ───────── */
+.yc-header { border-bottom: var(--aq-border); background: var(--aq-paper); }
+.yc-header-inner { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; }
+.yc-header nav { display: flex; gap: 20px; align-items: center; margin-left: auto; flex-wrap: wrap; }
+.yc-header nav a.l { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.lang-switch-group { display: inline-flex; border: var(--aq-border-thin); }
+.lang-switch-opt { font-size: 11px; padding: 5px 8px; border-right: var(--aq-border-thin); cursor: pointer; }
 .lang-switch-opt:last-child { border-right: 0; }
-.lang-switch-opt:hover {
-  background: var(--aq-ink);
-  color: var(--aq-paper);
+.lang-switch-opt.active { background: var(--aq-ink); color: var(--aq-paper); }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.sec { padding: 72px 0; border-bottom: var(--aq-border-thin); }
+.sec h2 { font-family: var(--aq-font-display); font-size: 44px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; margin: 8px 0 16px; }
+.lead { font-size: 15px; line-height: 1.6; color: var(--aq-ink2); max-width: 640px; }
+
+/* ───────── Hero (screen one) ───────── */
+.hero { padding: 40px 0 36px; border-bottom: var(--aq-border); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+.hero h1 { font-family: var(--aq-font-display); font-weight: 600; font-size: 58px; line-height: 1.0; letter-spacing: -0.04em; margin: 12px 0 18px; }
+.hero h1 .accent { color: var(--aq-accent); }
+.hero .for { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--aq-ink2); }
+.hero .sub { font-size: 16px; line-height: 1.55; margin-bottom: 18px; max-width: 520px; }
+.offer { display: inline-flex; flex-wrap: wrap; border: var(--aq-border); margin-bottom: 20px; }
+.offer > span { padding: 8px 12px; font-size: 13px; }
+.offer > span + span { border-left: var(--aq-border-thin); }
+.offer b { font-family: var(--aq-font-display); font-size: 18px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.trust { font-size: 12px; color: var(--aq-ink2); }
+.trust b { color: var(--aq-ink); }
+
+/* Demo frame */
+.demo { border: var(--aq-border); background: var(--aq-paper2); }
+.demo-top { display: flex; align-items: center; gap: 10px; border-bottom: var(--aq-border); padding: 8px 12px; font-size: 11px; background: var(--aq-paper); }
+.demo-top .dots { display: flex; gap: 5px; }
+.demo-top .dots i { width: 9px; height: 9px; border: 1.5px solid var(--aq-ink); border-radius: 50%; display: block; }
+.demo-top .url { flex: 1; border: var(--aq-border-thin); padding: 3px 8px; background: #fff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.demo-top a { font-weight: 700; color: var(--aq-accent); white-space: nowrap; }
+.demo-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.demo-stage iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; background: #fff; }
+.demo-cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center; padding: 24px; cursor: pointer; border: 0; width: 100%; font: inherit; color: var(--aq-ink);
+  background-color: var(--aq-paper2);
+  background-image: linear-gradient(var(--aq-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--aq-grid-strong) 1px, transparent 1px);
+  background-size: 24px 24px; }
+.demo-cover .play { flex: none; width: 84px; height: 84px; border-radius: 50%; background: var(--aq-accent); color: var(--aq-paper); display: grid; place-items: center; font-size: 30px; }
+.demo-cover .t { font-family: var(--aq-font-display); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.demo-cover .s { font-size: 12px; color: var(--aq-ink2); max-width: 380px; }
+.demo-steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--aq-border); background: var(--aq-paper); }
+.demo-steps div { padding: 8px 12px; font-size: 11px; }
+.demo-steps div + div { border-left: var(--aq-border-thin); }
+.demo-steps b { color: var(--aq-accent); }
+
+.demo-cover { cursor: default; }
+.demo-cover .ctas { justify-content: center; margin: 6px 0 0; }
+.demo-cover .btn { font-size: 12px; }
+.demo-top button { font: inherit; font-weight: 700; background: none; border: 0; cursor: pointer; padding: 0; color: var(--aq-ink); white-space: nowrap; }
+.demo.big { position: fixed; inset: 16px; z-index: 100; display: flex; flex-direction: column; box-shadow: 0 0 0 100vmax rgba(10,10,10,.55); }
+.demo.big .demo-stage { aspect-ratio: auto; flex: 1; }
+.demo.big .demo-steps { display: none; }
+body.demo-open { overflow: hidden; }
+
+/* ───────── Calculator (free tool) ───────── */
+.calc { border: var(--aq-border); margin-top: 28px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.calc-in { padding: 24px; border-right: var(--aq-border); display: grid; gap: 16px; align-content: start; }
+.calc-in label { display: grid; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.calc-in .row { display: flex; gap: 12px; align-items: center; }
+.calc-in input[type=range] { flex: 1; accent-color: var(--aq-accent); }
+.calc-in input[type=number] { width: 96px; font: 16px var(--aq-font-mono); padding: 6px 8px; border: var(--aq-border-thin); background: #fff; }
+.calc-out { padding: 24px; background: var(--aq-ink); color: var(--aq-paper); display: grid; gap: 18px; align-content: start; }
+.calc-out .big { font-family: var(--aq-font-display); font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--aq-accent); }
+.calc-out .lbl { font-size: 12px; color: var(--aq-mute1); }
+.calc-out .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1.5px solid #333; padding-top: 16px; }
+.calc-out .mid { font-family: var(--aq-font-display); font-size: 28px; font-weight: 600; }
+.calc-out .fine { font-size: 11px; color: var(--aq-mute2); line-height: 1.5; }
+.calc-out .btn { background: var(--aq-accent); border-color: var(--aq-accent); color: var(--aq-paper); justify-self: start; }
+
+/* ───────── Proof strip ───────── */
+.proof { padding: 28px 0; border-bottom: var(--aq-border); background: var(--aq-ink); color: var(--aq-paper); }
+.proof-grid { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 0; }
+.proof-grid > div { padding: 6px 20px; border-left: 1.5px solid #333; }
+.proof-grid > div:first-child { border-left: 0; padding-left: 0; }
+.logos { display: flex; flex-direction: column; gap: 10px; }
+.logos .k { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--aq-mute2); }
+.logo-word { font-family: var(--aq-font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.num { font-family: var(--aq-font-display); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--aq-accent); }
+.num-l { font-size: 12px; margin-top: 8px; color: var(--aq-mute1); line-height: 1.5; }
+
+/* ───────── Pains ───────── */
+.pains { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border: var(--aq-border); margin-top: 28px; }
+.pain { padding: 22px 24px; border-bottom: var(--aq-border-thin); }
+.pain:nth-child(odd) { border-right: var(--aq-border-thin); }
+.pain:nth-last-child(-n+2) { border-bottom: 0; }
+.pain q { display: block; font-family: var(--aq-font-display); font-size: 21px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 12px; quotes: "“" "”"; }
+.pain .fix { font-size: 13px; color: var(--aq-ink2); }
+.pain .fix::before { content: "→ "; color: var(--aq-accent); font-weight: 700; }
+
+/* ───────── Before / after ───────── */
+.ba { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); border: var(--aq-border); margin-top: 28px; }
+.ba > div { padding: 26px 26px 22px; }
+.ba .before { background: var(--aq-paper2); border-right: var(--aq-border); }
+.ba .after { background: var(--aq-paper); }
+.ba h3 { font-family: var(--aq-font-display); font-size: 13px; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 16px; }
+.ba .after h3 { color: var(--aq-accent); }
+.ba .big { font-family: var(--aq-font-display); font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.ba .big small { font-size: 16px; letter-spacing: 0; font-weight: 500; margin-left: 6px; }
+.ba ul { list-style: none; padding: 0; margin: 18px 0 0; }
+.ba li { padding: 8px 0; border-top: 1px solid var(--aq-mute1); font-size: 13px; }
+.ba .before li::before { content: "✕ "; color: var(--aq-ink3); }
+.ba .after li::before { content: "✓ "; color: var(--aq-success); font-weight: 700; }
+.ba-foot { font-size: 12px; color: var(--aq-ink2); margin-top: 12px; }
+
+/* ───────── People ───────── */
+.people { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 28px; margin-top: 28px; }
+.quote { border: var(--aq-border); padding: 30px; background: var(--aq-paper); position: relative; }
+.quote blockquote { margin: 0 0 22px; font-family: var(--aq-font-display); font-size: 24px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
+.who { display: flex; gap: 14px; align-items: center; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--aq-ink); flex: none; }
+.avatar.ph { display: grid; place-items: center; background: var(--aq-ink); color: var(--aq-paper); font-family: var(--aq-font-display); font-weight: 600; font-size: 20px; }
+.who b { display: block; font-size: 14px; }
+.who span { font-size: 12px; color: var(--aq-ink2); }
+.team { border: var(--aq-border); }
+.team-h { border-bottom: var(--aq-border); padding: 10px 16px; font-size: 11px; text-transform: uppercase; letter-spacing: .14em; }
+.member { display: flex; gap: 14px; align-items: center; padding: 14px 16px; }
+.member + .member { border-top: var(--aq-border-thin); }
+.member .avatar { width: 56px; height: 56px; }
+.member.boss .avatar { width: 72px; height: 72px; border-color: var(--aq-accent); border-width: 3px; }
+
+/* ───────── Pricing ───────── */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; margin-top: 32px; align-items: stretch; }
+.tier { border: var(--aq-border); padding: 26px 24px; display: flex; flex-direction: column; background: var(--aq-paper); }
+.tier + .tier { border-left: 0; }
+.tier.pop { background: var(--aq-ink); color: var(--aq-paper); border-color: var(--aq-ink); transform: translateY(-14px); padding-top: 40px; padding-bottom: 40px; position: relative; box-shadow: 8px 8px 0 var(--aq-accent); z-index: 1; }
+.tier.pop .badge { position: absolute; top: -14px; left: 24px; background: var(--aq-accent); color: var(--aq-paper); padding: 5px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.tier .name { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 14px; }
+.tier .price { font-family: var(--aq-font-display); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.tier .price small { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.tier .then { font-size: 13px; margin: 8px 0 16px; opacity: .85; }
+.tier .desc { font-size: 13px; line-height: 1.55; margin-bottom: 14px; opacity: .9; }
+.tier ul { list-style: none; padding: 0; margin: 0 0 22px; flex: 1; }
+.tier li { font-size: 13px; padding: 6px 0; border-top: 1px solid rgba(128,128,128,.35); }
+.tier li::before { content: "✓ "; color: var(--aq-accent); font-weight: 700; }
+.tier .btn { justify-content: center; }
+.tier.pop .btn { background: var(--aq-accent); border-color: var(--aq-accent); color: var(--aq-paper); }
+.price-foot { font-size: 12px; color: var(--aq-ink2); margin-top: 26px; }
+
+/* ───────── Free tools ───────── */
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: var(--aq-border); margin-top: 28px; }
+.tool { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.tool + .tool { border-left: var(--aq-border-thin); }
+.tool .tag { font-size: 11px; color: var(--aq-accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.tool h3 { font-family: var(--aq-font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+.tool p { font-size: 13px; color: var(--aq-ink2); margin: 0; flex: 1; }
+
+/* ───────── Final CTA + footer ───────── */
+.final { padding: 72px 0; text-align: center; border-bottom: var(--aq-border); }
+.final h2 { font-family: var(--aq-font-display); font-size: 52px; letter-spacing: -0.04em; font-weight: 600; line-height: 1.02; margin: 0 auto 16px; max-width: 820px; }
+.foot { padding: 36px 0 48px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
+.foot h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 10px; color: var(--aq-ink2); font-weight: 500; }
+.foot a { display: block; font-size: 13px; padding: 3px 0; }
+.foot .free a::after { content: " · gratis"; color: var(--aq-accent); font-size: 11px; }
+html[lang=en] .foot .free a::after { content: " · free"; }
+html[lang=pt] .foot .free a::after { content: " · grátis"; }
+
+/* ───────── Responsive ───────── */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 46px; }
+  .proof-grid { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  .proof-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .people { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
 }
-.lang-switch-opt.active {
-  background: var(--aq-ink);
-  color: var(--aq-paper);
-  font-weight: 600;
+@media (max-width: 768px) {
+  .yc-header nav a.l { display: none; }
+  .hero h1 { font-size: 38px; }
+  .sec h2, .final h2 { font-size: 32px; }
+  .pains, .ba, .tools { grid-template-columns: 1fr; }
+  .pain:nth-child(odd) { border-right: 0; }
+  .pain:nth-last-child(2) { border-bottom: var(--aq-border-thin); }
+  .ba .before { border-right: 0; border-bottom: var(--aq-border); }
+  .tool + .tool { border-left: 0; border-top: var(--aq-border-thin); }
+  .calc { grid-template-columns: 1fr; }
+  .calc-in { border-right: 0; border-bottom: var(--aq-border); }
+  .demo.big { inset: 0; }
+  .tiers { grid-template-columns: 1fr; gap: 20px; }
+  .tier + .tier { border-left: var(--aq-border); }
+  .tier.pop { transform: none; order: -1; }
+  .demo-steps { grid-template-columns: 1fr; }
+  .offer { display: flex; flex-direction: column; }
+  .offer > span + span { border-left: 0; border-top: var(--aq-border-thin); }
+  .demo-cover .play { width: 60px; height: 60px; font-size: 22px; }
+  .demo-steps div + div { border-left: 0; border-top: var(--aq-border-thin); }
 }
 </style>
 </head>
 <body>
-<!-- ───────── Site header ───────── -->
-<a class="demo-bar" href="https://retenciones.ai-q.fit/" data-href-es="https://retenciones.ai-q.fit/" data-href-en="https://retenciones.ai-q.fit/?lang=en" data-href-pt="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">
-  <span class="demo-bar-inner">
-    <span class="demo-bar-tag">● <span data-en="New" data-es="Nuevo" data-pt="Novo">Nuevo</span></span>
-    <span data-en="See withholding tax reconciliation automated, live, with no sign-up." data-es="Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte." data-pt="Veja ao vivo a automação de retenções e conciliação, sem cadastro.">Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte.</span>
-    <span class="demo-bar-cta" data-en="Open demo →" data-es="Abrir demo →" data-pt="Abrir demo →">Abrir demo →</span>
-  </span>
-</a>
-<header class="site-header">
-  <div class="site-header-inner">
+
+<!-- ───────── Header ───────── -->
+<header class="yc-header">
+  <div class="yc-header-inner">
     <a class="brand" href="index.html">
       <svg class="brand-mark" viewBox="0 0 80 80" aria-hidden="true">
         <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
@@ -101,257 +222,418 @@
       </svg>
       <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
     </a>
-
-    <button class="hamburger" id="hamburger" aria-label="Menu">≡</button>
-
-    <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="soluciones.html" data-href-es="soluciones.html" data-href-en="soluciones-en.html" data-href-pt="soluciones-pt.html" data-en="Solutions" data-es="Soluciones" data-pt="Soluções">Soluciones</a>
-      <a class="nav-link" href="consultoria.html" data-href-es="consultoria.html" data-href-en="consultoria-en.html" data-href-pt="consultoria-pt.html" data-en="Consulting" data-es="Consultoría" data-pt="Consultoria">Consultoría</a>
-      <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
-      <div class="nav-dropdown">
-        <button class="nav-link" data-en="Diagnostic ◆" data-es="Diagnóstico ◆" data-pt="Diagnóstico ◆">Diagnóstico ◆</button>
-        <div class="nav-dropdown-menu">
-          <a href="framework.html#framework" data-en="Framework" data-es="Framework" data-pt="Framework">Framework</a>
-          <a href="framework.html#types" data-en="16 Types" data-es="16 Tipos" data-pt="16 Tipos">16 Tipos</a>
-          <a href="framework.html#cases" data-en="Cases" data-es="Casos" data-pt="Casos">Casos</a>
-          <a href="sama.html" data-en="SAMA" data-es="SAMA" data-pt="SAMA">SAMA</a>
-          <a href="quiz.html" data-en="Take the test →" data-es="Hacer el test →" data-pt="Fazer o teste →">Hacer el test →</a>
-        </div>
-      </div>
+    <nav>
+      <a class="l" href="#demo" data-es="Demo" data-en="Demo" data-pt="Demo">Demo</a>
+      <a class="l" href="#caso" data-es="Casos" data-en="Cases" data-pt="Casos">Casos</a>
+      <a class="l" href="#precios" data-es="Precios" data-en="Pricing" data-pt="Preços">Precios</a>
+      <a class="l" href="#gratis" data-es="Gratis" data-en="Free tools" data-pt="Grátis">Gratis</a>
       <span class="lang-switch-group">
-        <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('es')" data-lang-opt="es">ES</a>
-        <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('en')" data-lang-opt="en">EN</a>
-        <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('pt')" data-lang-opt="pt">PT</a>
+        <a class="lang-switch-opt" data-lang-opt="es" onclick="setLang('es')">ES</a>
+        <a class="lang-switch-opt" data-lang-opt="en" onclick="setLang('en')">EN</a>
+        <a class="lang-switch-opt" data-lang-opt="pt" onclick="setLang('pt')">PT</a>
       </span>
-      <a class="nav-link nav-demo" href="#demo" data-en="● Live demo" data-es="● Demo en vivo" data-pt="● Demo ao vivo">● Demo en vivo</a>
-      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" data-en="Book a call →" data-es="Agendá una llamada →" data-pt="Agende uma ligação →">Agendá una llamada →</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendá 20 min →" data-en="Book 20 min →" data-pt="Agende 20 min →">Agendá 20 min →</a>
     </nav>
   </div>
 </header>
 
-<div class="page">
-
-  <!-- ───────── Spec strip top ───────── -->
-  <div class="spec-strip spec-strip-top">
-    <div class="spec-strip-group">
-      <span>DOC // AIQ-FIT-001</span>
-      <span class="mute2">REV / C</span>
-      <span class="mute2" id="specDate">2026-07-30</span>
-    </div>
-    <div class="spec-strip-group">
-      <span><span class="dot">●</span><span data-en="ACTIVE" data-es="ACTIVO" data-pt="ATIVO">ACTIVO</span></span>
-      <span data-en="SHEET 01 / SOLUTIONS" data-es="HOJA 01 / SOLUCIONES" data-pt="FOLHA 01 / SOLUÇÕES">HOJA 01 / SOLUCIONES</span>
-    </div>
-  </div>
-
-  <!-- ───────── Title block / hero ───────── -->
-  <section class="title-block">
-    <div>
-      <div class="kicker" data-en="§ AI-Q Solutions" data-es="§ Soluciones AI-Q" data-pt="§ Soluções AI-Q">§ Soluciones AI-Q</div>
-      <h1 class="display-xl">
-        <span data-en="Automations that ship in" data-es="Automatizaciones que se instalan en" data-pt="Automações que se instalam em">Automatizaciones que se instalan en</span><br>
-        <span class="accent" data-en="days" data-es="días" data-pt="dias">días</span><span class="accent">/</span>
-      </h1>
-      <div class="display-md muted" style="max-width:760px;margin-top:24px;">
-        <span data-en="No servers, no custom code, with a low monthly cost." data-es="Sin servidores, sin código a medida, con un bajo costo mensual." data-pt="Sem servidores, sem código sob medida, com um baixo custo mensal.">Sin servidores, sin código a medida, con un bajo costo mensual.</span>
-      </div>
-      <div class="flex gap-3 mt-5" style="flex-wrap:wrap;">
-        <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" data-en="Book a call →" data-es="Agendá una llamada →" data-pt="Agende uma ligação →">Agendá una llamada →</a>
-        <a class="btn btn-lg" href="soluciones.html" data-href-es="soluciones.html" data-href-en="soluciones-en.html" data-href-pt="soluciones-pt.html" data-en="See all solutions" data-es="Ver todas las soluciones" data-pt="Ver todas as soluções">Ver todas las soluciones</a>
-        <a class="btn accent btn-lg" href="#demo" data-en="Try a live demo →" data-es="Probá una demo en vivo →" data-pt="Teste uma demo ao vivo →">Probá una demo en vivo →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────── Stats strip ───────── -->
-  <section class="section">
-    <div class="stats-grid">
-      <div class="marquee-cell lead">
-        <div class="marquee-number">21</div>
-        <div class="marquee-label" data-en="Solutions in production" data-es="Soluciones en producción" data-pt="Soluções em produção">Soluciones en producción</div>
-        <div class="marquee-desc" data-en="Finance, tax, foreign trade, HR, law firms, real estate, gyms, social media." data-es="Finanzas, impuestos, comercio exterior, RRHH, estudios jurídicos, inmobiliarias, gimnasios, redes." data-pt="Finanças, impostos, comércio exterior, RH, escritórios jurídicos, imobiliárias, academias, redes sociais.">Finanzas, impuestos, comercio exterior, RRHH, estudios jurídicos, inmobiliarias, gimnasios, redes.</div>
-      </div>
-      <div class="marquee-cell">
-        <div class="marquee-number" data-en="2–15 days" data-es="2–15 días" data-pt="2–15 dias">2–15 días</div>
-        <div class="marquee-label" data-en="Typical implementation time" data-es="Tiempo típico de implementación" data-pt="Tempo típico de implementação">Tiempo típico de implementación</div>
-        <div class="marquee-desc" data-en="Not weeks, not months — built on proven scenarios." data-es="No semanas, no meses — sobre escenarios ya probados." data-pt="Não semanas, não meses — sobre cenários já testados.">No semanas, no meses — sobre escenarios ya probados.</div>
-      </div>
-      <div class="marquee-cell accent-cell">
-        <div class="marquee-number">0</div>
-        <div class="marquee-label" data-en="Servers to maintain" data-es="Servidores propios" data-pt="Servidores próprios">Servidores propios</div>
-        <div class="marquee-desc" data-en="Runs on an orchestrator + an LLM + your ERP, spreadsheets or office suite + your channels." data-es="Corre sobre un orquestador + un LLM + tu ERP, planillas o suite de oficina + tus canales." data-pt="Roda sobre um orquestrador + um LLM + seu ERP, planilhas ou suíte de escritório + seus canais.">Corre sobre un orquestador + un LLM + tu ERP, planillas o suite de oficina + tus canales.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────── §02 AutomaScore ───────── -->
-  <section class="section" id="automascore">
-    <div class="panel">
-      <div class="panel-header">
-        <span>§02 · AutomaScore</span>
-        <span class="accent" data-en="● FREE" data-es="● GRATIS" data-pt="● GRÁTIS">● GRATIS</span>
-      </div>
-      <div class="ascore">
-        <div>
-          <div class="kicker" data-en="Free AI-Q tool" data-es="Herramienta gratuita de AI-Q" data-pt="Ferramenta gratuita da AI-Q">Herramienta gratuita de AI-Q</div>
-          <h2 class="display-lg ascore-title" data-en="How automatable is your process?" data-es="¿Qué tan automatizable es tu proceso?" data-pt="Quão automatizável é o seu processo?">¿Qué tan automatizable es tu proceso?</h2>
-          <p class="body-lg muted" data-en="Describe in your own words the task that eats up your time. AutomaScore estimates how much of it can be automated and shows you similar AI solutions already running." data-es="Contá con tus palabras la tarea que te hace perder tiempo. AutomaScore estima cuánto se puede automatizar y te muestra soluciones de IA parecidas que ya están funcionando." data-pt="Descreva com suas palavras a tarefa que faz você perder tempo. O AutomaScore estima quanto dela pode ser automatizado e mostra soluções de IA parecidas que já estão funcionando.">Contá con tus palabras la tarea que te hace perder tiempo. AutomaScore estima cuánto se puede automatizar y te muestra soluciones de IA parecidas que ya están funcionando.</p>
-        </div>
-        <div class="ascore-cta">
-          <ul class="ascore-steps">
-            <li data-en="Describe the task" data-es="Describí la tarea" data-pt="Descreva a tarefa">Describí la tarea</li>
-            <li data-en="Get your automation score" data-es="Recibí tu puntaje de automatización" data-pt="Receba sua pontuação de automação">Recibí tu puntaje de automatización</li>
-            <li data-en="See similar solutions" data-es="Mirá soluciones similares" data-pt="Veja soluções parecidas">Mirá soluciones similares</li>
-          </ul>
-          <a class="btn primary btn-lg" href="https://automascore.com" target="_blank" rel="noopener" data-en="Evaluate my process →" data-es="Evaluar mi proceso →" data-pt="Avaliar meu processo →">Evaluar mi proceso →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────── §03 Self-serve demo ───────── -->
-  <section class="section" id="demo">
-    <div class="panel">
-      <div class="panel-header">
-        <span>§03 · <span data-en="Live demo" data-es="Demo en vivo" data-pt="Demo ao vivo">Demo en vivo</span></span>
-        <span class="accent" data-en="● NO SIGN-UP" data-es="● SIN REGISTRO" data-pt="● SEM CADASTRO">● SIN REGISTRO</span>
-      </div>
-      <div class="ascore">
-        <div>
-          <div class="kicker" data-en="Interactive demo · Withholdings + Reconciliation" data-es="Demo interactiva · Retenciones + Conciliación" data-pt="Demo interativa · Retenções + Conciliação">Demo interactiva · Retenciones + Conciliación</div>
-          <h2 class="display-lg ascore-title" data-en="See an automation running, right now." data-es="Mirá una automatización andando, ahora." data-pt="Veja uma automação funcionando, agora.">Mirá una automatización andando, ahora.</h2>
-          <p class="body-lg muted" data-en="Watch the system read withholding certificates, check tax ID, rate and account, and reconcile every payment order. Sample data, straight from your browser, no call needed." data-es="Mirá cómo el sistema lee constancias de retención, controla CUIT, alícuota y cuenta, y concilia cada orden de pago. Con datos de ejemplo, desde tu navegador, sin agendar nada." data-pt="Veja o sistema ler comprovantes de retenção, conferir CNPJ/CUIT, alíquota e conta, e conciliar cada ordem de pagamento. Com dados de exemplo, direto no navegador, sem agendar nada.">Mirá cómo el sistema lee constancias de retención, controla CUIT, alícuota y cuenta, y concilia cada orden de pago. Con datos de ejemplo, desde tu navegador, sin agendar nada.</p>
-        </div>
-        <div class="ascore-cta">
-          <ul class="ascore-steps">
-            <li data-en="2-minute guided tour" data-es="Recorrido guiado de 2 minutos" data-pt="Tour guiado de 2 minutos">Recorrido guiado de 2 minutos</li>
-            <li data-en="Reading and checks, live" data-es="Lectura y controles en vivo" data-pt="Leitura e controles ao vivo">Lectura y controles en vivo</li>
-            <li data-en="Journal entry and reconciliation ready" data-es="Asiento y conciliación listos" data-pt="Lançamento e conciliação prontos">Asiento y conciliación listos</li>
-          </ul>
-          <a class="btn primary btn-lg" href="https://retenciones.ai-q.fit/" data-href-es="https://retenciones.ai-q.fit/" data-href-en="https://retenciones.ai-q.fit/?lang=en" data-href-pt="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-en="Open the demo →" data-es="Abrir la demo →" data-pt="Abrir a demo →">Abrir la demo →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────── §04 Final CTA ───────── -->
-  <section class="section">
-    <div class="panel">
-      <div class="crosshair tl"></div><div class="crosshair tr"></div>
-      <div class="crosshair bl"></div><div class="crosshair br"></div>
-      <div class="panel-header">
-        <span>§04 · <span data-en="Talk to us" data-es="Hablemos" data-pt="Vamos conversar">Hablemos</span></span>
-        <span class="accent">● <span data-en="READY" data-es="LISTO" data-pt="PRONTO">LISTO</span></span>
-      </div>
-      <div class="panel-body" style="padding:48px 28px;text-align:center;">
-        <div class="kicker mb-4" data-en="Next step" data-es="Próximo paso" data-pt="Próximo passo">Próximo paso</div>
-        <h2 class="display-lg mb-4" data-en="Automate what you already know needs automating." data-es="Automatizá lo que ya sabés que hay que automatizar." data-pt="Automatize o que você já sabe que precisa ser automatizado.">Automatizá lo que ya sabés que hay que automatizar.</h2>
-        <p class="body-lg muted mb-5" style="max-width:600px;margin-left:auto;margin-right:auto;" data-en="A first call to understand your volume and processes, and a concrete implementation and pricing proposal." data-es="Una primera llamada para entender tu volumen y tus procesos, y una propuesta concreta de implementación y costos." data-pt="Uma primeira ligação para entender seu volume e seus processos, e uma proposta concreta de implementação e custos.">Una primera llamada para entender tu volumen y tus procesos, y una propuesta concreta de implementación y costos.</p>
-        <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
-          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" data-en="Book a call →" data-es="Agendá una llamada →" data-pt="Agende uma ligação →">Agendá una llamada →</a>
-          <a class="btn btn-lg" href="mailto:fedeandino@ai-q.fit" data-en="Ask for a quote" data-es="Pedí una cotización" data-pt="Peça um orçamento">Pedí una cotización</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────── §05 AI-Q Diagnostic + Cases teaser (demoted) ───────── -->
-  <section class="section">
-    <div class="section-head">
+<!-- ───────── Hero ───────── -->
+<section class="hero" id="demo">
+  <div class="wrap">
+    <div class="hero-grid">
       <div>
-        <div class="kicker">§05</div>
-        <h2 class="display-lg" style="margin-top:8px;" data-en="Not sure where to start?" data-es="¿No sabés por dónde empezar?" data-pt="Não sabe por onde começar?">¿No sabés por dónde empezar?</h2>
-      </div>
-    </div>
-    <hr class="sep mb-5">
-
-    <div class="grid grid-2">
-
-      <div class="panel mod-card">
-        <div class="panel-header">
-          <span data-en="AI-Q DIAGNOSTIC" data-es="DIAGNÓSTICO AI-Q" data-pt="DIAGNÓSTICO AI-Q">DIAGNÓSTICO AI-Q</span>
-          <span class="accent">5 MIN</span>
+        <div class="for" data-es="Para equipos de finanzas, impuestos y operaciones" data-en="For finance, tax and operations teams" data-pt="Para equipes de finanças, impostos e operações">Para equipos de finanzas, impuestos y operaciones</div>
+        <h1>
+          <span data-es="Tu equipo deja de copiar y pegar." data-en="Your team stops copy-pasting." data-pt="Sua equipe para de copiar e colar.">Tu equipo deja de copiar y pegar.</span>
+          <span class="accent" data-es="En 2 semanas." data-en="In 2 weeks." data-pt="Em 2 semanas.">En 2 semanas.</span>
+        </h1>
+        <p class="sub" data-es="Leemos los PDFs, mails y planillas que hoy se cargan a mano, los controlamos contra tu ERP y te dejamos el asiento listo. Tu equipo solo revisa lo dudoso." data-en="We read the PDFs, emails and spreadsheets your team keys in by hand, check them against your ERP and hand you the journal entry, ready. Your team only reviews the exceptions." data-pt="Lemos os PDFs, e-mails e planilhas que hoje são digitados à mão, conferimos contra o seu ERP e deixamos o lançamento pronto. Sua equipe só revisa o que é duvidoso.">Leemos los PDFs, mails y planillas que hoy se cargan a mano, los controlamos contra tu ERP y te dejamos el asiento listo. Tu equipo solo revisa lo dudoso.</p>
+        <div class="offer">
+          <span><b data-es="US$2.000" data-en="US$2,000" data-pt="US$2.000">US$2.000</b> <span data-es="instalación" data-en="setup" data-pt="instalação">instalación</span></span>
+          <span><b>US$110</b> <span data-es="/mes por solución" data-en="/month per solution" data-pt="/mês por solução">/mes por solución</span></span>
         </div>
-        <div class="panel-body">
-          <h3 class="display-md" style="margin-bottom:12px;" data-en="Take the AI-Q test" data-es="Hacé el test AI-Q" data-pt="Faça o teste AI-Q">Hacé el test AI-Q</h3>
-          <p class="muted" data-en="20 questions, 4 dimensions, 16 possible types. Find out where your organization stands with AI today." data-es="20 preguntas, 4 dimensiones, 16 tipos posibles. Descubrí en qué punto está tu organización con la IA hoy." data-pt="20 perguntas, 4 dimensões, 16 tipos possíveis. Descubra em que ponto está sua organização com a IA hoje.">20 preguntas, 4 dimensiones, 16 tipos posibles. Descubrí en qué punto está tu organización con la IA hoy.</p>
-          <a href="quiz.html" class="mod-card-footer" style="text-decoration:none;color:var(--aq-ink);">
-            <span data-en="Take the test" data-es="Hacer el test" data-pt="Fazer o teste">Hacer el test</span>
-            <span class="mod-card-arrow">→</span>
-          </a>
+        <div class="ctas">
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendá 20 minutos →" data-en="Book 20 minutes →" data-pt="Agende 20 minutos →">Agendá 20 minutos →</a>
+          <a class="btn btn-lg" href="#precios" data-es="Ver precios" data-en="See pricing" data-pt="Ver preços">Ver precios</a>
         </div>
+        <div class="trust"><span data-es="Sin servidores propios. En producción en laboratorios farmacéuticos, consultoras SAP e inmobiliarias." data-en="No servers to run. Live at pharma labs, SAP consultancies and real estate firms." data-pt="Sem servidores próprios. Em produção em laboratórios farmacêuticos, consultorias SAP e imobiliárias.">Sin servidores propios. En producción en laboratorios farmacéuticos, consultoras SAP e inmobiliarias.</span></div>
       </div>
 
-      <div class="panel mod-card">
-        <div class="panel-header">
-          <span data-en="REAL-WORLD CASES" data-es="CASOS REALES" data-pt="CASOS REAIS">CASOS REALES</span>
-          <span class="accent">PDF</span>
+      <div class="demo">
+        <div class="demo-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">retenciones.ai-q.fit</span>
+          <button type="button" id="demoBig" data-es="⤢ Agrandar" data-en="⤢ Expand" data-pt="⤢ Ampliar">⤢ Agrandar</button>
+          <a id="demoFull" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-es="Abrir aparte ↗" data-en="Open in new tab ↗" data-pt="Abrir à parte ↗">Abrir aparte ↗</a>
         </div>
-        <div class="panel-body">
-          <h3 class="display-md" style="margin-bottom:12px;">McKinsey · MIT · Deloitte</h3>
-          <p class="muted" data-en="How global enterprises map to AI-Q types — what separates the 5% who succeed from the 95% who don't." data-es="Cómo las grandes empresas se mapean a los tipos AI-Q — qué separa al 5% que tiene éxito del 95% que no." data-pt="Como as grandes empresas se encaixam nos tipos AI-Q — o que separa os 5% que têm sucesso dos 95% que não têm.">Cómo las grandes empresas se mapean a los tipos AI-Q — qué separa al 5% que tiene éxito del 95% que no.</p>
-          <a href="framework.html#cases" class="mod-card-footer" style="text-decoration:none;color:var(--aq-ink);">
-            <span data-en="See the cases" data-es="Ver los casos" data-pt="Ver os casos">Ver los casos</span>
-            <span class="mod-card-arrow">→</span>
-          </a>
+        <div class="demo-stage" id="demoStage">
+          <div class="demo-cover" id="demoCover">
+            <span class="play">⬆</span>
+            <span class="t" data-es="Probala acá con tu constancia" data-en="Try it here with your own certificate" data-pt="Teste aqui com seu comprovante">Probala acá con tu constancia</span>
+            <span class="s" data-es="Subí un PDF o una foto de una constancia de retención y mirá cómo se lee, se controla y queda lista para el asiento. ¿No tenés una a mano? Usá las de ejemplo." data-en="Upload a PDF or photo of a withholding certificate and watch it get read, checked and ready for the journal entry. None at hand? Use the samples." data-pt="Envie um PDF ou foto de um comprovante de retenção e veja como é lido, conferido e fica pronto para o lançamento. Não tem um? Use os de exemplo.">Subí un PDF o una foto de una constancia de retención y mirá cómo se lee, se controla y queda lista para el asiento. ¿No tenés una a mano? Usá las de ejemplo.</span>
+            <span class="ctas">
+              <button type="button" class="btn accent btn-lg" data-paso="try" data-es="Subir mi constancia →" data-en="Upload my certificate →" data-pt="Enviar meu comprovante →">Subir mi constancia →</button>
+              <button type="button" class="btn btn-lg" data-paso="auto" data-es="▶ Ver recorrido de 2 min" data-en="▶ Watch 2-min tour" data-pt="▶ Ver tour de 2 min">▶ Ver recorrido de 2 min</button>
+            </span>
+          </div>
+        </div>
+        <div class="demo-steps">
+          <div><b>1</b> <span data-es="Lee las constancias" data-en="Reads the certificates" data-pt="Lê os comprovantes">Lee las constancias</span></div>
+          <div><b>2</b> <span data-es="Controla CUIT, alícuota y cuenta" data-en="Checks tax ID, rate, account" data-pt="Confere CUIT, alíquota e conta">Controla CUIT, alícuota y cuenta</span></div>
+          <div><b>3</b> <span data-es="Asiento y conciliación listos" data-en="Entry and reconciliation ready" data-pt="Lançamento e conciliação prontos">Asiento y conciliación listos</span></div>
         </div>
       </div>
-
-    </div>
-  </section>
-
-  <!-- ───────── Spec strip bottom ───────── -->
-  <div class="spec-strip spec-strip-bottom">
-    <div class="spec-strip-group">
-      <span data-en="END OF SHEET 01" data-es="FIN DE HOJA 01" data-pt="FIM DA FOLHA 01">FIN DE HOJA 01</span>
-    </div>
-    <div class="spec-strip-group">
-      <span class="accent">ai-q.fit · <span data-en="AI automation solutions" data-es="Soluciones de automatización con IA" data-pt="Soluções de automação com IA">Soluciones de automatización con IA</span></span>
-    </div>
-    <div class="spec-strip-group">
-      <span><span data-en="Created by" data-es="Creado por" data-pt="Criado por">Creado por</span> <a href="https://www.fedeandino.com" target="_blank">Dr. Federico Andino</a></span>
-      <span class="mute2">© 2026</span>
     </div>
   </div>
+</section>
 
-</div><!-- /.page -->
+<!-- ───────── §2 Proof: logos + real numbers ───────── -->
+<section class="proof">
+  <div class="wrap">
+    <div class="proof-grid">
+      <div class="logos">
+        <span class="k" data-es="En producción en" data-en="Running at" data-pt="Em produção em">En producción en</span>
+        <span class="logo-word" data-es="Laboratorios farmacéuticos" data-en="Pharma labs" data-pt="Laboratórios farmacêuticos">Laboratorios farmacéuticos</span>
+        <span class="logo-word" data-es="Consultoras SAP" data-en="SAP consultancies" data-pt="Consultorias SAP">Consultoras SAP</span>
+        <span class="logo-word" data-es="Inmobiliarias" data-en="Real estate firms" data-pt="Imobiliárias">Inmobiliarias</span>
+      </div>
+      <div><div class="num">300→5</div><div class="num-l" data-es="horas por mes revisando órdenes de compra" data-en="hours a month reviewing purchase orders" data-pt="horas por mês revisando pedidos de compra">horas por mes revisando órdenes de compra</div></div>
+      <div><div class="num">45′→30″</div><div class="num-l" data-es="por orden, de 45 minutos a 30 segundos" data-en="per order, from 45 minutes to 30 seconds" data-pt="por pedido, de 45 minutos para 30 segundos">por orden, de 45 minutos a 30 segundos</div></div>
+      <div><div class="num" data-es="2 sem." data-en="2 wks" data-pt="2 sem.">2 sem.</div><div class="num-l" data-es="de la primera reunión a producción" data-en="from first meeting to production" data-pt="da primeira reunião à produção">de la primera reunión a producción</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── §3 Pain in their words ───────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="kicker" data-es="¿Te suena?" data-en="Sound familiar?" data-pt="Soa familiar?">¿Te suena?</div>
+    <h2 data-es="Lo que nos dicen en la primera llamada." data-en="What we hear on the first call." data-pt="O que ouvimos na primeira ligação.">Lo que nos dicen en la primera llamada.</h2>
+    <div class="pains">
+      <div class="pain">
+        <q data-es="El cierre de mes es cargar constancias de retención a mano hasta las once de la noche." data-en="Month-end means keying in withholding certificates by hand until 11 p.m." data-pt="O fechamento do mês é digitar comprovantes de retenção à mão até as onze da noite.">El cierre de mes es cargar constancias de retención a mano hasta las once de la noche.</q>
+        <div class="fix" data-es="Lee cada constancia, controla CUIT, alícuota y cuenta, y arma el asiento." data-en="Reads every certificate, checks tax ID, rate and account, and builds the entry." data-pt="Lê cada comprovante, confere CUIT, alíquota e conta, e monta o lançamento.">Lee cada constancia, controla CUIT, alícuota y cuenta, y arma el asiento.</div>
+      </div>
+      <div class="pain">
+        <q data-es="Las órdenes de compra llegan en PDF y alguien las tipea en el ERP, línea por línea." data-en="Purchase orders arrive as PDFs and someone types them into the ERP, line by line." data-pt="Os pedidos de compra chegam em PDF e alguém digita no ERP, linha por linha.">Las órdenes de compra llegan en PDF y alguien las tipea en el ERP, línea por línea.</q>
+        <div class="fix" data-es="Lee la orden, verifica cliente, producto y condición de pago contra tus maestros." data-en="Reads the order and checks customer, product and payment terms against your master data." data-pt="Lê o pedido e confere cliente, produto e condição de pagamento contra seus cadastros.">Lee la orden, verifica cliente, producto y condición de pago contra tus maestros.</div>
+      </div>
+      <div class="pain">
+        <q data-es="Conciliamos el banco con una planilla que solo entiende una persona." data-en="We reconcile the bank with a spreadsheet only one person understands." data-pt="Conciliamos o banco com uma planilha que só uma pessoa entende.">Conciliamos el banco con una planilla que solo entiende una persona.</q>
+        <div class="fix" data-es="Concilia cada movimiento y te muestra solo lo que no cierra." data-en="Matches every transaction and shows you only what doesn't add up." data-pt="Concilia cada movimento e mostra só o que não fecha.">Concilia cada movimiento y te muestra solo lo que no cierra.</div>
+      </div>
+      <div class="pain">
+        <q data-es="Nos enteramos del error cuando el cliente reclama." data-en="We find out about the mistake when the customer complains." data-pt="Descobrimos o erro quando o cliente reclama.">Nos enteramos del error cuando el cliente reclama.</q>
+        <div class="fix" data-es="Cada dato queda con su nivel de confianza; lo dudoso va a una persona antes de salir." data-en="Every field gets a confidence level; anything doubtful goes to a person before it ships." data-pt="Cada dado fica com seu nível de confiança; o duvidoso vai para uma pessoa antes de sair.">Cada dato queda con su nivel de confianza; lo dudoso va a una persona antes de salir.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── §4 Before / after ───────── -->
+<section class="sec" id="caso">
+  <div class="wrap">
+    <div class="kicker" data-es="Caso · Laboratorio farmacéutico" data-en="Case · Pharmaceutical lab" data-pt="Caso · Laboratório farmacêutico">Caso · Laboratorio farmacéutico</div>
+    <h2 data-es="Órdenes de compra: de 300 horas a 5." data-en="Purchase orders: from 300 hours to 5." data-pt="Pedidos de compra: de 300 horas para 5.">Órdenes de compra: de 300 horas a 5.</h2>
+    <div class="ba">
+      <div class="before">
+        <h3 data-es="Antes" data-en="Before" data-pt="Antes">Antes</h3>
+        <div class="big">300 h<small data-es="por mes" data-en="a month" data-pt="por mês">por mes</small></div>
+        <ul>
+          <li data-es="Cada orden llega por mail, en PDF, en otro formato y otro idioma." data-en="Every order arrives by email, as a PDF, in a different format and language." data-pt="Cada pedido chega por e-mail, em PDF, em outro formato e idioma.">Cada orden llega por mail, en PDF, en otro formato y otro idioma.</li>
+          <li data-es="45 minutos por orden para leer, tipear y comparar contra el maestro." data-en="45 minutes per order to read, type and check against master data." data-pt="45 minutos por pedido para ler, digitar e comparar com o cadastro.">45 minutos por orden para leer, tipear y comparar contra el maestro.</li>
+          <li data-es="Los errores de condición de pago aparecen tarde." data-en="Payment-term mistakes show up late." data-pt="Erros de condição de pagamento aparecem tarde.">Los errores de condición de pago aparecen tarde.</li>
+        </ul>
+      </div>
+      <div class="after">
+        <h3 data-es="Con AI-Q" data-en="With AI-Q" data-pt="Com a AI-Q">Con AI-Q</h3>
+        <div class="big">5 h<small data-es="por mes" data-en="a month" data-pt="por mês">por mes</small></div>
+        <ul>
+          <li data-es="La orden se lee sola apenas entra el mail." data-en="The order is read as soon as the email lands." data-pt="O pedido é lido assim que o e-mail chega.">La orden se lee sola apenas entra el mail.</li>
+          <li data-es="30 segundos por orden, con cliente, producto y pago verificados." data-en="30 seconds per order, with customer, product and payment checked." data-pt="30 segundos por pedido, com cliente, produto e pagamento conferidos.">30 segundos por orden, con cliente, producto y pago verificados.</li>
+          <li data-es="Un tablero marca qué órdenes revisar. Ninguna pasa sin control." data-en="A dashboard flags which orders to review. None goes through unchecked." data-pt="Um painel marca quais pedidos revisar. Nenhum passa sem controle.">Un tablero marca qué órdenes revisar. Ninguna pasa sin control.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ba-foot" data-es="Primera versión en producción a las 2 semanas. Corre sobre un orquestador y un LLM, conectado a sus planillas y su ERP." data-en="First production version in 2 weeks. Runs on an orchestrator and an LLM, connected to their spreadsheets and ERP." data-pt="Primeira versão em produção em 2 semanas. Roda sobre um orquestrador e um LLM, conectado às planilhas e ao ERP.">Primera versión en producción a las 2 semanas. Corre sobre un orquestador y un LLM, conectado a sus planillas y su ERP.</p>
+  </div>
+</section>
+
+<!-- ───────── §5 Real people ───────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="kicker" data-es="Quién está detrás" data-en="Who's behind it" data-pt="Quem está por trás">Quién está detrás</div>
+    <h2 data-es="Personas, no un chatbot." data-en="People, not a chatbot." data-pt="Pessoas, não um chatbot.">Personas, no un chatbot.</h2>
+    <div class="people">
+      <div class="quote">
+        <blockquote data-es="“El equipo llegó preparado a cada reunión. Habían estudiado nuestra información y entendían nuestros problemas, nuestros clientes y cada territorio. Cámaras prendidas, foco en soluciones y siempre cumpliendo los hitos.”" data-en="“The team came to every meeting prepared. They had studied our information and understood our problems, our customers and each territory. Cameras on, focused on solutions, always meeting the milestones.”" data-pt="“A equipe chegou preparada a cada reunião. Tinham estudado nossas informações e entendiam nossos problemas, nossos clientes e cada território. Câmeras ligadas, foco em soluções e sempre cumprindo os marcos.”">“El equipo llegó preparado a cada reunión. Habían estudiado nuestra información y entendían nuestros problemas, nuestros clientes y cada territorio. Cámaras prendidas, foco en soluciones y siempre cumpliendo los hitos.”</blockquote>
+        <div class="who">
+          <span class="avatar ph" aria-hidden="true">“</span>
+          <div><b data-es="Ejecutiva de Transformación y Estrategia" data-en="Business Transformation &amp; Strategy Executive" data-pt="Executiva de Transformação e Estratégia">Ejecutiva de Transformación y Estrategia</b><span data-es="Laboratorio farmacéutico, Argentina" data-en="Pharmaceutical lab, Argentina" data-pt="Laboratório farmacêutico, Argentina">Laboratorio farmacéutico, Argentina</span></div>
+        </div>
+      </div>
+      <div class="team">
+        <div class="team-h" data-es="El equipo que te atiende" data-en="The team you'll work with" data-pt="A equipe que vai te atender">El equipo que te atiende</div>
+        <div class="member boss">
+          <img class="avatar" src="assets/equipo/federico-andino.jpg" alt="Dr. Federico Andino">
+          <div class="who"><div><b>Dr. Federico Andino</b><span data-es="Fundador y CEO · 25 años transformando empresas, ex IBM Strategy" data-en="Founder &amp; CEO · 25 years transforming companies, ex IBM Strategy" data-pt="Fundador e CEO · 25 anos transformando empresas, ex-IBM Strategy">Fundador y CEO · 25 años transformando empresas, ex IBM Strategy</span></div></div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="assets/equipo/clara-sanchez.jpg" alt="Clara Sánchez">
+          <div class="who"><div><b>Clara Sánchez</b><span data-es="Cofundadora · Ventas y soluciones de RRHH" data-en="Co-founder · Sales and HR solutions" data-pt="Cofundadora · Vendas e soluções de RH">Cofundadora · Ventas y soluciones de RRHH</span></div></div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="assets/equipo/ricardo-andino.jpg" alt="Ricardo Andino">
+          <div class="who"><div><b>Ricardo Andino</b><span data-es="CFO · ex CFO de Banco Columbia" data-en="CFO · Former CFO, Banco Columbia" data-pt="CFO · ex-CFO do Banco Columbia">CFO · ex CFO de Banco Columbia</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── §6 Pricing: 3 tiers, decoy, middle centered ───────── -->
+<section class="sec" id="precios">
+  <div class="wrap">
+    <div class="kicker" data-es="Precios" data-en="Pricing" data-pt="Preços">Precios</div>
+    <h2 data-es="Precio cerrado. Sin sorpresas." data-en="Fixed price. No surprises." data-pt="Preço fechado. Sem surpresas.">Precio cerrado. Sin sorpresas.</h2>
+    <p class="lead" data-es="Elegís las soluciones del catálogo, las instalamos sobre tus sistemas y pagás un abono mensual por cada una." data-en="Pick solutions from the catalog, we install them on your systems, and you pay a monthly fee for each." data-pt="Você escolhe as soluções do catálogo, nós instalamos sobre seus sistemas e você paga uma mensalidade por cada uma.">Elegís las soluciones del catálogo, las instalamos sobre tus sistemas y pagás un abono mensual por cada una.</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="name" data-es="Una solución" data-en="One solution" data-pt="Uma solução">Una solución</div>
+        <div class="price"><span data-es="US$2.000" data-en="US$2,000" data-pt="US$2.000">US$2.000</span> <small data-es="instalación" data-en="setup" data-pt="instalação">instalación</small></div>
+        <div class="then" data-es="+ US$110 por mes" data-en="+ US$110 a month" data-pt="+ US$110 por mês">+ US$110 por mes</div>
+        <div class="desc" data-es="Para probar con un proceso que duele." data-en="To start with one painful process." data-pt="Para começar com um processo que dói.">Para probar con un proceso que duele.</div>
+        <ul>
+          <li data-es="1 solución del catálogo" data-en="1 catalog solution" data-pt="1 solução do catálogo">1 solución del catálogo</li>
+          <li data-es="En producción en 2 a 15 días" data-en="Live in 2 to 15 days" data-pt="Em produção em 2 a 15 dias">En producción en 2 a 15 días</li>
+          <li data-es="Soporte por mail" data-en="Email support" data-pt="Suporte por e-mail">Soporte por mail</li>
+        </ul>
+        <a class="btn btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Empezar →" data-en="Get started →" data-pt="Começar →">Empezar →</a>
+      </div>
+      <div class="tier pop">
+        <span class="badge" data-es="El más elegido" data-en="Most popular" data-pt="O mais escolhido">El más elegido</span>
+        <div class="name" data-es="Paquete área" data-en="Team pack" data-pt="Pacote área">Paquete área</div>
+        <div class="price"><span data-es="US$5.000" data-en="US$5,000" data-pt="US$5.000">US$5.000</span> <small data-es="instalación" data-en="setup" data-pt="instalação">instalación</small></div>
+        <div class="then" data-es="+ US$290 por mes · 3 soluciones" data-en="+ US$290 a month · 3 solutions" data-pt="+ US$290 por mês · 3 soluções">+ US$290 por mes · 3 soluciones</div>
+        <div class="desc" data-es="Para sacar a un área entera del copiar y pegar." data-en="To take a whole team off copy-paste." data-pt="Para tirar uma área inteira do copiar e colar.">Para sacar a un área entera del copiar y pegar.</div>
+        <ul>
+          <li data-es="3 soluciones del catálogo" data-en="3 catalog solutions" data-pt="3 soluções do catálogo">3 soluciones del catálogo</li>
+          <li data-es="Ahorrás US$1.000 en la instalación" data-en="Save US$1,000 on setup" data-pt="Economize US$1.000 na instalação">Ahorrás US$1.000 en la instalación</li>
+          <li data-es="Diagnóstico del área incluido" data-en="Team diagnostic included" data-pt="Diagnóstico da área incluído">Diagnóstico del área incluido</li>
+          <li data-es="Informe mensual de horas ahorradas" data-en="Monthly hours-saved report" data-pt="Relatório mensal de horas economizadas">Informe mensual de horas ahorradas</li>
+          <li data-es="Soporte prioritario por WhatsApp" data-en="Priority WhatsApp support" data-pt="Suporte prioritário por WhatsApp">Soporte prioritario por WhatsApp</li>
+        </ul>
+        <a class="btn btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendá 20 minutos →" data-en="Book 20 minutes →" data-pt="Agende 20 minutos →">Agendá 20 minutos →</a>
+      </div>
+      <div class="tier">
+        <div class="name" data-es="Socio de automatización" data-en="Automation partner" data-pt="Parceiro de automação">Socio de automatización</div>
+        <div class="price"><small data-es="desde" data-en="from" data-pt="a partir de">desde</small> <span data-es="US$2.500" data-en="US$2,500" data-pt="US$2.500">US$2.500</span> <small data-es="/mes" data-en="/month" data-pt="/mês">/mes</small></div>
+        <div class="then" data-es="Contrato anual, a medida" data-en="Annual contract, tailored" data-pt="Contrato anual, sob medida">Contrato anual, a medida</div>
+        <div class="desc" data-es="Para empresas con varios procesos y sistemas propios." data-en="For companies with many processes and their own systems." data-pt="Para empresas com vários processos e sistemas próprios.">Para empresas con varios procesos y sistemas propios.</div>
+        <ul>
+          <li data-es="Desarrollo a medida" data-en="Custom development" data-pt="Desenvolvimento sob medida">Desarrollo a medida</li>
+          <li data-es="Consultoría de procesos" data-en="Process consulting" data-pt="Consultoria de processos">Consultoría de procesos</li>
+          <li data-es="Equipo dedicado" data-en="Dedicated team" data-pt="Equipe dedicada">Equipo dedicado</li>
+        </ul>
+        <a class="btn btn-lg" href="mailto:fedeandino@ai-q.fit" data-es="Hablemos" data-en="Let's talk" data-pt="Vamos conversar">Hablemos</a>
+      </div>
+    </div>
+    <p class="price-foot" data-es="Precios en dólares, más impuestos. Si el alcance asusta, achicamos el alcance: el precio no se abre." data-en="Prices in US dollars, plus taxes. If the scope feels too big, we shrink the scope, not the price." data-pt="Preços em dólares, mais impostos. Se o escopo assusta, diminuímos o escopo, não o preço.">Precios en dólares, más impuestos. Si el alcance asusta, achicamos el alcance: el precio no se abre.</p>
+  </div>
+</section>
+
+<!-- ───────── §7 Free tools ───────── -->
+<section class="sec" id="gratis">
+  <div class="wrap">
+    <div class="kicker" data-es="Gratis, sin registro" data-en="Free, no sign-up" data-pt="Grátis, sem cadastro">Gratis, sin registro</div>
+    <h2 data-es="Probá antes de hablar con nadie." data-en="Try it before talking to anyone." data-pt="Teste antes de falar com alguém.">Probá antes de hablar con nadie.</h2>
+    <div class="calc" id="calc">
+      <div class="calc-in">
+        <div class="kicker" data-es="Calculadora de horas recuperadas" data-en="Hours-saved calculator" data-pt="Calculadora de horas recuperadas">Calculadora de horas recuperadas</div>
+        <label><span data-es="Documentos por mes (constancias, órdenes, facturas…)" data-en="Documents a month (certificates, orders, invoices…)" data-pt="Documentos por mês (comprovantes, pedidos, notas…)">Documentos por mes (constancias, órdenes, facturas…)</span>
+          <span class="row"><input type="range" id="cDocs" min="20" max="5000" step="10" value="400"><input type="number" id="nDocs" min="1" value="400"></span></label>
+        <label><span data-es="Minutos por documento, a mano" data-en="Minutes per document, by hand" data-pt="Minutos por documento, à mão">Minutos por documento, a mano</span>
+          <span class="row"><input type="range" id="cMin" min="1" max="60" step="1" value="10"><input type="number" id="nMin" min="1" value="10"></span></label>
+        <label><span data-es="% que hoy tiene algún problema" data-en="% that have some issue today" data-pt="% que hoje tem algum problema">% que hoy tiene algún problema</span>
+          <span class="row"><input type="range" id="cPct" min="0" max="50" step="1" value="15"><input type="number" id="nPct" min="0" max="100" value="15"></span></label>
+        <label><span data-es="Costo por hora de tu equipo (US$)" data-en="Your team's hourly cost (US$)" data-pt="Custo por hora da sua equipe (US$)">Costo por hora de tu equipo (US$)</span>
+          <span class="row"><input type="range" id="cCost" min="3" max="80" step="1" value="12"><input type="number" id="nCost" min="1" value="12"></span></label>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div><div class="big" id="oHours">0 h</div><div class="lbl" data-es="por mes que tu equipo deja de cargar a mano" data-en="a month your team stops keying in by hand" data-pt="por mês que sua equipe deixa de digitar à mão">por mes que tu equipo deja de cargar a mano</div></div>
+        <div class="pair">
+          <div><div class="mid" id="oValue">US$0</div><div class="lbl" data-es="valor de esas horas por mes" data-en="value of those hours a month" data-pt="valor dessas horas por mês">valor de esas horas por mes</div></div>
+          <div><div class="mid" id="oPay">—</div><div class="lbl" data-es="para recuperar la instalación" data-en="to pay back the setup" data-pt="para recuperar a instalação">para recuperar la instalación</div></div>
+        </div>
+        <p class="fine" id="oFine"></p>
+        <a class="btn btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Validar estos números en 20 min →" data-en="Check these numbers in 20 min →" data-pt="Validar esses números em 20 min →">Validar estos números en 20 min →</a>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="tool">
+        <span class="tag">AutomaScore</span>
+        <h3 data-es="¿Cuánto se puede automatizar?" data-en="How much can be automated?" data-pt="Quanto dá para automatizar?">¿Cuánto se puede automatizar?</h3>
+        <p data-es="Contá la tarea con tus palabras y recibí un puntaje y soluciones parecidas que ya funcionan." data-en="Describe the task in your own words and get a score plus similar solutions already running." data-pt="Descreva a tarefa com suas palavras e receba uma pontuação e soluções parecidas que já funcionam.">Contá la tarea con tus palabras y recibí un puntaje y soluciones parecidas que ya funcionan.</p>
+        <a class="btn" href="https://automascore.com/" target="_blank" rel="noopener" data-es="Evaluar mi proceso →" data-en="Score my process →" data-pt="Avaliar meu processo →">Evaluar mi proceso →</a>
+      </div>
+      <div class="tool">
+        <span class="tag" data-es="Demo en vivo" data-en="Live demo" data-pt="Demo ao vivo">Demo en vivo</span>
+        <h3 data-es="Retenciones y conciliación" data-en="Withholdings and reconciliation" data-pt="Retenções e conciliação">Retenciones y conciliación</h3>
+        <p data-es="Subí una constancia propia o usá las de ejemplo y mirá el asiento armarse solo." data-en="Upload your own certificate or use the samples and watch the entry build itself." data-pt="Envie um comprovante seu ou use os de exemplo e veja o lançamento se montar sozinho.">Subí una constancia propia o usá las de ejemplo y mirá el asiento armarse solo.</p>
+        <a class="btn demo-link" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-es="Abrir la demo →" data-en="Open the demo →" data-pt="Abrir a demo →">Abrir la demo →</a>
+      </div>
+      <div class="tool">
+        <span class="tag" data-es="Test AI-Q · 5 min" data-en="AI-Q test · 5 min" data-pt="Teste AI-Q · 5 min">Test AI-Q · 5 min</span>
+        <h3 data-es="¿Dónde está tu empresa con la IA?" data-en="Where does your company stand on AI?" data-pt="Onde sua empresa está com a IA?">¿Dónde está tu empresa con la IA?</h3>
+        <p data-es="20 preguntas, 16 tipos posibles y un informe con por dónde empezar." data-en="20 questions, 16 possible types and a report on where to start." data-pt="20 perguntas, 16 tipos possíveis e um relatório de por onde começar.">20 preguntas, 16 tipos posibles y un informe con por dónde empezar.</p>
+        <a class="btn" href="quiz.html" data-es="Hacer el test →" data-en="Take the test →" data-pt="Fazer o teste →">Hacer el test →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── §8 Final CTA ───────── -->
+<section class="final">
+  <div class="wrap">
+    <h2 data-es="Mostranos el proceso que más te duele. En 20 minutos te decimos cuántas horas recuperás." data-en="Show us the process that hurts most. In 20 minutes we'll tell you how many hours you get back." data-pt="Mostre o processo que mais dói. Em 20 minutos dizemos quantas horas você recupera.">Mostranos el proceso que más te duele. En 20 minutos te decimos cuántas horas recuperás.</h2>
+    <div class="ctas" style="justify-content:center;margin-top:24px">
+      <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendá 20 minutos →" data-en="Book 20 minutes →" data-pt="Agende 20 minutos →">Agendá 20 minutos →</a>
+      <a class="btn btn-lg" href="soluciones.html" data-href-es="soluciones.html" data-href-en="soluciones-en.html" data-href-pt="soluciones-pt.html" data-es="Ver las 21 soluciones" data-en="See all 21 solutions" data-pt="Ver as 21 soluções">Ver las 21 soluciones</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Footer with free tools ───────── -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <span class="brand-wordmark">ai—q<span class="slash">/</span></span>
+      <p class="trust" style="margin-top:10px" data-es="Automatizaciones con orquestador + LLM sobre tus sistemas." data-en="Automations built on an orchestrator + an LLM, on top of your systems." data-pt="Automações com orquestrador + LLM sobre seus sistemas.">Automatizaciones con orquestador + LLM sobre tus sistemas.</p>
+      <p class="trust">© 2026 · <a style="display:inline" href="https://www.fedeandino.com" target="_blank" rel="noopener">Dr. Federico Andino</a></p>
+    </div>
+    <div class="free">
+      <h4 data-es="Herramientas gratis" data-en="Free tools" data-pt="Ferramentas grátis">Herramientas gratis</h4>
+      <a href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
+      <a class="demo-link" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-es="Demo retenciones" data-en="Withholdings demo" data-pt="Demo retenções">Demo retenciones</a>
+      <a href="quiz.html" data-es="Test AI-Q" data-en="AI-Q test" data-pt="Teste AI-Q">Test AI-Q</a>
+      <a href="framework.html#types" data-es="Los 16 tipos" data-en="The 16 types" data-pt="Os 16 tipos">Los 16 tipos</a>
+    </div>
+    <div>
+      <h4 data-es="Soluciones" data-en="Solutions" data-pt="Soluções">Soluciones</h4>
+      <a href="soluciones.html" data-href-es="soluciones.html" data-href-en="soluciones-en.html" data-href-pt="soluciones-pt.html" data-es="Catálogo completo" data-en="Full catalog" data-pt="Catálogo completo">Catálogo completo</a>
+      <a href="retenciones.html" data-href-es="retenciones.html" data-href-en="retenciones-en.html" data-href-pt="retenciones-pt.html" data-es="Retenciones" data-en="Withholdings" data-pt="Retenções">Retenciones</a>
+      <a href="order2cash.html" data-href-es="order2cash.html" data-href-en="order2cash-en.html" data-href-pt="order2cash-pt.html">Order-to-Cash</a>
+      <a href="consultoria.html" data-href-es="consultoria.html" data-href-en="consultoria-en.html" data-href-pt="consultoria-pt.html" data-es="Consultoría" data-en="Consulting" data-pt="Consultoria">Consultoría</a>
+    </div>
+    <div>
+      <h4 data-es="Contacto" data-en="Contact" data-pt="Contato">Contacto</h4>
+      <a href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-es="Agendar llamada" data-en="Book a call" data-pt="Agendar ligação">Agendar llamada</a>
+      <a href="mailto:fedeandino@ai-q.fit">fedeandino@ai-q.fit</a>
+    </div>
+  </div>
+</footer>
 
 <script>
-let lang = (function () {
+{
+  const DEMO = { es: 'https://retenciones.ai-q.fit/', en: 'https://retenciones.ai-q.fit/?lang=en', pt: 'https://retenciones.ai-q.fit/' };
+  const VW = 1100; // virtual width the demo is laid out at inside the frame
+  const withQ = (u, q) => u + (u.includes('?') ? '&' : '?') + q;
+  let lang = 'es';
   try {
-    var saved = localStorage.getItem('aiq_lang_pref');
-    if (saved) return saved;
-    var browserLang = (navigator.language || 'es').toLowerCase();
-    var detected = browserLang.indexOf('pt') === 0 ? 'pt' : (browserLang.indexOf('es') === 0 ? 'es' : 'en');
-    localStorage.setItem('aiq_lang_pref', detected);
-    return detected;
-  } catch (e) { return 'es'; }
-})();
-function setLang(l) {
-  lang = l;
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-en]').forEach(el => {
-    const txt = el.getAttribute('data-' + lang);
-    if (txt !== null) {
-      if (el.children.length === 0) el.textContent = txt;
-      else el.innerHTML = txt;
-    }
+    const saved = localStorage.getItem('aiq_lang_pref');
+    const nav = (navigator.language || 'es').toLowerCase();
+    lang = saved || (nav.startsWith('pt') ? 'pt' : nav.startsWith('es') ? 'es' : 'en');
+  } catch (e) {}
+
+  window.setLang = function (l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-' + l + ']').forEach(el => {
+      const txt = el.getAttribute('data-' + l);
+      if (el.children.length === 0) el.textContent = txt; else el.innerHTML = txt;
+    });
+    document.querySelectorAll('[data-href-' + l + ']').forEach(el => el.setAttribute('href', el.getAttribute('data-href-' + l)));
+    document.querySelectorAll('.lang-switch-opt').forEach(el => el.classList.toggle('active', el.dataset.langOpt === l));
+    document.querySelectorAll('#demoFull, .demo-link').forEach(el => el.setAttribute('href', DEMO[l]));
+    try { localStorage.setItem('aiq_lang_pref', l); } catch (e) {}
+    calc();
+  };
+
+  // Live demo in the hero: interactive iframe (file upload works inside it), scaled to fit
+  const stage = document.getElementById('demoStage');
+  const demoBox = stage.closest('.demo');
+  const bigBtn = document.getElementById('demoBig');
+  function fit() {
+    const f = stage.querySelector('iframe');
+    if (!f) return;
+    const k = Math.min(1, stage.clientWidth / VW);
+    f.style.width = (stage.clientWidth / k) + 'px';
+    f.style.height = (stage.clientHeight / k) + 'px';
+    f.style.transform = 'scale(' + k + ')';
+  }
+  function setBig(on) {
+    demoBox.classList.toggle('big', on);
+    document.body.classList.toggle('demo-open', on);
+    bigBtn.textContent = on ? ({ es: '✕ Cerrar', en: '✕ Close', pt: '✕ Fechar' })[lang] : bigBtn.getAttribute('data-' + lang);
+    fit();
+  }
+  function loadDemo(paso) {
+    const f = document.createElement('iframe');
+    f.src = withQ(DEMO[lang], paso === 'auto' ? 'auto=1&cap=0' : 'paso=try&cap=0');
+    f.title = 'Demo AI-Q · Retenciones';
+    f.setAttribute('allow', 'fullscreen');
+    stage.innerHTML = '';
+    stage.appendChild(f);
+    if (paso === 'try') setBig(true); else fit();
+  }
+  document.querySelectorAll('#demoCover [data-paso]').forEach(b => b.addEventListener('click', () => loadDemo(b.dataset.paso)));
+  bigBtn.addEventListener('click', () => {
+    if (!stage.querySelector('iframe')) loadDemo('try');
+    else setBig(!demoBox.classList.contains('big'));
   });
-  document.querySelectorAll('[data-href-en]').forEach(el => {
-    const href = el.getAttribute('data-href-' + lang);
-    if (href) el.setAttribute('href', href);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && demoBox.classList.contains('big')) setBig(false); });
+  const ro = new ResizeObserver(fit);
+  ro.observe(stage);
+
+  // Hours-saved calculator. Assumptions shown on the page: 30 s check per document
+  // plus 5 min of human review for each document with an issue.
+  const SETUP = 2000, FEE = 110;
+  const pairs = [['cDocs', 'nDocs'], ['cMin', 'nMin'], ['cPct', 'nPct'], ['cCost', 'nCost']];
+  const nf = n => Math.round(n).toLocaleString(lang === 'en' ? 'en-US' : 'es-AR');
+  function val(id) { const v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function calc() {
+    const docs = val('nDocs'), min = val('nMin'), pct = Math.min(100, val('nPct')) / 100, cost = val('nCost');
+    const manual = docs * min / 60;
+    const withAiq = (docs * 0.5 + docs * pct * 5) / 60;
+    const saved = Math.max(0, manual - withAiq);
+    const value = saved * cost;
+    const net = value - FEE;
+    document.getElementById('oHours').textContent = nf(saved) + ' h';
+    document.getElementById('oValue').textContent = 'US$' + nf(value);
+    const months = net > 0 ? Math.max(1, Math.ceil(SETUP / net)) : null;
+    const L = {
+      es: m => m ? (m === 1 ? '1 mes' : m + ' meses') : 'No conviene',
+      en: m => m ? (m === 1 ? '1 month' : m + ' months') : 'Not worth it',
+      pt: m => m ? (m === 1 ? '1 mês' : m + ' meses') : 'Não compensa'
+    };
+    document.getElementById('oPay').textContent = L[lang](months);
+    const F = {
+      es: 'Estimación. A mano: ' + nf(manual) + ' h/mes. Con AI-Q: 30 s de control por documento y 5 min de revisión humana por cada uno con problemas (' + nf(withAiq) + ' h/mes). Instalación US$2.000 + US$110/mes. En el caso del laboratorio, 300 h bajaron a 5.',
+      en: 'Estimate. By hand: ' + nf(manual) + ' h/month. With AI-Q: 30 s check per document and 5 min of human review for each one with an issue (' + nf(withAiq) + ' h/month). Setup US$2,000 + US$110/month. In the pharma lab case, 300 h went down to 5.',
+      pt: 'Estimativa. À mão: ' + nf(manual) + ' h/mês. Com a AI-Q: 30 s de controle por documento e 5 min de revisão humana para cada um com problema (' + nf(withAiq) + ' h/mês). Instalação US$2.000 + US$110/mês. No caso do laboratório, 300 h caíram para 5.'
+    };
+    document.getElementById('oFine').textContent = F[lang];
+  }
+  pairs.forEach(([r, n]) => {
+    const rEl = document.getElementById(r), nEl = document.getElementById(n);
+    rEl.addEventListener('input', () => { nEl.value = rEl.value; calc(); });
+    nEl.addEventListener('input', () => { rEl.value = nEl.value; calc(); });
   });
-  document.querySelectorAll('.lang-switch-opt').forEach(el => el.classList.toggle('active', el.getAttribute('data-lang-opt') === lang));
-  try { localStorage.setItem('aiq_lang_pref', lang); } catch (e) {}
+
+
+  setLang(lang);
 }
-
-document.getElementById('hamburger').addEventListener('click', () => {
-  document.getElementById('siteNav').classList.toggle('open');
-});
-const today = new Date();
-document.getElementById('specDate').textContent = today.toISOString().split('T')[0];
-setLang(lang);
 </script>
-
 </body>
 </html>
