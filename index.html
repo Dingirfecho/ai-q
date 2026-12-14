@@ -89,6 +89,14 @@ body.demo-open { overflow: hidden; }
 
 /* Header: keep the full menu on one line */
 .site-nav .nav-link, .site-nav .btn { white-space: nowrap; }
+/* Below 1200px the full menu doesn't fit on one line: use the hamburger menu */
+@media (max-width: 1200px) {
+  .site-header-inner { position: relative; }
+  .site-nav { display: none; }
+  .site-nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; z-index: 40; flex-direction: column; align-items: stretch; background: var(--aq-paper); border-bottom: var(--aq-border); padding: 16px 24px; gap: 12px; }
+  .site-nav.open .nav-dropdown-menu { position: static; border: none; border-left: var(--aq-border-thin); margin: 4px 0 4px 12px; padding: 0; display: block; }
+  .hamburger { display: inline-flex; }
+}
 
 /* ───────── Solutions catalog ───────── */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
@@ -313,6 +321,7 @@ html[lang=pt] .foot .free a::after { content: " · grátis"; }
         <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('en')" data-lang-opt="en">EN</a>
         <a class="lang-switch-opt" href="javascript:void(0)" onclick="setLang('pt')" data-lang-opt="pt">PT</a>
       </span>
+      <a class="nav-link nav-demo demo-link" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-en="● Live demo" data-es="● Demo en vivo" data-pt="● Demo ao vivo">● Demo en vivo</a>
       <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" data-en="Book 20 min →" data-es="Agendá 20 min →" data-pt="Agende 20 min →">Agendá 20 min →</a>
     </nav>
   </div>
