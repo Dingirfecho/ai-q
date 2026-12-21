@@ -49,6 +49,8 @@
 .compare-cell.after { color: var(--aq-ink); font-weight: 500; }
 .compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
 </style>
+<link rel="stylesheet" href="frictionless.css">
+<script src="frictionless.js" defer></script>
 </head>
 <body>
 
@@ -73,7 +75,6 @@
     </a>
     <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
         <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="index.html">Home</a>
       <a class="nav-link" href="soluciones-en.html">Solutions</a>
       <a class="nav-link" href="consultoria-en.html">Consulting</a>
       <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
@@ -87,9 +88,10 @@
           <a href="quiz.html">Take the Test →</a>
         </div>
       </div>
-      <a class="nav-link" href="retenciones.html" onclick="AIQ_setLangPref('es')">ES</a>
-      <span class="nav-link lang-current" aria-current="true">EN</span>
-      <a class="nav-link" href="retenciones-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/?lang=en" target="_blank" rel="noopener">● Live demo</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Book a call →</a>
+      <a class="nav-link" href="index.html#precios">Pricing</a>
+      <span class="lang-switch-group"><a class="lang-switch-opt" href="retenciones.html" onclick="AIQ_setLangPref('es')">ES</a><a class="lang-switch-opt active" href="retenciones-en.html" aria-current="true">EN</a><a class="lang-switch-opt" href="retenciones-pt.html" onclick="AIQ_setLangPref('pt')">PT</a></span>
+      <a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/?lang=en" target="_blank" rel="noopener">● Live demo</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book 20 min →</a>
     </nav>
   </div>
 </header>
@@ -210,11 +212,11 @@
       <div class="panel-header"><span>§08 · Next step</span><span class="accent">● ACTION</span></div>
       <div class="panel-body" style="padding:48px 28px;text-align:center;">
         <h2 class="display-lg mb-4">Ready to recover those days?</h2>
-        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Book 30 minutes to see the process reconciling your own payment orders. No commitment, no generic slides.</p>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Book 20 minutes to see the process reconciling your own payment orders. No commitment, no generic slides.</p>
         <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
           <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Request a demo →</a>
           <a class="btn btn-lg" href="https://retenciones.ai-q.fit/?lang=en" target="_blank" rel="noopener">Try the interactive demo ↗</a>
-          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Withholding%20Tax%20Reconciliation%20Inquiry">Talk to a consultant</a>
+          <a class="btn btn-lg" href="mailto:fedeandino@ai-q.fit?subject=Withholding%20Tax%20Reconciliation%20Inquiry">Talk to a consultant</a>
         </div>
       </div>
     </div>

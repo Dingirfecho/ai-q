@@ -49,6 +49,8 @@
 .compare-cell.after { color: var(--aq-ink); font-weight: 500; }
 .compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
 </style>
+<link rel="stylesheet" href="frictionless.css">
+<script src="frictionless.js" defer></script>
 </head>
 <body>
 
@@ -73,7 +75,6 @@
     </a>
     <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
         <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="index.html">Inicio</a>
       <a class="nav-link" href="soluciones.html">Soluciones</a>
       <a class="nav-link" href="consultoria.html">Consultoría</a>
       <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
@@ -87,9 +88,10 @@
           <a href="quiz.html">Hacer el Test →</a>
         </div>
       </div>
-      <span class="nav-link lang-current" aria-current="true">ES</span>
-      <a class="nav-link" href="retenciones-en.html" onclick="AIQ_setLangPref('en')">EN</a>
-      <a class="nav-link" href="retenciones-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">● Demo en vivo</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agendá una llamada →</a>
+      <a class="nav-link" href="index.html#precios">Precios</a>
+      <span class="lang-switch-group"><a class="lang-switch-opt active" href="retenciones.html" aria-current="true">ES</a><a class="lang-switch-opt" href="retenciones-en.html" onclick="AIQ_setLangPref('en')">EN</a><a class="lang-switch-opt" href="retenciones-pt.html" onclick="AIQ_setLangPref('pt')">PT</a></span>
+      <a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">● Demo en vivo</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Agendá 20 min →</a>
     </nav>
   </div>
 </header>
@@ -210,11 +212,11 @@
       <div class="panel-header"><span>§08 · Próximo paso</span><span class="accent">● ACTION</span></div>
       <div class="panel-body" style="padding:48px 28px;text-align:center;">
         <h2 class="display-lg mb-4">¿Listo para recuperar esos días?</h2>
-        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agendá 30 minutos para ver el proceso conciliando tus propias órdenes de pago. Sin compromiso, sin slides genéricas.</p>
+        <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agendá 20 minutos para ver el proceso conciliando tus propias órdenes de pago. Sin compromiso, sin slides genéricas.</p>
         <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
           <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Solicitá una demo →</a>
           <a class="btn btn-lg" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">Probá la demo interactiva ↗</a>
-          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Consulta%20Conciliaci%C3%B3n%20de%20Retenciones">Hablar con un consultor</a>
+          <a class="btn btn-lg" href="mailto:fedeandino@ai-q.fit?subject=Consulta%20Conciliaci%C3%B3n%20de%20Retenciones">Hablar con un consultor</a>
         </div>
       </div>
     </div>

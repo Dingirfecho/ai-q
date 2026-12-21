@@ -108,9 +108,18 @@
   line-height: var(--aq-lh-prose);
 }
 </style>
+<link rel="stylesheet" href="../frictionless.css">
+<script src="../frictionless.js" defer></script>
 </head>
 <body>
 
+<a class="demo-bar" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">
+  <span class="demo-bar-inner">
+    <span class="demo-bar-tag">● Nuevo</span>
+    <span>Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte.</span>
+    <span class="demo-bar-cta">Abrir demo →</span>
+  </span>
+</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand" href="../index.html">
@@ -125,7 +134,6 @@
     </a>
     <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
     <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="../index.html">Inicio</a>
       <a class="nav-link" href="../soluciones.html">Soluciones</a>
       <a class="nav-link" href="../consultoria.html">Consultoría</a>
       <div class="nav-dropdown">
@@ -138,9 +146,10 @@
           <a href="../quiz.html">Hacer el Test →</a>
         </div>
       </div>
-      <span class="nav-link lang-current" aria-current="true">ES</span>
-      <a class="nav-link" href="srbi.html" onclick="AIQ_setLangPref('en')">EN</a>
-      <a class="nav-link" href="srbi-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agendá una llamada →</a>
+      <a class="nav-link" href="../index.html#precios">Precios</a>
+      <span class="lang-switch-group"><a class="lang-switch-opt active" href="srbi-es.html" aria-current="true">ES</a><a class="lang-switch-opt" href="srbi.html" onclick="AIQ_setLangPref('en')">EN</a><a class="lang-switch-opt" href="srbi-pt.html" onclick="AIQ_setLangPref('pt')">PT</a></span>
+      <a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">● Demo en vivo</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Agendá 20 min →</a>
     </nav>
   </div>
 </header>
