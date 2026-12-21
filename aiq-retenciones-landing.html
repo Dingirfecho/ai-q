@@ -350,6 +350,27 @@
   .demo-bar-cta{ background:var(--accent); color:#fff; padding:7px 16px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
   .demo-bar:hover .demo-bar-cta{ background:var(--paper); color:var(--ink); }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Misma identidad que la home (blueprint.css): papel, tinta, naranja, Space Grotesk + JetBrains Mono */
+  :root{
+    --paper:#F2EFE6; --paper-line:#D9D3C0; --ink:#0A0A0A; --ink-soft:#4A4A4A;
+    --accent:#FF3D00; --accent-soft:#FFD9CC; --panel:#E8E3D4;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans:'Space Grotesk', system-ui, sans-serif;
+  }
+  body{
+    background-color:var(--paper);
+    background-image:linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px);
+    background-size:24px 24px;
+  }
+  h1,h2,h3{letter-spacing:-0.03em;}
+</style>
+
+<link rel="stylesheet" href="frictionless.css">
+<script src="frictionless.js" defer></script>
 </head>
 <body>
 <a class="demo-bar" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">

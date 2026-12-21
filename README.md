@@ -40,6 +40,9 @@ Esta carpeta se sincronizó con el commit `fdcd83a` (2026-11-04).
 │
 ├── blueprint.css              ← Sistema de diseño en uso
 ├── lang-detect.js             ← Detección de idioma
+├── frictionless.js / .css     ← Contacto sin fricción en todas las páginas: mails con asunto y
+│                                cuerpo pre-armados (fedeandino@ai-q.fit), aviso con Gmail/Outlook/
+│                                copiar si el correo no abre, botón flotante de WhatsApp con mensaje
 ├── favicon.svg, CNAME
 └── _archive/                  ← Material fuera del sitio (ver _archive/LEEME.md)
 ```

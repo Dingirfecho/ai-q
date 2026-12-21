@@ -49,6 +49,8 @@
 .compare-cell.after { color: var(--aq-ink); font-weight: 500; }
 .compare-cell.header-cell { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); background: var(--aq-ink); color: var(--aq-paper); }
 </style>
+<link rel="stylesheet" href="frictionless.css">
+<script src="frictionless.js" defer></script>
 </head>
 <body>
 
@@ -73,7 +75,6 @@
     </a>
     <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
         <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="index.html">Home</a>
       <a class="nav-link" href="soluciones-en.html">Solutions</a>
       <a class="nav-link" href="consultoria-en.html">Consulting</a>
       <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
@@ -87,9 +88,10 @@
           <a href="quiz.html">Take the Test →</a>
         </div>
       </div>
-      <a class="nav-link" href="soluciones.html" onclick="AIQ_setLangPref('es')">ES</a>
-      <span class="nav-link lang-current" aria-current="true">EN</span>
-      <a class="nav-link" href="soluciones-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/?lang=en" target="_blank" rel="noopener">● Live demo</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a call →</a>
+      <a class="nav-link" href="index.html#precios">Pricing</a>
+      <span class="lang-switch-group"><a class="lang-switch-opt" href="soluciones.html" onclick="AIQ_setLangPref('es')">ES</a><a class="lang-switch-opt active" href="soluciones-en.html" aria-current="true">EN</a><a class="lang-switch-opt" href="soluciones-pt.html" onclick="AIQ_setLangPref('pt')">PT</a></span>
+      <a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/?lang=en" target="_blank" rel="noopener">● Live demo</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book 20 min →</a>
     </nav>
   </div>
 </header>
@@ -875,7 +877,7 @@
         <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Tell us about your process and we will say whether we already have it solved or build it to measure.</p>
         <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
           <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Book a call →</a>
-          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=AI-Q%20solutions%20enquiry">Write to us</a>
+          <a class="btn btn-lg" href="mailto:fedeandino@ai-q.fit?subject=AI-Q%20solutions%20enquiry">Write to us</a>
         </div>
       </div>
     </div>

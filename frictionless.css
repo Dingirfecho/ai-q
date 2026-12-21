@@ -1,0 +1,36 @@
+/* AI-Q · piezas compartidas para que todo el sitio se vea y funcione como la home */
+
+/* Selector de idioma de la home, disponible en todas las páginas */
+.site-nav .lang-switch-group { display: inline-flex; border: 1.5px solid var(--aq-ink, #0A0A0A); }
+.site-nav .lang-switch-opt { font-family: var(--aq-font-mono, 'JetBrains Mono', monospace); font-size: 11px; padding: 5px 8px; border-right: 1.5px solid var(--aq-ink, #0A0A0A); text-decoration: none; color: var(--aq-ink, #0A0A0A); cursor: pointer; }
+.site-nav .lang-switch-opt:last-child { border-right: 0; }
+.site-nav .lang-switch-opt.active { background: var(--aq-ink, #0A0A0A); color: var(--aq-paper, #F2EFE6); }
+
+/* Botón flotante de WhatsApp */
+.fx-fab { position: fixed; right: 20px; bottom: 20px; z-index: 9998; display: inline-flex; align-items: center; gap: 10px;
+  background: var(--aq-ink, #0A0A0A); color: var(--aq-paper, #F2EFE6); border: 1.5px solid var(--aq-ink, #0A0A0A);
+  padding: 12px 16px; font-family: var(--aq-font-mono, 'JetBrains Mono', monospace); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; text-decoration: none; box-shadow: 4px 4px 0 var(--aq-accent, #FF3D00); }
+.fx-fab svg { width: 20px; height: 20px; flex: none; color: #25D366; }
+.fx-fab:hover { background: var(--aq-accent, #FF3D00); box-shadow: 4px 4px 0 var(--aq-ink, #0A0A0A); }
+.fx-fab:hover svg { color: var(--aq-paper, #F2EFE6); }
+@media (max-width: 640px) {
+  .fx-fab { right: 14px; bottom: 14px; padding: 12px; }
+  .fx-fab span { display: none; }
+}
+@media print { .fx-fab, .fx-toast { display: none !important; } }
+
+/* Aviso cuando el correo no se abre */
+.fx-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 9999; width: min(520px, calc(100vw - 28px));
+  background: var(--aq-paper, #F2EFE6); color: var(--aq-ink, #0A0A0A); border: 1.5px solid var(--aq-ink, #0A0A0A);
+  box-shadow: 6px 6px 0 var(--aq-ink, #0A0A0A); padding: 16px 18px; font-family: var(--aq-font-mono, 'JetBrains Mono', monospace); font-size: 13px;
+  transition: opacity .4s, transform .4s; }
+.fx-toast.fx-out { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+.fx-toast .fx-t { margin-right: 24px; margin-bottom: 12px; line-height: 1.45; }
+.fx-toast .fx-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.fx-toast .fx-b { font: inherit; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 9px 12px;
+  border: 1.5px solid var(--aq-ink, #0A0A0A); background: transparent; color: var(--aq-ink, #0A0A0A); text-decoration: none; cursor: pointer; }
+.fx-toast .fx-b:first-child { background: var(--aq-ink, #0A0A0A); color: var(--aq-paper, #F2EFE6); }
+.fx-toast .fx-b:hover { background: var(--aq-accent, #FF3D00); border-color: var(--aq-accent, #FF3D00); color: var(--aq-paper, #F2EFE6); }
+.fx-toast .fx-mail { margin-top: 10px; font-size: 12px; color: var(--aq-ink2, #4A4A4A); user-select: all; }
+.fx-toast .fx-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: var(--aq-ink, #0A0A0A); }

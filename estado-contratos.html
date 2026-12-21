@@ -70,9 +70,18 @@
 .step-card-time { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); color: var(--aq-mute); text-transform: uppercase; letter-spacing: var(--aq-track-kicker); margin-bottom: 12px; }
 .step-card-desc { font-family: var(--aq-font-mono); font-size: var(--aq-fs-body); color: var(--aq-ink2); line-height: var(--aq-lh-prose); }
 </style>
+<link rel="stylesheet" href="frictionless.css">
+<script src="frictionless.js" defer></script>
 </head>
 <body>
 
+<a class="demo-bar" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">
+  <span class="demo-bar-inner">
+    <span class="demo-bar-tag">● Nuevo</span>
+    <span>Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte.</span>
+    <span class="demo-bar-cta">Abrir demo →</span>
+  </span>
+</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand" href="index.html">
@@ -87,7 +96,6 @@
     </a>
     <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
         <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="index.html">Inicio</a>
       <a class="nav-link" href="soluciones.html">Soluciones</a>
       <a class="nav-link" href="consultoria.html">Consultoría</a>
       <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
@@ -101,9 +109,10 @@
           <a href="quiz.html">Hacer el Test →</a>
         </div>
       </div>
-      <span class="nav-link lang-current" aria-current="true">ES</span>
-      <a class="nav-link" href="estado-contratos-en.html" onclick="AIQ_setLangPref('en')">EN</a>
-      <a class="nav-link" href="estado-contratos-pt.html" onclick="AIQ_setLangPref('pt')">PT</a><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agendá una llamada →</a>
+      <a class="nav-link" href="index.html#precios">Precios</a>
+      <span class="lang-switch-group"><a class="lang-switch-opt active" href="estado-contratos.html" aria-current="true">ES</a><a class="lang-switch-opt" href="estado-contratos-en.html" onclick="AIQ_setLangPref('en')">EN</a><a class="lang-switch-opt" href="estado-contratos-pt.html" onclick="AIQ_setLangPref('pt')">PT</a></span>
+      <a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">● Demo en vivo</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Agendá 20 min →</a>
     </nav>
   </div>
 </header>
@@ -369,7 +378,7 @@
         <p class="body-lg muted mb-5" style="max-width:620px;margin-left:auto;margin-right:auto;">Agendá una llamada y te mostramos el sistema corriendo con un caso real de cartera de contratos. La primera conversación es para entender tu portal, tus estados de facturación y tus reglas — y pasarte una propuesta concreta.</p>
         <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
           <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agendá una llamada →</a>
-          <a class="btn btn-lg" href="mailto:fede@fedeandino.com?subject=Consulta%20Control%20Operativo%20de%20Contratos">Pedí una cotización</a>
+          <a class="btn btn-lg" href="mailto:fedeandino@ai-q.fit?subject=Consulta%20Control%20Operativo%20de%20Contratos">Pedí una cotización</a>
         </div>
       </div>
     </div>

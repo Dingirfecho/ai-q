@@ -30,10 +30,19 @@
 .lang-switch-btn:hover { background: var(--aq-ink); color: var(--aq-paper); }
 .lang-switch-btn.active { background: var(--aq-ink); color: var(--aq-paper); }
 </style>
+<link rel="stylesheet" href="frictionless.css">
+<script src="frictionless.js" defer></script>
 </head>
 <body>
 
 <!-- ───────── Site header ───────── -->
+<a class="demo-bar" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">
+  <span class="demo-bar-inner">
+    <span class="demo-bar-tag">● <span data-en="New" data-es="Nuevo" data-pt="Novo">Nuevo</span></span>
+    <span data-en="See withholding tax reconciliation automated, live, with no sign-up." data-es="Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte." data-pt="Veja ao vivo a automação de retenções e conciliação, sem cadastro.">Probá en vivo cómo se automatizan las retenciones y su conciliación, sin registrarte.</span>
+    <span class="demo-bar-cta" data-en="Open demo →" data-es="Abrir demo →" data-pt="Abrir demo →">Abrir demo →</span>
+  </span>
+</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand" href="index.html">
@@ -50,7 +59,6 @@
     <button class="hamburger" id="hamburger" aria-label="Menu">≡</button>
 
     <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="index.html" data-en="Home" data-es="Inicio" data-pt="Início">Inicio</a>
       <a class="nav-link" href="soluciones.html" data-href-es="soluciones.html" data-href-en="soluciones-en.html" data-href-pt="soluciones-pt.html" data-en="Solutions" data-es="Soluciones" data-pt="Soluções">Soluciones</a>
       <a class="nav-link" href="consultoria.html" data-href-es="consultoria.html" data-href-en="consultoria-en.html" data-href-pt="consultoria-pt.html" data-en="Consulting" data-es="Consultoría" data-pt="Consultoria">Consultoría</a>
       <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
@@ -64,12 +72,14 @@
           <a href="quiz.html" data-en="Take the test →" data-es="Hacer el test →" data-pt="Fazer o teste →">Hacer el test →</a>
         </div>
       </div>
+      <a class="nav-link" href="index.html#precios" data-en="Pricing" data-es="Precios" data-pt="Preços">Precios</a>
       <div class="lang-switch-group" id="langSwitchGroup">
         <button class="lang-switch-btn" data-lang="es" onclick="setLang('es')">ES</button>
         <button class="lang-switch-btn" data-lang="en" onclick="setLang('en')">EN</button>
         <button class="lang-switch-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
       </div>
-      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" data-en="Book a call →" data-es="Agendá una llamada →" data-pt="Agende uma ligação →">Agendá una llamada →</a>
+      <a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener" data-en="● Live demo" data-es="● Demo en vivo" data-pt="● Demo ao vivo">● Demo en vivo</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-en="Book 20 min →" data-es="Agendá 20 min →" data-pt="Agende 20 min →">Agendá 20 min →</a>
     </nav>
   </div>
 </header>

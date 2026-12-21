@@ -30,9 +30,18 @@
 .cred-value { font-family: var(--aq-font-display); font-size: 40px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
 .cred-label { font-family: var(--aq-font-mono); font-size: var(--aq-fs-meta); text-transform: uppercase; letter-spacing: var(--aq-track-meta); color: var(--aq-ink2); }
 </style>
+<link rel="stylesheet" href="frictionless.css">
+<script src="frictionless.js" defer></script>
 </head>
 <body>
 
+<a class="demo-bar" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">
+  <span class="demo-bar-inner">
+    <span class="demo-bar-tag">● Novo</span>
+    <span>Veja ao vivo a automação de retenções e conciliação, sem cadastro.</span>
+    <span class="demo-bar-cta">Abrir demo →</span>
+  </span>
+</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand" href="index.html">
@@ -47,7 +56,6 @@
     </a>
     <button class="hamburger" onclick="document.getElementById('siteNav').classList.toggle('open')">≡</button>
         <nav class="site-nav" id="siteNav">
-      <a class="nav-link" href="index.html">Início</a>
       <a class="nav-link" href="soluciones-pt.html">Soluções</a>
       <a class="nav-link" href="consultoria-pt.html">Consultoria</a>
       <a class="nav-link" href="https://automascore.com/" target="_blank" rel="noopener">AutomaScore</a>
@@ -61,9 +69,10 @@
           <a href="quiz.html">Fazer o Teste →</a>
         </div>
       </div>
-      <a class="nav-link" href="consultoria.html" onclick="AIQ_setLangPref('es')">ES</a>
-      <a class="nav-link" href="consultoria-en.html" onclick="AIQ_setLangPref('en')">EN</a>
-      <span class="nav-link lang-current" aria-current="true">PT</span><a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agende uma ligação →</a>
+      <a class="nav-link" href="index.html#precios">Preços</a>
+      <span class="lang-switch-group"><a class="lang-switch-opt" href="consultoria.html" onclick="AIQ_setLangPref('es')">ES</a><a class="lang-switch-opt" href="consultoria-en.html" onclick="AIQ_setLangPref('en')">EN</a><a class="lang-switch-opt active" href="consultoria-pt.html" aria-current="true">PT</a></span>
+      <a class="nav-link nav-demo" href="https://retenciones.ai-q.fit/" target="_blank" rel="noopener">● Demo ao vivo</a>
+      <a class="btn primary" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener">Agende 20 min →</a>
     </nav>
   </div>
 </header>
@@ -188,7 +197,7 @@
         <h2 class="display-lg mb-4">Pronto para começar?</h2>
         <p class="body-lg muted mb-5" style="max-width:580px;margin-left:auto;margin-right:auto;">Uma ligação de 30 minutos para entender seu contexto e ver se faz sentido avançar. Sem slides genéricos, sem compromisso.</p>
         <div class="flex gap-3 items-center" style="justify-content:center;flex-wrap:wrap;">
-          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agende 30 minutos →</a>
+          <a class="btn primary btn-lg" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank">Agende 20 minutos →</a>
           <a class="btn btn-lg" href="https://www.fedeandino.com" target="_blank">Ver fedeandino.com</a>
         </div>
       </div>
